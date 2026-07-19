@@ -44,6 +44,7 @@ class NumberTriviaPage extends StatelessWidget {
                       message: state.message,
                     );
                   }
+                  return const SizedBox.shrink();
                 },
               ),
               SizedBox(height: 20),

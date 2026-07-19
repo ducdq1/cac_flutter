@@ -13,7 +13,7 @@ class TriviaControls extends StatefulWidget {
 
 class _TriviaControlsState extends State<TriviaControls> {
   final controller = TextEditingController();
-  String inputStr;
+  String inputStr = '';
 
   @override
   Widget build(BuildContext context) {
@@ -37,18 +37,20 @@ class _TriviaControlsState extends State<TriviaControls> {
         Row(
           children: <Widget>[
             Expanded(
-              child: RaisedButton(
-                child: Text('Search'),
-                color: Theme.of(context).accentColor,
-                textTheme: ButtonTextTheme.primary,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Theme.of(context).colorScheme.secondary,
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: dispatchConcrete,
+                child: Text('Search'),
               ),
             ),
             SizedBox(width: 10),
             Expanded(
-              child: RaisedButton(
-                child: Text('Get random trivia'),
+              child: ElevatedButton(
                 onPressed: dispatchRandom,
+                child: Text('Get random trivia'),
               ),
             ),
           ],
