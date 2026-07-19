@@ -96,7 +96,7 @@ void main() async {
 
 class MyApp extends StatefulWidget {
   static void setLocale(BuildContext context, Locale newLocale) async {
-    _MyAppState state = context.findAncestorStateOfType<_MyAppState>();
+    _MyAppState state = context.findAncestorStateOfType<_MyAppState>()!;
     state.changeLanguage(newLocale);
   }
 
@@ -105,7 +105,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  Locale _locale;
+  Locale? _locale;
   final pref = singleton<SharedPreferences>();
   final navKey = new GlobalKey<NavigatorState>();
 
@@ -123,16 +123,16 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    String token = pref.get('userName');
+    String? token = pref.getString('userName');
     bool isCustomer = isCustomerUser();
     //token ='hard code';
-    int loginTime = pref.get('loginTime');
+    int? loginTime = pref.getInt('loginTime');
     if (loginTime != null) {
       int now = DateTime.now().millisecondsSinceEpoch;
       if (now - loginTime > (1000 * 10 * 24 * 60 * 60)) {
         token = null;
         if(!isCustomer){
-          pref.setString('userName',null);
+          pref.remove('userName');
         }
       }
        pref.setInt('loginTime', DateTime.now().millisecondsSinceEpoch);
@@ -200,7 +200,7 @@ class _MyAppState extends State<MyApp> {
           }
           // Check if the current device locale is supported
           for (var supportedLocale in supportedLocales) {
-            if (supportedLocale.languageCode == locale.languageCode) {
+            if (supportedLocale.languageCode == locale?.languageCode) {
               return supportedLocale;
             }
           }
@@ -211,7 +211,7 @@ class _MyAppState extends State<MyApp> {
         navigatorKey: navKey,
         title: 'Nội thất C.A.C',
         initialRoute:  isCustomer ? ROUTER_CUS_HOME_PAGE :
-        (token != null && !token.isEmpty) ?
+        (token != null && token.isNotEmpty) ?
                 ROUTER_HOME  //: ROUTER_SIGNIN,
             : ROUTER_SIGNIN,
         // ROUTER_CUS_HOME_PAGE,

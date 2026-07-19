@@ -13,10 +13,10 @@ class MessagesWidget extends StatelessWidget {
   final User fromUser;
 
   const MessagesWidget({
-    @required this.chatsId,
+    required this.chatsId,
     this.toUser,
     this.fromUser,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

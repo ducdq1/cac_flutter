@@ -12,9 +12,9 @@ class AppModuleRepositoryImpl implements AppModuleRepository {
   final NetworkInfo networkInfo;
 
   AppModuleRepositoryImpl({
-    @required this.remoteDataSource,
-    @required this.localDataSource,
-    @required this.networkInfo,
+    required this.remoteDataSource,
+    required this.localDataSource,
+    required this.networkInfo,
   });
 
   @override

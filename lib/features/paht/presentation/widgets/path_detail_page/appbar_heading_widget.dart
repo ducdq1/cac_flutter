@@ -11,7 +11,7 @@ const SIZE_ARROW_BACK_ICON = 24.0;
 class AppBarHeadingWidget extends StatelessWidget {
   final String title;
 
-  const AppBarHeadingWidget({Key key, @required this.title}) : super(key: key);
+  const AppBarHeadingWidget({Key? key, required this.title}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

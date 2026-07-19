@@ -10,7 +10,7 @@ class LanguageDialogWidget extends StatefulWidget {
   final Function func;
   final String languagePicked;
 
-  LanguageDialogWidget({Key key, this.languagePicked, this.func})
+  LanguageDialogWidget({Key? key, this.languagePicked, this.func})
       : super(key: key);
 
   @override

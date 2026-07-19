@@ -15,7 +15,7 @@ abstract class OtpDataSource {
 class OtpDataSourceImpl implements OtpDataSource {
   final http.Client client;
   final NetworkRequest networkRequest;
-  OtpDataSourceImpl({@required this.client, @required this.networkRequest});
+  OtpDataSourceImpl({required this.client, required this.networkRequest});
 
   @override
   Future<String> otp({String phone}) async {
@@ -46,7 +46,7 @@ class OtpDataSourceImpl implements OtpDataSource {
 
   @override
   Future<AuthEntity> auth(
-      {@required String otpCode, @required String phone}) async {
+      {required String otpCode, required String phone}) async {
     Map data;
     try {
       final response = await client.post(

@@ -15,7 +15,7 @@ class CreateIssueBloc extends Bloc<CreateIssueEvent, CreateIssueState> {
   final CreateIssuePaht createIssuePaht;
   final GetQuotationDetail getQuotationDetailPaht;
   final UpdatePaht updatePaht;
-  CreateIssueBloc({@required this.createIssuePaht, @required this.updatePaht,@required this.getQuotationDetailPaht})
+  CreateIssueBloc({required this.createIssuePaht, required this.updatePaht,required this.getQuotationDetailPaht})
       : super(CreateIssueInitial());
 
   @override

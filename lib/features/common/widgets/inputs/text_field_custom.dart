@@ -30,17 +30,17 @@ typedef InputCounterWidgetBuilder = Widget Function(
     /// The build context for the CTextField
     BuildContext context, {
       /// The length of the string currently in the input.
-      @required int currentLength,
+      required int currentLength,
       /// The maximum string length that can be entered into the CTextField.
-      @required int maxLength,
+      required int maxLength,
       /// Whether or not the CTextField is currently focused.  Mainly provided for
       /// the [liveRegion] parameter in the [Semantics] widget for accessibility.
-      @required bool isFocused,
+      required bool isFocused,
     });
 
 class _TextFieldSelectionGestureDetectorBuilder extends TextSelectionGestureDetectorBuilder {
   _TextFieldSelectionGestureDetectorBuilder({
-    @required _TextFieldState state,
+    required _TextFieldState state,
   }) : _state = state,
         super(delegate: state);
 
@@ -305,7 +305,7 @@ class CTextField extends StatefulWidget {
   ///  * [maxLength], which discusses the precise meaning of "number of
   ///    characters" and how it may differ from the intuitive meaning.
   const CTextField({
-    Key key,
+    Key? key,
     this.controller,
     this.focusNode,
     this.decoration = const CInputDecoration(),

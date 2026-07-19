@@ -8,5 +8,5 @@ class MediaFromServer {
   final String relUrl;
   //final Asset asset;
 
-  MediaFromServer({this.type, this.url, @required this.relUrl,this.id });
+  MediaFromServer({this.type, this.url, required this.relUrl,this.id });
 }

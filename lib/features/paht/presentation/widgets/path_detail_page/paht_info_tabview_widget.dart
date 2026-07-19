@@ -19,7 +19,7 @@ class PahtInfoTabViewWidget extends StatefulWidget {
   final ProductModel productModel;
   final TonKhoModel tonKhoModel;
   final bool isViewTonKho;
-  PahtInfoTabViewWidget({Key key, this.productModel, this.tonKhoModel, this.isViewTonKho = true})
+  PahtInfoTabViewWidget({Key? key, this.productModel, this.tonKhoModel, this.isViewTonKho = true})
       : super(key: key);
 
   @override

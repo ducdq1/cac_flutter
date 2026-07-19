@@ -9,5 +9,5 @@ abstract class ProductCategoryEvent extends Equatable {
 
 class ListProductCategoriesFetching extends ProductCategoryEvent {
   final int type;
-  ListProductCategoriesFetching({ @required this.type});
+  ListProductCategoriesFetching({ required this.type});
 }

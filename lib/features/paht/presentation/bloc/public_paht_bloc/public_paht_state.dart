@@ -18,7 +18,7 @@ class SearchProductLoadMore extends PublicPahtState {
   final String error;
 
   SearchProductLoadMore(
-      {@required this.lstProduct, this.hasReachedMax, this.offset, this.error});
+      {required this.lstProduct, this.hasReachedMax, this.offset, this.error});
 }
 
 class SearchProductSuccess extends PublicPahtState {
@@ -36,12 +36,12 @@ class SearchProductSuccess extends PublicPahtState {
   }
 
   SearchProductSuccess(
-      {@required this.lstProduct, this.hasReachedMax, this.offset, this.error});
+      {required this.lstProduct, this.hasReachedMax, this.offset, this.error});
 }
 class SearchProducttFailure extends PublicPahtState {
   final dynamic error;
 
-  SearchProducttFailure({@required this.error});
+  SearchProducttFailure({required this.error});
   @override
   String toString() => 'PublicPahtFailure';
 }
@@ -52,7 +52,7 @@ class ListCKBGSuccess extends PublicPahtState {
   final int offset;
   final String error;
   ListCKBGSuccess(
-      {@required this.paht, this.hasReachedMax, this.offset, this.error});
+      {required this.paht, this.hasReachedMax, this.offset, this.error});
 
   ListCKBGSuccess copyWith(
       {List<CKBGModel> paht, bool hasReachedMax, int offset}) {
@@ -94,7 +94,7 @@ class PublicPahtSuccess extends PublicPahtState {
   final int offset;
   final String error;
   PublicPahtSuccess(
-      {@required this.paht, this.hasReachedMax, this.offset, this.error});
+      {required this.paht, this.hasReachedMax, this.offset, this.error});
 
   PublicPahtSuccess copyWith(
       {List<PahtModel> paht, bool hasReachedMax, int offset}) {
@@ -113,7 +113,7 @@ class PublicPahtSuccess extends PublicPahtState {
 class PublicPahtFailure extends PublicPahtState {
   final dynamic error;
 
-  PublicPahtFailure({@required this.error});
+  PublicPahtFailure({required this.error});
   @override
   String toString() => 'PublicPahtFailure';
 }

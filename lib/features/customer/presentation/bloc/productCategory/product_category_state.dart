@@ -14,7 +14,7 @@ class ProductCategoryLoading extends ProductCategoryState {}
 class ProductCategoryFailure extends ProductCategoryState {
   final dynamic error;
 
-  ProductCategoryFailure({@required this.error});
+  ProductCategoryFailure({required this.error});
   @override
   String toString() => 'ProductCategoryFailure $error';
 }
@@ -22,7 +22,7 @@ class ProductCategoryFailure extends ProductCategoryState {
 class ProductCategorySuccess extends ProductCategoryState {
   final List<ProductCategoryModel> listCategories;
 
-  ProductCategorySuccess({@required this.listCategories});
+  ProductCategorySuccess({required this.listCategories});
   @override
   String toString() => 'ProductCategory ${listCategories.length}';
 }

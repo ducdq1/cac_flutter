@@ -13,7 +13,7 @@ class PrimaryButton extends StatelessWidget {
   final String id;
   final State ctx;
 
-  PrimaryButton({@required this.label, this.id, this.ctx});
+  PrimaryButton({required this.label, this.id, this.ctx});
   @override
   Widget build(BuildContext context) {
     return SizedBox(

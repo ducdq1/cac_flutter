@@ -11,12 +11,12 @@ import 'package:google_fonts/google_fonts.dart';
 // ignore: must_be_immutable
 class SearchFormFieldWidget extends StatefulWidget {
   SearchFormFieldWidget(
-      {@required this.isSearch,
-      @required this.isShowClearSearch,
-      @required this.searchController,
-      @required this.searchFocus,
-      @required this.onChanged,
-      @required this.onEditingComplete,
+      {required this.isSearch,
+      required this.isShowClearSearch,
+      required this.searchController,
+      required this.searchFocus,
+      required this.onChanged,
+      required this.onEditingComplete,
         this.onClear});
 
   bool isSearch;

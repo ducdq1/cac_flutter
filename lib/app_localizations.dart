@@ -16,12 +16,12 @@ class AppLocalizations {
   // Helper method to keep the code in the widgets concise
   // Localizations are accessed using an InheritedWidget "of" syntax
   static AppLocalizations of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static AppLocalizations get instance => _AppLocalizationsDelegate.instance;
+  static AppLocalizations get instance => _AppLocalizationsDelegate.instance!;
 
-  Map<String, String> _localizedStrings;
+  Map<String, String> _localizedStrings = {};
 
   Future<bool> load() async {
     // Load the language JSON file from the "lang" folder
@@ -38,7 +38,7 @@ class AppLocalizations {
 
   // This method will be called from every widget which needs a localized text
   String translate(String key) {
-    return _localizedStrings[key];
+    return _localizedStrings[key] ?? key;
   }
 }
 
@@ -50,7 +50,7 @@ class _AppLocalizationsDelegate
   // It can provide a constant constructor.
   const _AppLocalizationsDelegate();
 
-  static AppLocalizations instance;
+  static AppLocalizations? instance;
 
   @override
   bool isSupported(Locale locale) {

@@ -23,7 +23,7 @@ class InputValidateWidget extends StatefulWidget {
   InputValidateWidget({
     this.label,
     this.isRequired = true,
-    @required this.focusNode,
+    required this.focusNode,
     this.controller,
     this.validates,
     this.focusAction,

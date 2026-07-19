@@ -20,8 +20,8 @@ class CKBGItemWidget extends StatelessWidget {
   final Function onDelete;
 
   CKBGItemWidget(
-      {@required this.pahtModel,
-      @required this.onTap,
+      {required this.pahtModel,
+      required this.onTap,
       this.onDelete,
       this.onEdit, });
 

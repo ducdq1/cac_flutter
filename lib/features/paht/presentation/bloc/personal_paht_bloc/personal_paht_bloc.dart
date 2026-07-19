@@ -18,7 +18,7 @@ class PersonalPahtBloc extends Bloc<PersonalPahtEvent, PersonalPahtState> {
   final DeletePaht deletePaht;
 
   PersonalPahtBloc(
-      {@required this.getListPersonalPaht, @required this.deletePaht})
+      {required this.getListPersonalPaht, required this.deletePaht})
       : super(PersonalPahtInitial());
 
   bool _hasReachedMax(PersonalPahtState state) =>

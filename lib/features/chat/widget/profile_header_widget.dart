@@ -7,9 +7,9 @@ class ProfileHeaderWidget extends StatelessWidget {
   final User user;
 
   const ProfileHeaderWidget({
-    @required this.name,
+    required this.name,
     this.user,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

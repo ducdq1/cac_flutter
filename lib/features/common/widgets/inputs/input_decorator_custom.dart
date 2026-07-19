@@ -63,15 +63,15 @@ class _InputBorderTween extends Tween<InputBorder> {
 // Passes the _InputBorderGap parameters along to an InputBorder's paint method.
 class _InputBorderPainter extends CustomPainter {
   _InputBorderPainter({
-    @required Listenable repaint,
-    @required this.borderAnimation,
-    @required this.border,
-    @required this.gapAnimation,
-    @required this.gap,
-    @required this.textDirection,
-    @required this.fillColor,
-    @required this.hoverAnimation,
-    @required this.hoverColorTween,
+    required Listenable repaint,
+    required this.borderAnimation,
+    required this.border,
+    required this.gapAnimation,
+    required this.gap,
+    required this.textDirection,
+    required this.fillColor,
+    required this.hoverAnimation,
+    required this.hoverColorTween,
   }) : super(repaint: repaint);
 
   final Animation<double> borderAnimation;
@@ -127,13 +127,13 @@ class _InputBorderPainter extends CustomPainter {
 // _InputBorder's paint method.
 class _BorderContainer extends StatefulWidget {
   const _BorderContainer({
-    Key key,
-    @required this.border,
-    @required this.gap,
-    @required this.gapAnimation,
-    @required this.fillColor,
-    @required this.hoverColor,
-    @required this.isHovering,
+    Key? key,
+    required this.border,
+    required this.gap,
+    required this.gapAnimation,
+    required this.fillColor,
+    required this.hoverColor,
+    required this.isHovering,
     this.child,
   })  : assert(border != null),
         assert(gap != null),
@@ -250,7 +250,7 @@ class _BorderContainerState extends State<_BorderContainer>
 // when the errorText first appears.
 class _Shaker extends AnimatedWidget {
   const _Shaker({
-    Key key,
+    Key? key,
     Animation<double> animation,
     this.child,
   }) : super(key: key, listenable: animation);
@@ -284,7 +284,7 @@ class _Shaker extends AnimatedWidget {
 // slides upwards a little when it first appears.
 class _HelperError extends StatefulWidget {
   const _HelperError({
-    Key key,
+    Key? key,
     this.textAlign,
     this.helperText,
     this.helperStyle,
@@ -496,10 +496,10 @@ enum _DecorationSlot {
 // An analog of CInputDecoration for the _Decorator widget.
 class _Decoration {
   const _Decoration({
-    @required this.contentPadding,
-    @required this.isCollapsed,
-    @required this.floatingLabelHeight,
-    @required this.floatingLabelProgress,
+    required this.contentPadding,
+    required this.isCollapsed,
+    required this.floatingLabelHeight,
+    required this.floatingLabelProgress,
     this.border,
     this.borderGap,
     this.alignLabelWithHint,
@@ -619,11 +619,11 @@ class _RenderDecorationLayout {
 // The workhorse: layout and paint a _Decorator widget's _Decoration.
 class _RenderDecoration extends RenderBox {
   _RenderDecoration({
-    @required _Decoration decoration,
-    @required TextDirection textDirection,
-    @required TextBaseline textBaseline,
-    @required bool isFocused,
-    @required bool expands,
+    required _Decoration decoration,
+    required TextDirection textDirection,
+    required TextBaseline textBaseline,
+    required bool isFocused,
+    required bool expands,
     TextAlignVertical textAlignVertical,
   })  : assert(decoration != null),
         assert(textDirection != null),
@@ -1493,7 +1493,7 @@ class _RenderDecoration extends RenderBox {
   bool hitTestSelf(Offset position) => true;
 
   @override
-  bool hitTestChildren(BoxHitTestResult result, {@required Offset position}) {
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
     assert(position != null);
     for (final RenderBox child in _children) {
       // TODO(hansmuller): label must be handled specially since we've transformed it
@@ -1676,13 +1676,13 @@ class _RenderDecorationElement extends RenderObjectElement {
 
 class _Decorator extends RenderObjectWidget {
   const _Decorator({
-    Key key,
-    @required this.textAlignVertical,
-    @required this.decoration,
-    @required this.textDirection,
-    @required this.textBaseline,
-    @required this.isFocused,
-    @required this.expands,
+    Key? key,
+    required this.textAlignVertical,
+    required this.decoration,
+    required this.textDirection,
+    required this.textBaseline,
+    required this.isFocused,
+    required this.expands,
   })  : assert(decoration != null),
         assert(textDirection != null),
         assert(textBaseline != null),
@@ -1781,7 +1781,7 @@ class CInputDecorator extends StatefulWidget {
   /// The [isFocused], [isHovering], [expands], and [isEmpty] arguments must not
   /// be null.
   const CInputDecorator({
-    Key key,
+    Key? key,
     this.decoration,
     this.baseStyle,
     this.textAlign,
@@ -2672,7 +2672,7 @@ class CInputDecoration {
   ///
   /// Sets the [isCollapsed] property to true.
   const CInputDecoration.collapsed({
-    @required
+    required
         this.hintText,
     @Deprecated('Use floatingLabelBehaviour instead. '
         'This feature was deprecated after v1.13.2.')

@@ -13,7 +13,7 @@ import 'package:citizen_app/core/functions/handle_time.dart';
 class CommentWidget extends StatefulWidget {
   final CommentEntity comment;
   final Function onReply;
-  CommentWidget({@required this.comment, @required this.onReply});
+  CommentWidget({required this.comment, required this.onReply});
 
   @override
   _CommentWidgetState createState() => _CommentWidgetState();

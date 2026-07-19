@@ -14,11 +14,11 @@ class DetailedPahtLoading extends DetailedPahtState {}
 class DetailedPahtSuccess extends DetailedPahtState {
   final PahtModel paht;
   SearchProductModel searchProductModel;
-  DetailedPahtSuccess({@required this.paht,this.searchProductModel});
+  DetailedPahtSuccess({required this.paht,this.searchProductModel});
 }
 
 class DetailedPahtFailure extends DetailedPahtState {
   final dynamic error;
 
-  DetailedPahtFailure({@required this.error});
+  DetailedPahtFailure({required this.error});
 }

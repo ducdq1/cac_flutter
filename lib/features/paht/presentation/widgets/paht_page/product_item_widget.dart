@@ -17,7 +17,7 @@ class ProductITemWidget extends StatelessWidget {
   final ProductModel pahtModel;
   final Function onTap;
 
-  ProductITemWidget({@required this.pahtModel, @required this.onTap});
+  ProductITemWidget({required this.pahtModel, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

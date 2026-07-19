@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 
 class BottomNavigationBarWidget extends StatelessWidget {
   BottomNavigationBarWidget(
-      {@required this.currentIndex,
-      @required this.tabCount,
-      @required this.activeColor,
-      @required this.color,
-      @required this.listIconTab,
-      @required this.listTitleTab,
-      @required this.onTap});
+      {required this.currentIndex,
+      required this.tabCount,
+      required this.activeColor,
+      required this.color,
+      required this.listIconTab,
+      required this.listTitleTab,
+      required this.onTap});
   final int currentIndex;
   final int tabCount;
   final List<IconData> listIconTab;

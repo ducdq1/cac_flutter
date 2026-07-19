@@ -25,7 +25,7 @@ class CusGroupWidget extends StatefulWidget {
   final String initialValue;
 
   CusGroupWidget(
-      {Key key,
+      {Key? key,
       this.scrollController,
       this.stopScrollController,
       this.onChange,

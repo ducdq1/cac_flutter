@@ -13,7 +13,7 @@ part 'promotion_state.dart';
 class PromotionBloc extends Bloc<PromotionEvent, PromotionState> {
   final GetListPromotion getListPromotion;
 
-  PromotionBloc({@required this.getListPromotion}) : super(PromotionInitial());
+  PromotionBloc({required this.getListPromotion}) : super(PromotionInitial());
 
   @override
   Stream<PromotionState> mapEventToState(

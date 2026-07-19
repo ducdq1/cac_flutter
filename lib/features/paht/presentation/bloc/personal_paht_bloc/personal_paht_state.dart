@@ -17,7 +17,7 @@ class PersonalPahtSuccess extends PersonalPahtState {
   final int offset;
   final String error;
   PersonalPahtSuccess(
-      {@required this.paht, this.hasReachedMax, this.offset, this.error});
+      {required this.paht, this.hasReachedMax, this.offset, this.error});
 
   PersonalPahtSuccess copyWith(
       {List<PahtModel> paht, bool hasReachedMax, int offset}) {
@@ -35,7 +35,7 @@ class PersonalPahtLoadmore extends PersonalPahtState {
   final String error;
 
   PersonalPahtLoadmore(
-      {@required this.paht, this.hasReachedMax, this.offset, this.error});
+      {required this.paht, this.hasReachedMax, this.offset, this.error});
 
   PersonalPahtLoadmore copyWith(
       {List<PahtModel> paht, bool hasReachedMax, int offset}) {
@@ -49,7 +49,7 @@ class PersonalPahtLoadmore extends PersonalPahtState {
 class PersonalPahtFailure extends PersonalPahtState {
   final dynamic error;
 
-  PersonalPahtFailure({@required this.error});
+  PersonalPahtFailure({required this.error});
 }
 
 class PersonalPahtRefreshSuccess extends PersonalPahtState {

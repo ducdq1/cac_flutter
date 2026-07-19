@@ -26,9 +26,9 @@ class CKBGDetailItemWidget extends StatelessWidget {
   final Function onDelete;
 
   CKBGDetailItemWidget(
-      {@required this.ckbgDetailModel,
-      @required this.onTap,
-      @required this.isPersonal,
+      {required this.ckbgDetailModel,
+      required this.onTap,
+      required this.isPersonal,
       this.onDelete,
       this.onEdit});
 

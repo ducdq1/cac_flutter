@@ -9,7 +9,7 @@ class NoDataFailureWidget extends StatelessWidget {
   final String message;
   final String text;
 
-  const NoDataFailureWidget({Key key, this.message, this.text})
+  const NoDataFailureWidget({Key? key, this.message, this.text})
       : super(key: key);
   @override
   Widget build(BuildContext context) {

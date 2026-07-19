@@ -17,7 +17,7 @@ class PageLoading extends BottomNavigationState {
 class CurrentIndexChanged extends BottomNavigationState {
   final int currentIndex;
 
-  CurrentIndexChanged({@required this.currentIndex});
+  CurrentIndexChanged({required this.currentIndex});
 
   @override
   String toString() => 'CurrentIndexChanged to $currentIndex';

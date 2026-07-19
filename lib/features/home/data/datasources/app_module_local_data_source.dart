@@ -15,7 +15,7 @@ abstract class AppModuleLocalDataSource {
 class AppModuleLocalDataSourceImpl implements AppModuleLocalDataSource {
   final SharedPreferences sharedPreferences;
 
-  AppModuleLocalDataSourceImpl({@required this.sharedPreferences});
+  AppModuleLocalDataSourceImpl({required this.sharedPreferences});
 
   @override
   Future<AppModuleModel> getLastAppModules() {

@@ -11,7 +11,7 @@ part 'product_category_state.dart';
 
 class ProductCategoryBloc extends Bloc<ProductCategoryEvent, ProductCategoryState> {
   final GetListProductCategory getListProductCategory;
-  ProductCategoryBloc({@required this.getListProductCategory})
+  ProductCategoryBloc({required this.getListProductCategory})
       : super(ProductCategoryInitial());
 
   @override

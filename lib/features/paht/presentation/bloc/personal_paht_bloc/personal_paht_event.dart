@@ -31,7 +31,7 @@ class ListPersonalPahtFetchedEvent extends PersonalPahtEvent {
   final String error;
   final bool isSaled;
   ListPersonalPahtFetchedEvent(
-      {@required this.paht, this.hasReachedMax, this.offset, this.error,this.isSaled = false});
+      {required this.paht, this.hasReachedMax, this.offset, this.error,this.isSaled = false});
 }
 
 class PersonalPahtRefreshRequestedEvent extends PersonalPahtEvent {
@@ -53,7 +53,7 @@ class DeleteButtonPressedEvent extends PersonalPahtEvent {
   final String id;
   final List<String> filters;
   final bool isSaled;
-  DeleteButtonPressedEvent({@required this.id, this.filters, this.isSaled = false});
+  DeleteButtonPressedEvent({required this.id, this.filters, this.isSaled = false});
 }
 
 class FilterPersonalButtonPressedEvent extends PersonalPahtEvent {

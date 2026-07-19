@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class SkeletonPahtWidget extends StatelessWidget {
   final int itemCount;
 
-  const SkeletonPahtWidget({Key key, this.itemCount=7}) : super(key: key);
+  const SkeletonPahtWidget({Key? key, this.itemCount=7}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

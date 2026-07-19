@@ -14,7 +14,7 @@ import 'package:citizen_app/features/paht/data/models/media_model.dart';
 class ListViewImageItemWidget extends StatefulWidget {
   final PlaceImagesModel url;
   final List<PlaceImagesModel> urls;
-  ListViewImageItemWidget({@required this.url, @required this.urls});
+  ListViewImageItemWidget({required this.url, required this.urls});
 
   @override
   _ListViewImageItemWidgetState createState() =>

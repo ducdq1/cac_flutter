@@ -14,7 +14,7 @@ class StatusPahtLoading extends StatusPahtState {}
 class StatusPahtFailure extends StatusPahtState {
   final dynamic error;
 
-  StatusPahtFailure({@required this.error});
+  StatusPahtFailure({required this.error});
   @override
   String toString() => 'CategoryPahtFailure $error';
 }
@@ -22,7 +22,7 @@ class StatusPahtFailure extends StatusPahtState {
 class StatusPahtSuccess extends StatusPahtState {
   final List<StatusModel> listStatus;
 
-  StatusPahtSuccess({@required this.listStatus});
+  StatusPahtSuccess({required this.listStatus});
   @override
   String toString() => 'StatusPahtSuccess ${listStatus.length}';
 }

@@ -17,8 +17,8 @@ class ChatPage extends StatefulWidget {
   final User user;
 
   const ChatPage({
-    @required this.user,
-    Key key,
+    required this.user,
+    Key? key,
   }) : super(key: key);
 
   @override

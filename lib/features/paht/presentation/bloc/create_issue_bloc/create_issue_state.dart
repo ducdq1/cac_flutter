@@ -16,7 +16,7 @@ class CreateIssueLoading extends CreateIssueState {
 class CreateIssueFailure extends CreateIssueState {
   final dynamic error;
 
-  CreateIssueFailure({@required this.error});
+  CreateIssueFailure({required this.error});
 }
 class GetListQuotationDetailSuccess extends CreateIssueState {
   final List<QuotationDetailModel> listQuotationDetailModel;

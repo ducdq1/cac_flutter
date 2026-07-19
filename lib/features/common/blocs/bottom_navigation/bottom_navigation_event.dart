@@ -15,7 +15,7 @@ class TabStarted extends BottomNavigationEvent {
 class TabTapped extends BottomNavigationEvent {
   final int index;
 
-  const TabTapped({@required this.index});
+  const TabTapped({required this.index});
 
   @override
   List<Object> get props => [index];

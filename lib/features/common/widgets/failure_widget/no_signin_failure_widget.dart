@@ -8,7 +8,7 @@ import 'failure_widget.dart';
 class NoSigninFailureWidget extends StatelessWidget {
   final String message;
   final Function onPressed;
-  const NoSigninFailureWidget({Key key, this.message, this.onPressed})
+  const NoSigninFailureWidget({Key? key, this.message, this.onPressed})
       : super(key: key);
   @override
   Widget build(BuildContext context) {

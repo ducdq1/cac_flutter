@@ -22,10 +22,10 @@ class NewMessageWidget extends StatefulWidget {
   final User toUser;
 
   const NewMessageWidget({
-    @required this.idUser,
+    required this.idUser,
     this.myUser,
     this.toUser,
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

@@ -57,7 +57,7 @@ import 'package:citizen_app/features/home/presentation/pages/web_view_page.dart'
 import 'dart:math' as math;
 
 class WebViewPageCKBG extends StatefulWidget {
-  WebViewPageCKBG({Key key, @required this.title, @required this.link})
+  WebViewPageCKBG({Key? key, required this.title, required this.link})
       : super(key: key);
   final String title;
   final String link;

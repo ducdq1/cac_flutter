@@ -11,7 +11,7 @@ class AppModulesFetched extends HomePageEvent {
   final int provinceId;
   final int userId;
 
-  AppModulesFetched({@required this.provinceId, this.userId});
+  AppModulesFetched({required this.provinceId, this.userId});
   @override
   String toString() => 'AppModulesFetched';
 }

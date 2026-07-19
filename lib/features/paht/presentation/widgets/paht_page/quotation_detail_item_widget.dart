@@ -25,9 +25,9 @@ class QuotationDetailItemWidget extends StatelessWidget {
   final Function onDelete;
 
   QuotationDetailItemWidget(
-      {@required this.quotationDetailModel,
-      @required this.onTap,
-      @required this.isPersonal,
+      {required this.quotationDetailModel,
+      required this.onTap,
+      required this.isPersonal,
       this.onDelete,
       this.onEdit});
 

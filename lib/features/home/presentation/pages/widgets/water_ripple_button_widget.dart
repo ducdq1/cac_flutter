@@ -6,7 +6,7 @@ class WaterRippleButtonWidget extends StatefulWidget {
   final Color color;
 
   const WaterRippleButtonWidget(
-      {Key key, this.count = 3, this.color = const Color(0xFF0080ff)})
+      {Key? key, this.count = 3, this.color = const Color(0xFF0080ff)})
       : super(key: key);
 
   @override

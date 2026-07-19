@@ -7,7 +7,7 @@ typedef void WebViewCreatedCallback(WebViewController controller);
 
 class WebView extends StatefulWidget {
   const WebView({
-    Key key,
+    Key? key,
     this.onWebViewCreated,
   }) : super(key: key);
 

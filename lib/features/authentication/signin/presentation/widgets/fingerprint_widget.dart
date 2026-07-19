@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 
 class FingerPrintWidget extends StatefulWidget {
-  FingerPrintWidget({Key key}) : super(key: key);
+  FingerPrintWidget({Key? key}) : super(key: key);
 
   @override
   _FingerPrintWidgetState createState() => _FingerPrintWidgetState();

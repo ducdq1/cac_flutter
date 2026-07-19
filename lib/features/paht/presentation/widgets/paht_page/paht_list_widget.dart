@@ -79,9 +79,9 @@ class ListViewPahtsWidget extends StatefulWidget {
   final bool isApproveAble;
   final bool isSaled;
   ListViewPahtsWidget(
-      {@required this.pahts,
-      @required this.isPersonal,
-      @required this.hasReachedMax,
+      {required this.pahts,
+      required this.isPersonal,
+      required this.hasReachedMax,
       this.scrollController,
       this.loadmore = false,
       this.paddingBottom = 100,

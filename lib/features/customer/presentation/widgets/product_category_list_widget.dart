@@ -86,7 +86,7 @@ class ListViewProductCategoryWidget extends StatefulWidget {
   final int type;
 
   ListViewProductCategoryWidget(
-      {@required this.categories, @required this.scrollController, @required this.type});
+      {required this.categories, required this.scrollController, required this.type});
 
   @override
   _ListViewProductCategoryWidgetState createState() =>

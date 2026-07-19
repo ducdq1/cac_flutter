@@ -14,7 +14,7 @@ class ListPublicPahtFetchedEvent extends PublicPahtEvent {
   final String error;
 
   ListPublicPahtFetchedEvent(
-      {@required this.paht, this.hasReachedMax, this.offset, this.error});
+      {required this.paht, this.hasReachedMax, this.offset, this.error});
 }
 class ListProductFetchedEvent extends PublicPahtEvent {
   final List<ProductModel> products;
@@ -23,7 +23,7 @@ class ListProductFetchedEvent extends PublicPahtEvent {
   final String error;
 
   ListProductFetchedEvent(
-      {@required this.products, this.hasReachedMax, this.offset, this.error});
+      {required this.products, this.hasReachedMax, this.offset, this.error});
 }
 
 
@@ -54,7 +54,7 @@ class ListCKBGFetchedEvent extends PublicPahtEvent {
   final String error;
 
   ListCKBGFetchedEvent(
-      {@required this.paht, this.hasReachedMax, this.offset, this.error});
+      {required this.paht, this.hasReachedMax, this.offset, this.error});
 }
 
 class ListCKBGFetchingEvent extends PublicPahtEvent {
@@ -121,21 +121,21 @@ class PublicPahtRefreshRequestedEvent extends PublicPahtEvent {
 class ReloadListEvent extends PublicPahtEvent {
   final bool isApproveAble;
   final bool isSaled;
-  ReloadListEvent({@required this.isApproveAble=false,this.isSaled=false});
+  ReloadListEvent({required this.isApproveAble=false,this.isSaled=false});
 }
 
 class DeleteButtonEvent extends PublicPahtEvent {
   final String id;
   final List<String> filters;
 
-  DeleteButtonEvent({@required this.id, this.filters});
+  DeleteButtonEvent({required this.id, this.filters});
 }
 
 class DeleteCKBGEvent extends PublicPahtEvent {
   final int id;
 
 
-  DeleteCKBGEvent({@required this.id});
+  DeleteCKBGEvent({required this.id});
 }
 
 

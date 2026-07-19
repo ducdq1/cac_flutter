@@ -34,7 +34,7 @@ class InputOpenTimeWidget extends StatefulWidget {
       this.ctx,
       this.validates,
       this.scrollPadding = 150,
-      @required this.id,
+      required this.id,
       this.focusError,
       this.hint,
       this.key,

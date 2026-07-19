@@ -29,7 +29,7 @@ class AccountDataSourceImpl implements AccountDataSource {
   http.Client client;
   final NetworkRequest networkRequest;
 
-  AccountDataSourceImpl({@required this.client, @required this.networkRequest});
+  AccountDataSourceImpl({required this.client, required this.networkRequest});
 
   @override
   Future<AuthEntity> auth(

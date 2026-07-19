@@ -12,30 +12,30 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:ui' as ui;
 
 abstract class NetworkRequest {
-  Future<dynamic> getRequest({@required String url, String service});
+  Future<dynamic> getRequest({required String url, String? service});
   Future<dynamic> putRequest(
-      {@required String url, @required String body, String service});
+      {required String url, required String body, String? service});
   Future<dynamic> postRequest(
-      {@required String url, @required String body, String service});
-  Future<dynamic> deleteRequest({@required String url, String service});
+      {required String url, required String body, String? service});
+  Future<dynamic> deleteRequest({required String url, String? service});
   void closeRequest();
 }
 
-typedef Future<http.Response> _RequestMethodChooser(String token);
+typedef _RequestMethodChooser = Future<http.Response> Function(String? token);
 
 class NetworkRequestImpl implements NetworkRequest {
   final http.Client client;
   final SharedPreferences sharedPreferences;
   final pref = singleton<SharedPreferences>();
-  String locale = ui.window.locale.languageCode;
-  NetworkRequestImpl({this.client, this.sharedPreferences});
+  String locale = ui.PlatformDispatcher.instance.locale.languageCode;
+  NetworkRequestImpl({required this.client, required this.sharedPreferences});
 
   @override
   Future<http.Response> getRequest(
-      {@required String url, String service}) async {
+      {required String url, String? service}) async {
     return await _requestUrl((token) {
       return client.get(
-        url,
+        Uri.parse(url),
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'Accept-Language': handleLanguage(),
@@ -55,9 +55,9 @@ class NetworkRequestImpl implements NetworkRequest {
 
   @override
   Future<http.Response> putRequest(
-      {@required String url, @required String body, String service}) async {
+      {required String url, required String body, String? service}) async {
     return await _requestUrl((token) {
-      return client.put(url,
+      return client.put(Uri.parse(url),
           headers: {
             'Content-Type': 'application/json; charset=UTF-8',
             'Accept-Language': handleLanguage(),
@@ -78,10 +78,10 @@ class NetworkRequestImpl implements NetworkRequest {
 
   @override
   Future<http.Response> postRequest(
-      {@required String url, @required String body, String service}) async {
+      {required String url, required String body, String? service}) async {
     return await _requestUrl((token) {
       return client
-          .post(url,
+          .post(Uri.parse(url),
               headers: {
                 'Content-Type': 'application/json; charset=UTF-8',
                 'Accept-Language': handleLanguage(),
@@ -101,10 +101,10 @@ class NetworkRequestImpl implements NetworkRequest {
 
   @override
   Future<http.Response> deleteRequest(
-      {@required String url, String service}) async {
+      {required String url, String? service}) async {
     return await _requestUrl((token) {
       return client.delete(
-        url,
+        Uri.parse(url),
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'Accept-Language': handleLanguage(),

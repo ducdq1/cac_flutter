@@ -20,8 +20,8 @@ class GroupRadioWidget<T> extends StatefulWidget {
   final List<RadioData<T>> radios;
 
   GroupRadioWidget({
-    @required this.label,
-    @required this.radios,
+    required this.label,
+    required this.radios,
     this.onChoice,
     this.defaultValue,
     this.isRequired = true,

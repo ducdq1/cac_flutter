@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ButtonSubmitWidget extends StatelessWidget {
-  ButtonSubmitWidget({@required this.onPressed, @required this.text});
+  ButtonSubmitWidget({required this.onPressed, required this.text});
   final Function onPressed;
   final String text;
 

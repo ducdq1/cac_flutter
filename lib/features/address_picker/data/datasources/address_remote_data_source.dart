@@ -12,7 +12,7 @@ import 'package:http/http.dart' as http;
 class AddressRemoteDataSource {
   final http.Client client;
   AddressRemoteDataSource(
-      {@required this.client});
+      {required this.client});
 
   Future<List<AddressEntity>> fetchAddress(
       AddressType addressType, int parentId) async {

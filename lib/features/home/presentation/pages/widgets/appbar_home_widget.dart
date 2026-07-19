@@ -18,7 +18,7 @@ import '../../../../../injection_container.dart';
 class AppBarHomeWidget extends StatefulWidget implements PreferredSizeWidget {
   // final void Function() reloadPage;
 
-  AppBarHomeWidget({Key key})
+  AppBarHomeWidget({Key? key})
       : preferredSize = Size.fromHeight(60.0),
         super(key: key);
 

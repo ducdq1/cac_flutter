@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class CitizensMenuFooterWidget extends StatefulWidget {
   final List<AppFooterModel> menu;
 
-  CitizensMenuFooterWidget({Key key, this.menu}) : super(key: key);
+  CitizensMenuFooterWidget({Key? key, this.menu}) : super(key: key);
 
   @override
   _CitizensMenuFooterWidgetState createState() =>

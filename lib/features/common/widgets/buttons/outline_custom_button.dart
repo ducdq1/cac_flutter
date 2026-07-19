@@ -9,7 +9,7 @@ class OutlineCustomButton extends StatelessWidget {
   final String label;
   final bool disable;
 
-  OutlineCustomButton({@required this.label, this.id, this.ctx, this.disable = false});
+  OutlineCustomButton({required this.label, this.id, this.ctx, this.disable = false});
 
   @override
   Widget build(BuildContext context) {

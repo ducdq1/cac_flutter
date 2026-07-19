@@ -21,7 +21,7 @@ class AppModuleParams extends Equatable {
   final int provinceId;
   final int userId;
 
-  AppModuleParams({@required this.provinceId, this.userId});
+  AppModuleParams({required this.provinceId, this.userId});
 
   @override
   List<Object> get props => [provinceId];

@@ -9,7 +9,7 @@ class FrameLabelWidget extends StatefulWidget {
   final Widget child;
   final EdgeInsets padding;
 
-  FrameLabelWidget({@required this.label, @required this.child, this.padding});
+  FrameLabelWidget({required this.label, required this.child, this.padding});
 
   @override
   _FrameLabelWidgetState createState() => _FrameLabelWidgetState();

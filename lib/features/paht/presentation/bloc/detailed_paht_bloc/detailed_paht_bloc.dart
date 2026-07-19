@@ -18,7 +18,7 @@ part 'detailed_paht_state.dart';
 class DetailedPahtBloc extends Bloc<DetailedPahtEvent, DetailedPahtState> {
   final GetDetailedPaht getDetailedPaht;
 
-  DetailedPahtBloc({@required this.getDetailedPaht})
+  DetailedPahtBloc({required this.getDetailedPaht})
       : super(DetailedPahtInitial());
 
   @override

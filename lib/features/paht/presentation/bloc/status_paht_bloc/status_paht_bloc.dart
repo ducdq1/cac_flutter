@@ -16,8 +16,8 @@ class StatusPahtBloc extends Bloc<StatusPahtEvent, StatusPahtState> {
   final GetListStatusPublic getListStatusPublic;
 
   StatusPahtBloc(
-      {@required this.getListStatusPublic,
-      @required this.getListStatusPersonal})
+      {required this.getListStatusPublic,
+      required this.getListStatusPersonal})
       : super(StatusPahtInitial());
 
   @override

@@ -65,9 +65,9 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
   final SharedPreferences sharedPreferences;
 
   PahtRemoteDataSourceImpl(
-      {@required this.client,
-      @required this.networkRequest,
-      @required this.sharedPreferences});
+      {required this.client,
+      required this.networkRequest,
+      required this.sharedPreferences});
 
   @override
   Future<String> createIssuePaht(QuotationParams issueParams) async {

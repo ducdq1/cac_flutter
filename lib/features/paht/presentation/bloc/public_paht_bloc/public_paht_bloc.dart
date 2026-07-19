@@ -27,9 +27,9 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
   final DeletePaht deletePaht;
 
   PublicPahtBloc(
-      {@required this.getListPublicPaht,
-      @required this.deletePaht,
-      @required this.searchProduct})
+      {required this.getListPublicPaht,
+      required this.deletePaht,
+      required this.searchProduct})
       : super(PublicPahtInitial());
 
   bool _hasReachedMax(PublicPahtState state) =>

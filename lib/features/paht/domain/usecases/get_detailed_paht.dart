@@ -22,7 +22,7 @@ class DetailedPahtParams extends Equatable {
   final String pahtId;
 
   DetailedPahtParams({
-    @required this.pahtId,
+    required this.pahtId,
   });
 
   @override

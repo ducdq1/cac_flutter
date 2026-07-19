@@ -24,7 +24,7 @@ class PoiTypeWidget extends StatefulWidget {
   final String initialValue;
 
   PoiTypeWidget(
-      {Key key,
+      {Key? key,
       this.scrollController,
       this.stopScrollController,
       this.onChange,

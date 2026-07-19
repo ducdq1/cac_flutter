@@ -3,10 +3,10 @@ import 'package:citizen_app/core/utils/utils.dart';
 import 'package:citizen_app/features/address_picker/dependency_injections_address_picker.dart';
 import 'package:citizen_app/features/home/dependency_injections_home.dart';
 import 'package:citizen_app/features/paht/dependency_injections_paht.dart';
-import 'package:data_connection_checker/data_connection_checker.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
-import 'package:package_info/package_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/network/network_info.dart';
@@ -36,7 +36,7 @@ Future<void> init() async {
   singleton.registerLazySingleton(() => sharedPreferences);
   singleton.registerLazySingleton(() => packageInfo);
   singleton.registerLazySingleton(() => http.Client());
-  singleton.registerLazySingleton(() => DataConnectionChecker());
+  singleton.registerLazySingleton(() => InternetConnection());
 
   //Feature - Bloc - Usecase - Repository - Datasource
   await dependencyInjectionsPaht(singleton);

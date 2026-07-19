@@ -10,7 +10,7 @@ class FailureWidget extends StatelessWidget {
   final String labelButton;
   final Widget body;
   const FailureWidget(
-      {Key key, this.message, this.onPressed, this.labelButton, this.body})
+      {Key? key, this.message, this.onPressed, this.labelButton, this.body})
       : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -50,7 +50,7 @@ class FailureWidget extends StatelessWidget {
 class SubmitButon extends StatelessWidget {
   final String label;
   final Function onPressed;
-  const SubmitButon({Key key, this.onPressed, this.label}) : super(key: key);
+  const SubmitButon({Key? key, this.onPressed, this.label}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Container(

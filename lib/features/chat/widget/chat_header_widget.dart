@@ -11,8 +11,8 @@ class ChatHeaderWidget extends StatelessWidget {
   final List<User> users;
 
   const ChatHeaderWidget({
-    @required this.users,
-    Key key,
+    required this.users,
+    Key? key,
   }) : super(key: key);
 
   @override

@@ -28,7 +28,7 @@ class HomePageBuilder extends StatefulWidget {
   final ScrollController scrollController;
   final StopScrollController stopScrollController;
 
-  HomePageBuilder({Key key, this.scrollController, this.stopScrollController})
+  HomePageBuilder({Key? key, this.scrollController, this.stopScrollController})
       : super(key: key);
 
   @override

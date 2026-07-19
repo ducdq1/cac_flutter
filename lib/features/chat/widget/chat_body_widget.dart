@@ -10,8 +10,8 @@ class ChatBodyWidget extends StatelessWidget {
   final List<User> users;
 
   const ChatBodyWidget({
-    @required this.users,
-    Key key,
+    required this.users,
+    Key? key,
   }) : super(key: key);
 
   @override

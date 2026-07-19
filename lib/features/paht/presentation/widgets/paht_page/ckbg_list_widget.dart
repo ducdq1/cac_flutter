@@ -71,9 +71,9 @@ class ListViewCKBGWidget extends StatefulWidget {
   final bool isSaled;
 
   ListViewCKBGWidget(
-      {@required this.pahts,
-      @required this.isPersonal,
-      @required this.hasReachedMax,
+      {required this.pahts,
+      required this.isPersonal,
+      required this.hasReachedMax,
       this.scrollController,
       this.loadmore = false,
       this.paddingBottom = 100,

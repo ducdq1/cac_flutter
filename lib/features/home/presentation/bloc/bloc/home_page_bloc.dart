@@ -11,7 +11,7 @@ part 'home_page_state.dart';
 
 class HomePageBloc extends Bloc<HomePageEvent, HomePageState> {
   final GetListAppModulesUseCase getAppModulesUseCase;
-  HomePageBloc({@required this.getAppModulesUseCase})
+  HomePageBloc({required this.getAppModulesUseCase})
       : super(HomePageInitial());
 
   @override

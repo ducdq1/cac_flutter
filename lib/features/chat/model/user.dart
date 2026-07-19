@@ -20,8 +20,8 @@ class User {
   final bool messageHasRead;
   const User({
     this.idUser,
-    @required this.name,
-    @required this.urlAvatar,
+    required this.name,
+    required this.urlAvatar,
     this.role,
     this.phone,
     this.lastMessageTime,

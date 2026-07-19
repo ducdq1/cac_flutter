@@ -12,7 +12,7 @@ class PromotionInitial extends PromotionState {}
 class PromotionFailure extends PromotionState {
   final dynamic error;
 
-  PromotionFailure({@required this.error});
+  PromotionFailure({required this.error});
   @override
   String toString() => 'PromotionFailure $error';
 }
@@ -26,7 +26,7 @@ class PromotionLoading extends PromotionState {
 class PromotionSuccess extends PromotionState {
   final List<PromotionModel> listPromotion;
 
-  PromotionSuccess({@required this.listPromotion});
+  PromotionSuccess({required this.listPromotion});
   @override
   String toString() => 'PromotionSuccess ${listPromotion.length}';
 }

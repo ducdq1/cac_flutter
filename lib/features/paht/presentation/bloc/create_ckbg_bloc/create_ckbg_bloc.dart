@@ -21,7 +21,7 @@ part 'create_ckbg_state.dart';
 class CreateCKBGBloc extends Bloc<CreateCKBGEvent, CreateCKBGState> {
   final CreateCKBG createCKBG;
   final GetCKBGDetail getCKBGDetail;
-  CreateCKBGBloc({@required this.createCKBG,@required this.getCKBGDetail})
+  CreateCKBGBloc({required this.createCKBG,required this.getCKBGDetail})
       : super(CreateCKBGInitial());
 
   @override

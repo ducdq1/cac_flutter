@@ -14,7 +14,7 @@ abstract class SsoDataSource {
 class SsoDataSourceImpl implements SsoDataSource {
   final http.Client client;
   final NetworkRequest networkRequest;
-  SsoDataSourceImpl({@required this.client, @required this.networkRequest});
+  SsoDataSourceImpl({required this.client, required this.networkRequest});
 
   @override
   Future<AuthEntity> auth({String phone, String password}) async {

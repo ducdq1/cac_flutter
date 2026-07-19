@@ -75,7 +75,7 @@ class _ListViewPromotionWidgetState extends State<ListViewPromotionWidget> {
 class ListViewPromotionWidget extends StatefulWidget {
   final List<PromotionModel> promotions;
   final ScrollController scrollController;
-  ListViewPromotionWidget({@required this.promotions,@required  this.scrollController});
+  ListViewPromotionWidget({required this.promotions,required  this.scrollController});
 
   @override
   _ListViewPromotionWidgetState createState() =>

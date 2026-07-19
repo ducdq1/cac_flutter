@@ -2,7 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// @dart = 2.8
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -135,7 +134,7 @@ class TextFormFieldCustom extends FormField<String> {
   /// For documentation about the various parameters, see the [TextField] class
   /// and [new TextField], the constructor.
   TextFormFieldCustom({
-    Key key,
+    Key? key,
     this.controller,
     String initialValue,
     FocusNode focusNode,

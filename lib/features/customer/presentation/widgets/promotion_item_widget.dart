@@ -17,7 +17,7 @@ class PromotionItemWidget extends StatelessWidget {
   final PromotionModel model;
   final Function onTap;
 
-  PromotionItemWidget({@required this.model, @required this.onTap});
+  PromotionItemWidget({required this.model, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

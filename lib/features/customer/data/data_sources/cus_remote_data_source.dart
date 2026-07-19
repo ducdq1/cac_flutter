@@ -34,9 +34,9 @@ class CusRemoteDataSourceImpl implements CusRemoteDataSource {
   final SharedPreferences sharedPreferences;
 
   CusRemoteDataSourceImpl(
-      {@required this.client,
-      @required this.networkRequest,
-      @required this.sharedPreferences});
+      {required this.client,
+      required this.networkRequest,
+      required this.sharedPreferences});
 
   @override
   Future<List<ProductCategoryModel>> fetchListProductCategory(type) async{

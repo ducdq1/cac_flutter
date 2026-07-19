@@ -17,12 +17,12 @@ class Message {
   final bool hasRead;
   const Message({
     this.idMsg,
-    @required this.idUser,
-    @required this.urlAvatar,
-    @required this.username,
-    @required this.message,
-    @required this.createdAt,
-    @required this.type,
+    required this.idUser,
+    required this.urlAvatar,
+    required this.username,
+    required this.message,
+    required this.createdAt,
+    required this.type,
     this.hasRead
   });
 

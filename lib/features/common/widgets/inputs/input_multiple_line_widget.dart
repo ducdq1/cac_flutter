@@ -28,8 +28,8 @@ class InputMultipleLineWidget extends StatefulWidget {
   InputMultipleLineWidget({
     this.label,
     this.isRequired = true,
-    @required this.focusNode,
-    @required this.controller,
+    required this.focusNode,
+    required this.controller,
     this.scrollPadding = 200.0,
     this.textInputType = TextInputType.text,
     this.validates,

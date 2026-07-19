@@ -31,7 +31,7 @@ class SearchArgument {
 class PahtSearch extends StatefulWidget {
   final int searchPahtType;
 
-  PahtSearch({@required this.searchPahtType});
+  PahtSearch({required this.searchPahtType});
 
   @override
   _PahtSearchState createState() => _PahtSearchState();

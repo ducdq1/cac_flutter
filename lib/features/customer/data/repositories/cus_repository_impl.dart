@@ -11,7 +11,7 @@ class CusRepositoryImpl implements CusRepository {
   final CusRemoteDataSource remoteDataSource;
 
   CusRepositoryImpl({
-    @required this.remoteDataSource
+    required this.remoteDataSource
   });
 
 

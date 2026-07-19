@@ -20,7 +20,7 @@ abstract class PahtLocalDataSource {
 class PahtLocalDataSourceImpl implements PahtLocalDataSource {
   final SharedPreferences sharedPreferences;
 
-  PahtLocalDataSourceImpl({@required this.sharedPreferences});
+  PahtLocalDataSourceImpl({required this.sharedPreferences});
 
   @override
   Future<List<PahtModel>> getLastPaht() {

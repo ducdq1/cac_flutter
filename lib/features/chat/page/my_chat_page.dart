@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 
 class MyChatPage extends StatefulWidget {
   const MyChatPage({
-    Key key,
+    Key? key,
   }) : super(key: key);
 
   @override

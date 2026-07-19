@@ -14,8 +14,8 @@ class MessageWidget extends StatelessWidget {
   final bool isLastMessage;
 
   const MessageWidget(
-      {@required this.message,
-      @required this.isMe,
+      {required this.message,
+      required this.isMe,
       this.toUser,
       this.isLastMessage});
 

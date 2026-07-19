@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class BackgroundContainerWidget extends StatelessWidget {
   BackgroundContainerWidget(
-      {@required this.contentWidget, this.paddingContent, this.paddingHeader});
+      {required this.contentWidget, this.paddingContent, this.paddingHeader});
   final Widget contentWidget;
   final EdgeInsets paddingContent;
   final EdgeInsets paddingHeader;

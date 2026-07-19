@@ -21,9 +21,9 @@ class PAHTITemWidget extends StatelessWidget {
   final bool isSaled;
 
   PAHTITemWidget(
-      {@required this.pahtModel,
-      @required this.onTap,
-      @required this.isPersonal,
+      {required this.pahtModel,
+      required this.onTap,
+      required this.isPersonal,
       this.onDelete,
       this.onEdit,
       this.isSaled = false});

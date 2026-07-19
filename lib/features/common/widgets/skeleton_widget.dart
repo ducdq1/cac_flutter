@@ -8,7 +8,7 @@ class SkeletonWidget extends StatelessWidget {
   final List<double> radiusCustom;
 
   const SkeletonWidget(
-      {Key key, this.width, this.height, this.radius, this.radiusCustom})
+      {Key? key, this.width, this.height, this.radius, this.radiusCustom})
       : super(key: key);
   @override
   Widget build(BuildContext context) {

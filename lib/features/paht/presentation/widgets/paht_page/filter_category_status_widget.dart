@@ -21,7 +21,7 @@ const TEXT_CHOSEN_CATEGORY_COLOR = Colors.white;
 class FilterCategoryContainer extends StatefulWidget {
   final int indexTab;
   final bool isRefresh;
-  FilterCategoryContainer({@required this.indexTab, this.isRefresh});
+  FilterCategoryContainer({required this.indexTab, this.isRefresh});
 
   @override
   State<FilterCategoryContainer> createState() =>
@@ -104,11 +104,11 @@ class FilterField extends StatefulWidget {
   final int filterType;
   final bool isRefresh;
   FilterField(
-      {@required this.filterType,
-        @required this.titleFilter,
-        @required this.list,
+      {required this.filterType,
+        required this.titleFilter,
+        required this.list,
         this.categoryLoading: false,
-        @required this.indexTab,
+        required this.indexTab,
         this.isRefresh});
 
   @override
@@ -388,10 +388,10 @@ class _FilterFieldState extends State<FilterField> {
 }
 
 onFilterPressed({
-  @required List isChosenStatus,
-  @required List listChosenStatus,
-  @required List isChosenCategories,
-  @required List listChosenCategories,
+  required List isChosenStatus,
+  required List listChosenStatus,
+  required List isChosenCategories,
+  required List listChosenCategories,
 }) {
 
   for (int i = 0; i < isChosenStatus.length; i++) {

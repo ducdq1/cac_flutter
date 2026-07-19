@@ -80,9 +80,9 @@ class ListViewProductsWidget extends StatefulWidget {
   final String textSearch;
 
   ListViewProductsWidget(
-      {@required this.pahts,
-      @required this.isPersonal,
-      @required this.hasReachedMax,
+      {required this.pahts,
+      required this.isPersonal,
+      required this.hasReachedMax,
       this.scrollController,
       this.loadmore = false,
       this.paddingBottom = 100,
