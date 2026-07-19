@@ -7,8 +7,8 @@ import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
 import 'package:citizen_app/features/paht/domain/entities/product_entity.dart';
 
 class SearchProductModel {
-  List<ProductModel> lstProduct;
-  TonKhoModel tonKhoModel;
+  List<ProductModel>? lstProduct;
+  TonKhoModel? tonKhoModel;
 
   SearchProductModel({this.lstProduct, this.tonKhoModel});
 

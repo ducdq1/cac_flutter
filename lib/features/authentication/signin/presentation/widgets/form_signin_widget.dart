@@ -19,14 +19,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/widgets/cus_group_widget.dart';
 
 import 'group_button_widget.dart';
 
 class FormSignInWidget extends StatefulWidget {
-  final GlobalKey<FormState> formKey;
+  final GlobalKey<FormState>? formKey;
   final bool isCustomerLogin;
   FormSignInWidget({this.formKey,this.isCustomerLogin = true});
   @override
@@ -35,15 +35,15 @@ class FormSignInWidget extends StatefulWidget {
 
 class _FormSignInWidgetState extends State<FormSignInWidget>
     implements OnLoadingDialogPopListener {
-  FocusNode _passFocusNode;
-  FocusNode _phoneFocusNode;
-  FocusNode _inviterFocusNode;
-  TextEditingController _phoneController;
-  TextEditingController _passController;
-  TextEditingController _inviterController;
+  late FocusNode _passFocusNode;
+  late FocusNode _phoneFocusNode;
+  late FocusNode _inviterFocusNode;
+  late TextEditingController _phoneController;
+  late TextEditingController _passController;
+  late TextEditingController _inviterController;
 
   bool _isButtonDisabled = false;
-  SignInBloc _signInBloc;
+  late SignInBloc _signInBloc;
   bool isCustomer = true;
   int cusGroup = -1;
   @override

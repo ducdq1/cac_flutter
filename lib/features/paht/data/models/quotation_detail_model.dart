@@ -6,18 +6,18 @@ import 'package:citizen_app/features/paht/domain/entities/quatation_detail_entit
 
 class QuotationDetailModel extends QuotationDetailEntity {
   QuotationDetailModel(
-      {int quotationId,
-      int quotationDetailId,
-      int productId,
-      String productName,
-      String productCode,
-      int price,
-      double value,
-      double  amount,
-      String unit,
-      int attachId,
-      ImageModel image,
-      String note})
+      {int? quotationId,
+      int? quotationDetailId,
+      int? productId,
+      String? productName,
+      String? productCode,
+      int? price,
+      double? value,
+      double?  amount,
+      String? unit,
+      int? attachId,
+      ImageModel? image,
+      String? note})
       : super(
             quotationId: quotationId,
             quotationDetailId: quotationDetailId,

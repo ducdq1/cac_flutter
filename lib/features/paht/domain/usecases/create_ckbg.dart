@@ -24,23 +24,23 @@ class CreateCKBG implements UseCase<StatusEntity, CreateCKBGParams> {
 
 class CreateCKBGParams extends Equatable {
   final bool updateNote;//cap nhat tien do
-  final bool isApproveAble;
-  final bool isPreViewApprove;
-  final CKBGModel ckbg;
-  final List<CKBGDetailModel> lstCKBGDetail;
-  final String expiredDate;
-  final String quotationDate;
-  final bool isInvalid;
-  final String userName;
+  final bool? isApproveAble;
+  final bool? isPreViewApprove;
+  final CKBGModel? ckbg;
+  final List<CKBGDetailModel>? lstCKBGDetail;
+  final String? expiredDate;
+  final String? quotationDate;
+  final bool? isInvalid;
+  final String? userName;
   CreateCKBGParams({this.ckbg,this.lstCKBGDetail,this.isApproveAble = false,this.expiredDate,this.isPreViewApprove= false,this.quotationDate,this.updateNote = false,this.isInvalid=false,this.userName});
   @override
-  List<Object> get props => throw UnimplementedError();
+  List<Object?> get props => throw UnimplementedError();
 
   toJson() {
     return {
       "isPreViewApprove" : isPreViewApprove,
-      "ckBaoGia": ckbg.toJson(),
-      "ckBaoGiaDetail": lstCKBGDetail == null ? null : this.lstCKBGDetail.map((e) => e.toJson()).toList(),
+      "ckBaoGia": ckbg?.toJson(),
+      "ckBaoGiaDetail": lstCKBGDetail == null ? null : this.lstCKBGDetail!.map((e) => e.toJson()).toList(),
       "userName" : userName,
     };
   }

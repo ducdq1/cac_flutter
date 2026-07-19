@@ -1,7 +1,7 @@
 import 'package:citizen_app/features/paht/domain/entities/media_entity.dart';
 
 class MediaModel extends MediaEntity {
-  MediaModel({List<LocationUrlEntity> photos, List<LocationUrlEntity> videos})
+  MediaModel({List<LocationUrlEntity>? photos, List<LocationUrlEntity>? videos})
       : super(photos: photos, videos: videos);
 
   factory MediaModel.fromJson(Map json) {
@@ -22,7 +22,7 @@ class MediaModel extends MediaEntity {
 }
 
 class LocationUrlModel extends LocationUrlEntity {
-  LocationUrlModel({String relLocation, String location})
+  LocationUrlModel({String? relLocation, String? location})
       : super(relLocation: relLocation, location: location);
 
   factory LocationUrlModel.fromJson(Map json) {
@@ -39,7 +39,7 @@ class LocationUrlModel extends LocationUrlEntity {
 // import 'package:citizen_app/features/paht/domain/entities/media_entity.dart';
 
 // class MediaModel extends MediaEntity {
-//   MediaModel({List<String> photos, List<String> videos})
+//   MediaModel({List<String>? photos, List<String>? videos})
 //       : super(photos: photos, videos: videos);
 
 //   factory MediaModel.fromJson(Map json) {

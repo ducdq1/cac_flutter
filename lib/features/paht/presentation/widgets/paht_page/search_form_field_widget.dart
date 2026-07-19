@@ -19,13 +19,13 @@ class SearchFormFieldWidget extends StatefulWidget {
       required this.onEditingComplete,
         this.onClear});
 
-  bool isSearch;
-  bool isShowClearSearch;
+  bool? isSearch;
+  bool? isShowClearSearch;
   TextEditingController searchController;
-  FocusNode searchFocus;
-  Function onChanged;
-  Function onEditingComplete;
-  Function onClear;
+  FocusNode? searchFocus;
+  Function? onChanged;
+  Function? onEditingComplete;
+  Function? onClear;
   @override
   State<SearchFormFieldWidget> createState() => _SearchFormFieldWidgetState();
 }
@@ -46,8 +46,8 @@ class _SearchFormFieldWidgetState extends State<SearchFormFieldWidget> {
                 });
               },
               focusNode: widget.searchFocus,
-              onChanged: widget.onChanged,
-              onEditingComplete: widget.onEditingComplete,
+              onChanged: widget.onChanged == null ? null : (v) => widget.onChanged!(v),
+              onEditingComplete: widget.onEditingComplete == null ? null : () => widget.onEditingComplete!(),
               textInputAction: TextInputAction.search,
               onFieldSubmitted: (value) =>
                   FocusScope.of(context).requestFocus(FocusNode()),
@@ -84,7 +84,7 @@ class _SearchFormFieldWidgetState extends State<SearchFormFieldWidget> {
                         color: Color.fromRGBO(0, 0, 0, 0.25), width: 0)),
               )),
         ),
-        widget.isShowClearSearch
+        (widget.isShowClearSearch ?? false)
             ? Positioned(
           right: 0,
 
@@ -93,7 +93,7 @@ class _SearchFormFieldWidgetState extends State<SearchFormFieldWidget> {
                   child: InkWell(
                     onTap: () {
                       widget.searchController.clear();
-                      widget.onClear();
+                      widget.onClear?.call();
                       setState(() {
                         widget.isShowClearSearch = false;
                       });
@@ -115,7 +115,7 @@ class _SearchFormFieldWidgetState extends State<SearchFormFieldWidget> {
 }
 
 void changeFocus(
-    BuildContext context, FocusNode currentFocus, FocusNode nextFocus) {
+    BuildContext? context, FocusNode currentFocus, FocusNode nextFocus) {
   currentFocus.unfocus();
-  FocusScope.of(context).requestFocus(nextFocus);
+  FocusScope.of(context!).requestFocus(nextFocus);
 }

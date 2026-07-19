@@ -4,10 +4,10 @@ import 'package:google_fonts/google_fonts.dart';
 
 class InputWithTitleWidget extends StatefulWidget {
   InputWithTitleWidget(
-      {this.isRequired, this.textFieldWidget, this.titleInput,this.paddingTop = 10,this.fontSize=FONT_EX_LARGE});
-  final String titleInput;
+      {this.isRequired = false, this.textFieldWidget, this.titleInput,this.paddingTop = 10,this.fontSize=FONT_EX_LARGE});
+  final String? titleInput;
   final bool isRequired;
-  final Widget textFieldWidget;
+  final Widget? textFieldWidget;
   final double paddingTop;
   final double fontSize;
   @override
@@ -26,7 +26,7 @@ class _InputWithTitleWidgetState extends State<InputWithTitleWidget> {
             child: Row(
               children: [
                 Text(
-                  widget.titleInput,
+                  widget.titleInput ?? '',
                   style: GoogleFonts.inter(
                       color: PRIMARY_TEXT_COLOR,
                       fontSize:  widget.fontSize,
@@ -46,7 +46,7 @@ class _InputWithTitleWidgetState extends State<InputWithTitleWidget> {
         SizedBox(
           height: widget.paddingTop,
         ),
-        widget.textFieldWidget
+        widget.textFieldWidget ?? SizedBox()
       ],
     );
   }

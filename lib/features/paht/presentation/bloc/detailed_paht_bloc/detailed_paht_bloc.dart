@@ -19,29 +19,29 @@ class DetailedPahtBloc extends Bloc<DetailedPahtEvent, DetailedPahtState> {
   final GetDetailedPaht getDetailedPaht;
 
   DetailedPahtBloc({required this.getDetailedPaht})
-      : super(DetailedPahtInitial());
+      : super(DetailedPahtInitial()) {
+    on<DetailedPahtEvent>(_onEvent);
+  }
 
-  @override
-  Stream<DetailedPahtState> mapEventToState(
-    DetailedPahtEvent event,
-  ) async* {
+  Future<void> _onEvent(
+      DetailedPahtEvent event, Emitter<DetailedPahtState> emit) async {
     if (event is DetailedPahtFetching) {
       try {
-        yield DetailedPahtLoading();
+        emit(DetailedPahtLoading());
         await Future.delayed(Duration(milliseconds: 100));
         print('detail loading');
-        int userType = pref.getInt('userType');
-        String userName = getUserName();
+        int userType = pref.getInt('userType') ?? 0;
+        String? userName = getUserName();
         SearchProductModel paht = await getDetailedPaht(SearchProductParam(
             productCode: event.pahtId,
             isAgent: userType == 4,
             productId: event.productId,
             userName: userName,
             userType: userType));
-        yield DetailedPahtSuccess(paht: null, searchProductModel: paht);
+        emit(DetailedPahtSuccess(paht: null, searchProductModel: paht));
       } catch (error) {
         print(error);
-        yield DetailedPahtFailure(error: error.message);
+        emit(DetailedPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
   }

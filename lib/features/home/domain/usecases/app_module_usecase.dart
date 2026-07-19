@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 
 class GetListAppModulesUseCase
     implements UseCase<AppModuleModel, AppModuleParams> {
-  final AppModuleRepository repository;
+  final AppModuleRepository? repository;
 
   GetListAppModulesUseCase(this.repository);
 
@@ -18,11 +18,11 @@ class GetListAppModulesUseCase
 }
 
 class AppModuleParams extends Equatable {
-  final int provinceId;
-  final int userId;
+  final int? provinceId;
+  final int? userId;
 
   AppModuleParams({required this.provinceId, this.userId});
 
   @override
-  List<Object> get props => [provinceId];
+  List<Object?> get props => [provinceId];
 }

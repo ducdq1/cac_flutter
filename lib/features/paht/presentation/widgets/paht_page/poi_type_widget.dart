@@ -18,10 +18,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 const SIZE_ICON = 20.0;
 
 class PoiTypeWidget extends StatefulWidget {
-  final ScrollController scrollController;
-  final StopScrollController stopScrollController;
-  final Function(String) onChange;
-  final String initialValue;
+  final ScrollController? scrollController;
+  final StopScrollController? stopScrollController;
+  final Function(String)? onChange;
+  final String? initialValue;
 
   PoiTypeWidget(
       {Key? key,
@@ -37,8 +37,8 @@ class PoiTypeWidget extends StatefulWidget {
 
 class _PoiTypeWidgetState extends State<PoiTypeWidget>
     implements OnButtonClickListener {
-  TextEditingController textEditingController;
-  FocusNode _focusNode;
+  TextEditingController? textEditingController;
+  FocusNode? _focusNode;
 
   @override
   void initState() {
@@ -48,7 +48,7 @@ class _PoiTypeWidgetState extends State<PoiTypeWidget>
 
   @override
   Widget build(BuildContext context) {
-    return  null;
+    return SizedBox();
   }
 
   @override

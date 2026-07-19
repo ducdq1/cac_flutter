@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 abstract class SsoDataSource {
-  Future<AuthEntity> auth({String phone, String password});
+  Future<AuthEntity> auth({String? phone, String? password});
 }
 
 class SsoDataSourceImpl implements SsoDataSource {
@@ -17,16 +17,16 @@ class SsoDataSourceImpl implements SsoDataSource {
   SsoDataSourceImpl({required this.client, required this.networkRequest});
 
   @override
-  Future<AuthEntity> auth({String phone, String password}) async {
+  Future<AuthEntity> auth({String? phone, String? password}) async {
     try {
       final response = await client.post(
-        '$baseUrl/uaa/v1/staffs/login-sso',
+        Uri.parse('$baseUrl/uaa/v1/staffs/login-sso'),
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'Accept-Language': 'en',
         },
         body: jsonEncode(
-          <String, String>{
+          <String, String?>{
             "username": phone,
             "password": password,
             "osType": "MB"

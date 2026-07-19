@@ -9,12 +9,12 @@ import 'package:citizen_app/features/paht/data/models/paht_model.dart';
 import 'package:citizen_app/features/paht/data/models/product_model.dart';
 
 class ViewPriceDialog extends StatefulWidget {
-  final String giaNhap;
-  final Function onSubmit;
-  final String giaBan;
-  final String ngayCapNhat;
-  final Icon icon;
-  final ProductModel model;
+  final String? giaNhap;
+  final Function? onSubmit;
+  final String? giaBan;
+  final String? ngayCapNhat;
+  final Icon? icon;
+  final ProductModel? model;
 
   ViewPriceDialog(
       {this.onSubmit,
@@ -30,14 +30,14 @@ class ViewPriceDialog extends StatefulWidget {
 
 class _ViewPiceDialogState extends State<ViewPriceDialog>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
-  TabController _controller;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
+  late TabController _controller;
 
   @override
   void initState() {
     super.initState();
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
     _controller = new TabController(length: userType == 3 ? 2 : 1, vsync: this);
     // controller =
     //     AnimationController(vsync: this, duration: Duration(milliseconds: 450));
@@ -49,7 +49,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
 
   @override
   Widget build(BuildContext context) {
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
     return Center(
       child: Material(
         color: Colors.transparent,
@@ -81,7 +81,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                   height: 60,
                   child: Center(
                     child: Text(
-                      'NGÀY CẬP NHẬT: ' + formatTime(widget.ngayCapNhat),
+                      'NGÀY CẬP NHẬT: ' + formatTime(widget.ngayCapNhat ?? ''),
                       softWrap: true,
                       style: TextStyle(
                           fontSize: FONT_MIDDLE,
@@ -138,15 +138,17 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
               Center(
                 child: Container(
                   width: 160,
-                  child: RaisedButton(
+                  child: ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    elevation: 0,
-                    color: PRIMARY_COLOR,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
-                      side: BorderSide(color: PRIMARY_COLOR),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: PRIMARY_COLOR,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side: BorderSide(color: PRIMARY_COLOR),
+                      ),
                     ),
                     child: Center(
                       child: Text(
@@ -192,7 +194,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                       ),
                       SizedBox(height: 10),
                       Text(
-                        widget.model.price ?? 'Chưa có giá',
+                        widget.model?.price ?? 'Chưa có giá',
                         style: TextStyle(
                           fontSize: FONT_EX_MIDDLE,
                           color: Colors.orange,
@@ -220,7 +222,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                     ),
                     SizedBox(height: 10),
                     Text(
-                      widget.model.salePrice ?? 'Chưa có giá',
+                      widget.model?.salePrice ?? 'Chưa có giá',
                       style: TextStyle(
                         fontSize: FONT_EX_MIDDLE,
                         color: Colors.lightBlue,
@@ -251,7 +253,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                   ]),
                   SizedBox(height: 10),
                   Text(
-                    widget.model.priceDL ?? 'Chưa có giá',
+                    widget.model?.priceDL ?? 'Chưa có giá',
                     style: TextStyle(
                       fontSize: FONT_EX_MIDDLE,
                       color: Colors.green,
@@ -282,7 +284,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                       ),
                       SizedBox(height: 10),
                       Text(
-                        widget.model.priceNHAPKM ?? 'Chưa có giá',
+                        widget.model?.priceNHAPKM ?? 'Chưa có giá',
                         style: TextStyle(
                           fontSize: FONT_EX_MIDDLE,
                           color: Colors.orange,
@@ -317,7 +319,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                     ]),
                     SizedBox(height: 10),
                     Text(
-                      widget.model.priceBLKM ?? 'Chưa có giá',
+                      widget.model?.priceBLKM ?? 'Chưa có giá',
                       style: TextStyle(
                         fontSize: FONT_EX_MIDDLE,
                         color: Colors.lightBlue,
@@ -353,7 +355,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                   ]),
                   SizedBox(height: 5),
                   Text(
-                    widget.model.priceDLKM ?? 'Chưa có giá',
+                    widget.model?.priceDLKM ?? 'Chưa có giá',
                     style: TextStyle(
                       fontSize: FONT_EX_MIDDLE,
                       color: Colors.green,
@@ -392,7 +394,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                       ),
                       SizedBox(height: 10),
                       Text(
-                        widget.model.salePrice ?? 'Chưa có giá',
+                        widget.model?.salePrice ?? 'Chưa có giá',
                         style: TextStyle(
                           fontSize: FONT_EX_MIDDLE,
                           color: Colors.orange,
@@ -427,7 +429,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                     ]),
                     SizedBox(height: 10),
                     Text(
-                      widget.model.priceBLKM ?? 'Chưa có giá',
+                      widget.model?.priceBLKM ?? 'Chưa có giá',
                       style: TextStyle(
                         fontSize: FONT_EX_MIDDLE,
                         color: Colors.lightBlue,
@@ -458,7 +460,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                   ]),
                   SizedBox(height: 10),
                   Text(
-                    widget.model.priceDL ?? 'Chưa có giá',
+                    widget.model?.priceDL ?? 'Chưa có giá',
                     style: TextStyle(
                       fontSize: FONT_EX_MIDDLE,
                       color: Colors.green,
@@ -495,7 +497,7 @@ class _ViewPiceDialogState extends State<ViewPriceDialog>
                   ]),
                   SizedBox(height: 10),
                   Text(
-                    widget.model.priceDLKM ?? 'Chưa có giá',
+                    widget.model?.priceDLKM ?? 'Chưa có giá',
                     style: TextStyle(
                       fontSize: FONT_EX_MIDDLE,
                       color: Colors.redAccent,

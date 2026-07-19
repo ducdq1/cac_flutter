@@ -39,9 +39,9 @@ class AddressKeys {
 
 class FormAddressWidget extends StatefulWidget {
   final double scrollPadding;
-  final ScrollController scrollController;
-  final Function(State) onConnect;
-  final Function(FocusNode) focusNodeError;
+  final ScrollController? scrollController;
+  final Function(State)? onConnect;
+  final Function(FocusNode)? focusNodeError;
   final TextEditingController permanentWardController;
   final TextEditingController permanentDistrictController;
   final TextEditingController permanentProvinceController;
@@ -79,34 +79,34 @@ class FormAddressWidget extends StatefulWidget {
     this.scrollPadding = 200,
     this.onConnect,
     this.focusNodeError,
-    this.permanentDetailController,
-    this.currentDetailController,
-    this.currentDetailFocusNode,
-    this.currentDistrictController,
-    this.currentDistrictFocusNode,
-    this.currentProvinceController,
-    this.currentProvinceFocusNode,
-    this.currentWardController,
-    this.currentWardFocusNode,
-    this.permanentDetailFocusNode,
-    this.permanentDistrictController,
-    this.permanentDistrictFocusNode,
-    this.permanentProvinceController,
-    this.permanentProvinceFocusNode,
-    this.permanentWardController,
-    this.permanentWardFocusNode,
-    this.currentProvinceValueDefault,
-    this.currentDistrictValueDefault,
-    this.currentWardValueDefault,
-    this.permanentProvinceValueDefault,
-    this.permanentDistrictValueDefault,
-    this.permanentWardValueDefault,
-    this.permanentProvinceObserver,
-    this.permanentDistrictObserver,
-    this.permanentWardObserver,
-    this.currentProvinceObserver,
-    this.currentDistrictObserver,
-    this.currentWardObserver,
+    required this.permanentDetailController,
+    required this.currentDetailController,
+    required this.currentDetailFocusNode,
+    required this.currentDistrictController,
+    required this.currentDistrictFocusNode,
+    required this.currentProvinceController,
+    required this.currentProvinceFocusNode,
+    required this.currentWardController,
+    required this.currentWardFocusNode,
+    required this.permanentDetailFocusNode,
+    required this.permanentDistrictController,
+    required this.permanentDistrictFocusNode,
+    required this.permanentProvinceController,
+    required this.permanentProvinceFocusNode,
+    required this.permanentWardController,
+    required this.permanentWardFocusNode,
+    required this.currentProvinceValueDefault,
+    required this.currentDistrictValueDefault,
+    required this.currentWardValueDefault,
+    required this.permanentProvinceValueDefault,
+    required this.permanentDistrictValueDefault,
+    required this.permanentWardValueDefault,
+    required this.permanentProvinceObserver,
+    required this.permanentDistrictObserver,
+    required this.permanentWardObserver,
+    required this.currentProvinceObserver,
+    required this.currentDistrictObserver,
+    required this.currentWardObserver,
   });
   @override
   _FormAddressWidgetState createState() => _FormAddressWidgetState();
@@ -141,35 +141,35 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
   // FocusNode _currentProvinceFocusNode;
   // FocusNode _currentDetailFocusNode;
 
-  AddressControll _addressControll;
-  WardCommand _wardCommand;
-  DistrictCommand _districtCommand;
-  ProvinceCommand _provinceCommand;
+  late AddressControll _addressControll;
+  late WardCommand _wardCommand;
+  late DistrictCommand _districtCommand;
+  late ProvinceCommand _provinceCommand;
 
-  AddressEntity _permanentWard;
-  AddressEntity _permanentDistrict;
-  AddressEntity _permanentProvince;
-  AddressEntity _currentWard;
-  AddressEntity _currentDistrict;
-  AddressEntity _currentProvince;
+  AddressEntity? _permanentWard;
+  AddressEntity? _permanentDistrict;
+  AddressEntity? _permanentProvince;
+  AddressEntity? _currentWard;
+  AddressEntity? _currentDistrict;
+  AddressEntity? _currentProvince;
 
   // FocusNode _focusNodeError;
   bool _isChecked = true;
-  GlobalKey _keyError;
+  GlobalKey? _keyError;
 
   @override
   void scroll() {
     if (_keyError != null && context != null) {
-      RenderBox box = _keyError.currentContext.findRenderObject();
+      RenderBox box = _keyError!.currentContext!.findRenderObject() as RenderBox;
       Offset position = box.localToGlobal(Offset.zero);
       final _currentPosition = position.dy;
       final height = MediaQuery.of(context).size.height;
       // final keyboardPosition = MediaQuery.of(context).viewInsets.bottom;
       final keyboardPosition = 0.0;
       final centerPosition = (height - keyboardPosition) / 2.0 - 100;
-      final scrollPosition = widget.scrollController.position.pixels +
+      final scrollPosition = (widget.scrollController?.position.pixels ?? 0) +
           (_currentPosition - centerPosition);
-      widget.scrollController.animateTo(
+      widget.scrollController?.animateTo(
         scrollPosition,
         duration: Duration(milliseconds: 400),
         curve: Curves.fastOutSlowIn,
@@ -181,11 +181,11 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
   void _assignPermanentToCurrentAddress(bool isAssign) {
     if (isAssign == false) {
       _currentWard = _permanentWard;
-      widget.currentWardController.text = _currentWard.name;
+      widget.currentWardController.text = _currentWard?.name ?? "";
       _currentDistrict = _permanentDistrict;
-      widget.currentDistrictController.text = _currentDistrict.name;
+      widget.currentDistrictController.text = _currentDistrict?.name ?? "";
       _currentProvince = _permanentProvince;
-      widget.currentProvinceController.text = _currentProvince.name;
+      widget.currentProvinceController.text = _currentProvince?.name ?? "";
       widget.currentDetailController.text =
           widget.permanentDetailController.text;
     } else {
@@ -206,12 +206,12 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
   /// Optimiz options's API should return all of infomation
   /// related address.
   /// App just need to convert and use them instead
-  Future<AddressEntity> _compareAddress(
-      int parentId, AddressType addressType, String address) async {
+  Future<AddressEntity?> _compareAddress(
+      int? parentId, AddressType addressType, String address) async {
     print('$address, $parentId, $addressType');
     try {
       final addrs =
-          await _addressControll.addressCommands[addressType].execute(parentId);
+          await _addressControll.addressCommands[addressType]!.execute(parentId ?? 0);
       print('result:');
       print(addrs);
       if (addrs != null) {
@@ -238,24 +238,24 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
           AddressType.province,
           widget.permanentProvinceValueDefault,
         );
-        widget.permanentProvinceController.text = _permanentProvince.name;
+        widget.permanentProvinceController.text = _permanentProvince?.name ?? "";
         if (_permanentProvince != null &&
             (widget.permanentDistrictValueDefault?.isNotEmpty ?? false)) {
           _permanentDistrict = await _compareAddress(
-            _permanentProvince.id,
+            _permanentProvince!.id,
             AddressType.district,
             widget.permanentDistrictValueDefault,
           );
-          widget.permanentDistrictController.text = _permanentDistrict.name;
+          widget.permanentDistrictController.text = _permanentDistrict?.name ?? "";
 
           if (_permanentDistrict != null &&
               (widget.permanentWardValueDefault?.isNotEmpty ?? false)) {
             _permanentWard = await _compareAddress(
-              _permanentDistrict.id,
+              _permanentDistrict!.id,
               AddressType.ward,
               widget.permanentWardValueDefault,
             );
-            widget.permanentWardController.text = _permanentWard.name;
+            widget.permanentWardController.text = _permanentWard?.name ?? "";
           }
         }
       }
@@ -266,24 +266,24 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
           AddressType.province,
           widget.currentProvinceValueDefault,
         );
-        widget.currentProvinceController.text = _currentProvince.name;
+        widget.currentProvinceController.text = _currentProvince?.name ?? "";
         if (_currentProvince != null &&
             (widget.currentDistrictValueDefault?.isNotEmpty ?? false)) {
           _currentDistrict = await _compareAddress(
-            _currentProvince.id,
+            _currentProvince!.id,
             AddressType.district,
             widget.currentDistrictValueDefault,
           );
-          widget.currentDistrictController.text = _currentDistrict.name;
+          widget.currentDistrictController.text = _currentDistrict?.name ?? "";
 
           if (_currentDistrict != null &&
               (widget.currentWardValueDefault?.isNotEmpty ?? false)) {
             _currentWard = await _compareAddress(
-              _currentDistrict.id,
+              _currentDistrict!.id,
               AddressType.ward,
               widget.currentWardValueDefault,
             );
-            widget.currentWardController.text = _currentWard.name;
+            widget.currentWardController.text = _currentWard?.name ?? "";
           }
         }
       }
@@ -295,7 +295,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
 
   @override
   void initState() {
-    widget.onConnect(this);
+    widget.onConnect?.call(this);
 
     // _permanentWardController = TextEditingController();
     // _permanentDistrictController = TextEditingController();
@@ -359,7 +359,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
               if (_keyError == null) {
                 _keyError = AddressKeys.permanentProvinceKey;
               }
@@ -382,7 +382,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
 
               if (_keyError == null) {
                 _keyError = AddressKeys.permanentDistrictKey;
@@ -407,7 +407,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
 
               if (_keyError == null) {
                 _keyError = AddressKeys.permanentWardKey;
@@ -426,7 +426,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
           ),
           Theme(
@@ -435,9 +435,9 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
             ),
             child: CheckboxListTile(
               value: _isChecked,
-              onChanged: (bool value) {
+              onChanged: (bool? value) {
                 setState(() {
-                  _isChecked = value;
+                  _isChecked = value ?? false;
                 });
                 _assignPermanentToCurrentAddress(_isChecked);
               },
@@ -474,7 +474,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
 
               if (_keyError == null) {
                 _keyError = AddressKeys.currentProvinceKey;
@@ -500,7 +500,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
 
               if (_keyError == null) {
                 _keyError = AddressKeys.currentDistrictKey;
@@ -528,7 +528,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
 
               if (_keyError == null) {
                 _keyError = AddressKeys.currentWardKey;
@@ -550,7 +550,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               // if (_focusNodeError == null) {
               //   _focusNodeError = focusNode;
               // }
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
           ),
           SizedBox(height: 20),
@@ -570,13 +570,13 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               builder: (_) => AddressPickerPage(
                 title: trans(WARDS),
                 addressCommand: _wardCommand,
-                parentId: _permanentDistrict.id,
+                parentId: _permanentDistrict!.id,
               ),
             ),
           );
 
           if (_permanentWard != null) {
-            widget.permanentWardController.text = _permanentWard.name;
+            widget.permanentWardController.text = _permanentWard?.name ?? "";
           }
         }
         break;
@@ -588,13 +588,13 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               builder: (_) => AddressPickerPage(
                 title: trans(DISTRICT),
                 addressCommand: _districtCommand,
-                parentId: _permanentProvince.id,
+                parentId: _permanentProvince!.id,
               ),
             ),
           );
 
           if (_permanentDistrict != null) {
-            widget.permanentDistrictController.text = _permanentDistrict.name;
+            widget.permanentDistrictController.text = _permanentDistrict?.name ?? "";
             widget.permanentWardController.clear();
             _permanentWard = null;
           }
@@ -611,7 +611,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
           ),
         );
         if (_permanentProvince != null) {
-          widget.permanentProvinceController.text = _permanentProvince.name;
+          widget.permanentProvinceController.text = _permanentProvince?.name ?? "";
           // Clear District, Ward when Province deselected
           // Clear value in InputAddressForm
           // Reset value address entity of them
@@ -629,13 +629,13 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
               builder: (_) => AddressPickerPage(
                 title: trans(WARDS),
                 addressCommand: _wardCommand,
-                parentId: _currentDistrict.id,
+                parentId: _currentDistrict!.id,
               ),
             ),
           );
 
           if (_currentWard != null) {
-            widget.currentWardController.text = _currentWard.name;
+            widget.currentWardController.text = _currentWard?.name ?? "";
           }
         }
         break;
@@ -646,14 +646,14 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
             MaterialPageRoute(
               builder: (_) => AddressPickerPage(
                 title: trans(DISTRICT),
-                parentId: _currentProvince.id,
+                parentId: _currentProvince!.id,
                 addressCommand: _districtCommand,
               ),
             ),
           );
 
           if (_currentDistrict != null) {
-            widget.currentDistrictController.text = _currentDistrict.name;
+            widget.currentDistrictController.text = _currentDistrict?.name ?? "";
             _currentWard = null;
             widget.currentWardController.clear();
           }
@@ -670,7 +670,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
           ),
         );
         if (_currentProvince != null) {
-          widget.currentProvinceController.text = _currentProvince.name;
+          widget.currentProvinceController.text = _currentProvince?.name ?? "";
           widget.currentWardController.clear();
           widget.currentDistrictController.clear();
           _currentDistrict = null;

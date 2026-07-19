@@ -72,7 +72,7 @@ class _ListViewImageItemWidgetState extends State<ListViewImageItemWidget> {
                   tag: widget.url ?? '${Random().nextInt(10000)}',
                   child: FadeInImage.memoryNetwork(
                     placeholder: kTransparentImage,
-                    image: widget.url.imageUrl,
+                    image: widget.url.imageUrl ?? '',
                     fit: BoxFit.cover,
                     width: 120.0,
                     height: 160.0,

@@ -8,7 +8,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 Future showDeleteConfirmDialog(
-    {BuildContext context, Function onSubmit, Bloc bloc}) async {
+    {required BuildContext context, Function? onSubmit, Bloc? bloc}) async {
   return await showDialog(
       context: context,
       builder: (_) {
@@ -24,7 +24,7 @@ Future showDeleteConfirmDialog(
 }
 
 class DeleteConfirmDialog extends StatefulWidget {
-  final Function onSubmit;
+  final Function? onSubmit;
 
   DeleteConfirmDialog({this.onSubmit});
 
@@ -65,15 +65,17 @@ class _DeleteConfirmDialogState extends State<DeleteConfirmDialog> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
 
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    elevation: 0,
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
-                      side: BorderSide(color: PRIMARY_COLOR),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side: BorderSide(color: PRIMARY_COLOR),
+                      ),
                     ),
                     child: Center(
                       child: Text(
@@ -86,12 +88,16 @@ class _DeleteConfirmDialogState extends State<DeleteConfirmDialog> {
                     ),
                   ),
               SizedBox(width: 20,),
-                  RaisedButton(
-                    onPressed: widget.onSubmit,
-                    elevation: 0,
-                    color: Colors.red,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
+                  ElevatedButton(
+                    onPressed: widget.onSubmit == null
+                        ? null
+                        : () => widget.onSubmit!(),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: Colors.red,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                      ),
                     ),
                     child: Center(
                       child: Text(

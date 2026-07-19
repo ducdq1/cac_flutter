@@ -4,24 +4,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'input_decorator_custom.dart';
+import 'c_input_decoration.dart';
 import 'text_form_field_custom.dart';
 
 class InputMultipleLineWidget extends StatefulWidget {
-  final String label;
+  final String? label;
   final bool isRequired;
   final FocusNode focusNode;
   final TextInputType textInputType;
   final TextEditingController controller;
-  final List<Validate> validates;
+  final List<Validate>? validates;
   final double scrollPadding;
   final bool readOnly;
-  final String defaultValue;
-  final String hintText;
+  final String? defaultValue;
+  final String? hintText;
   final int minLines;
   final int maxLines;
-  final Function focusAction;
-  final Function focusError;
+  final Function? focusAction;
+  final Function? focusError;
   final TextInputAction textInputAction;
   final TextAlignVertical textAlignVertical;
 
@@ -88,13 +88,13 @@ class _InputMultipleLineWidgetState extends State<InputMultipleLineWidget> {
           color: PRIMARY_TEXT_COLOR,
         ),
         onFieldSubmitted: (String value) {
-          widget.focusAction();
+          widget.focusAction?.call();
         },
-        validator: (String value) {
+        validator: (String? value) {
           if (widget.validates != null) {
-            for (var validate in widget.validates) {
+            for (var validate in widget.validates!) {
               if (validate.validate(value) != null) {
-                widget.focusError(widget.focusNode);
+                widget.focusError?.call(widget.focusNode);
                 return validate.validate(value);
               }
             }

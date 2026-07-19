@@ -5,11 +5,11 @@ import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
 
 class InputDialog extends StatefulWidget {
-  final String value;
-  final Function onSubmit;
-  final String title;
-  final Icon icon;
-  final String submitTitle;
+  final String? value;
+  final Function? onSubmit;
+  final String? title;
+  final Icon? icon;
+  final String? submitTitle;
   final bool isWaitingLoadding;
 
   InputDialog(
@@ -26,16 +26,16 @@ class InputDialog extends StatefulWidget {
 
 class _InputDialogState extends State<InputDialog>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
-  TextEditingController textEditingController;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
+  late TextEditingController textEditingController;
   bool isSubmitting = false;
 
   @override
   void initState() {
     super.initState();
     textEditingController = TextEditingController();
-    textEditingController.text = widget.value;
+    textEditingController.text = widget.value ?? '';
     controller =
         AnimationController(vsync: this, duration: Duration(milliseconds: 450));
     scaleAnimation =
@@ -77,7 +77,7 @@ class _InputDialogState extends State<InputDialog>
                 // ),
                 // SizedBox(height: 20),
                 Text(
-                  widget.title,
+                  widget.title ?? '',
                   style: TextStyle(
                       fontSize: FONT_LARGE,
                       color: PRIMARY_COLOR,
@@ -102,15 +102,17 @@ class _InputDialogState extends State<InputDialog>
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    RaisedButton(
+                    ElevatedButton(
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      elevation: 0,
-                      color: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18.0),
-                        side: BorderSide(color: PRIMARY_COLOR),
+                      style: ElevatedButton.styleFrom(
+                        elevation: 0,
+                        backgroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18.0),
+                          side: BorderSide(color: PRIMARY_COLOR),
+                        ),
                       ),
                       child: Center(
                         child: Text(
@@ -122,16 +124,18 @@ class _InputDialogState extends State<InputDialog>
                         ),
                       ),
                     ),
-                    RaisedButton(
+                    ElevatedButton(
                       onPressed: () {
                         Navigator.of(context).pop();
-                        widget.onSubmit(textEditingController.text);
+                        widget.onSubmit?.call(textEditingController.text);
                       },
-                      elevation: 0,
-                      color: PRIMARY_COLOR,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18.0),
-                        side: BorderSide(color: PRIMARY_COLOR),
+                      style: ElevatedButton.styleFrom(
+                        elevation: 0,
+                        backgroundColor: PRIMARY_COLOR,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18.0),
+                          side: BorderSide(color: PRIMARY_COLOR),
+                        ),
                       ),
                       child: Center(
                         child: Row(

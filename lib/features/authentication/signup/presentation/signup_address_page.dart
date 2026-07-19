@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 
 import 'bloc/signup_state.dart';
 import 'widgets/signup_address_page/form_address_widget.dart';
@@ -22,7 +22,7 @@ class SignUpAddressPage extends StatefulWidget {
 }
 
 class _SignUpAddressPageState extends State<SignUpAddressPage> {
-  ScrollController _scrollController;
+  late ScrollController _scrollController;
 
   @override
   void initState() {
@@ -64,7 +64,7 @@ class _SignUpAddressPageState extends State<SignUpAddressPage> {
               Navigator.pop(context);
               print(state.message);
               Fluttertoast.showToast(
-                msg: state.message,
+                msg: state.message ?? '',
                 toastLength: Toast.LENGTH_SHORT,
                 gravity: ToastGravity.BOTTOM,
                 timeInSecForIosWeb: 1,

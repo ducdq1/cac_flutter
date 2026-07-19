@@ -20,7 +20,7 @@ class FingerPrintWidget extends StatefulWidget {
 
 class _FingerPrintWidgetState extends State<FingerPrintWidget> {
   final pref = singleton<SharedPreferences>();
-  bool _canCheckBiometric;
+  bool? _canCheckBiometric;
   String autherized = "Not autherized";
 
   @override
@@ -37,7 +37,7 @@ class _FingerPrintWidgetState extends State<FingerPrintWidget> {
   }
 
   Future<void> _checkBiometric() async {
-    bool canCheckBiometric;
+    bool? canCheckBiometric;
     try {
     } on PlatformException catch (e) {
       print(e);

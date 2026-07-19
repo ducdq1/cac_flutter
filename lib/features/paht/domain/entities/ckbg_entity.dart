@@ -5,22 +5,22 @@ import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
 import 'package:equatable/equatable.dart';
 
 class CKBGEntity extends Equatable {
-  int ckbgId;
-  String ckbgNumber;
-  String cusName;
-  String cusAddress;
-  String cusPhone;
-  String createUserCode;
-  int type;
-  int status;
-  int totalPrice;
-  String modifyDate;
-  String ckbgDate;
-  String createUserFullName;
-  String fileName;
-  bool isInvalid;
-  String ckbgUserName;
-  String content;
+  int? ckbgId;
+  String? ckbgNumber;
+  String? cusName;
+  String? cusAddress;
+  String? cusPhone;
+  String? createUserCode;
+  int? type;
+  int? status;
+  int? totalPrice;
+  String? modifyDate;
+  String? ckbgDate;
+  String? createUserFullName;
+  String? fileName;
+  bool? isInvalid;
+  String? ckbgUserName;
+  String? content;
 
   CKBGEntity(
       {this.ckbgId,
@@ -46,5 +46,5 @@ class CKBGEntity extends Equatable {
 
   @override
   // TODO: implement props
-  List<Object> get props => throw UnimplementedError();
+  List<Object?> get props => throw UnimplementedError();
 }

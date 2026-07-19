@@ -1,7 +1,7 @@
 import 'package:citizen_app/features/paht/domain/entities/entities.dart';
 
 class StatusModel extends StatusEntity {
-  StatusModel({int id, String name}) : super(id: id, name: name);
+  StatusModel({int? id, String? name}) : super(id: id, name: name);
 
   factory StatusModel.fromJson(Map<String, dynamic> json) {
     return StatusModel(

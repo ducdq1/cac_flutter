@@ -7,7 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:video_player/video_player.dart';
 
 class ListViewVideoItemWidget extends StatefulWidget {
-  final String url;
+  final String? url;
 
   ListViewVideoItemWidget({this.url});
   @override
@@ -16,8 +16,8 @@ class ListViewVideoItemWidget extends StatefulWidget {
 }
 
 class _ListViewVideoItemWidgetState extends State<ListViewVideoItemWidget> {
-  VideoPlayerController _controller;
-  Future<void> _initializeVideoPlayerFuture;
+  late VideoPlayerController _controller;
+  late Future<void> _initializeVideoPlayerFuture;
 
   @override
   void initState() {

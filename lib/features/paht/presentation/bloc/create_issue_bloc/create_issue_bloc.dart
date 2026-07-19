@@ -16,43 +16,43 @@ class CreateIssueBloc extends Bloc<CreateIssueEvent, CreateIssueState> {
   final GetQuotationDetail getQuotationDetailPaht;
   final UpdatePaht updatePaht;
   CreateIssueBloc({required this.createIssuePaht, required this.updatePaht,required this.getQuotationDetailPaht})
-      : super(CreateIssueInitial());
+      : super(CreateIssueInitial()) {
+    on<CreateIssueEvent>(_onEvent);
+  }
 
-  @override
-  Stream<CreateIssueState> mapEventToState(
-    CreateIssueEvent event,
-  ) async* {
+  Future<void> _onEvent(
+      CreateIssueEvent event, Emitter<CreateIssueState> emit) async {
     if (event is CreateIssueButtonPresseEvent) {
-      yield CreateIssueLoading();
+      emit(CreateIssueLoading());
       try {
         // if (event.type == 0) {
-        String result = await createIssuePaht(event.quotationParams);
+        String result = await createIssuePaht(event.quotationParams!);
 
-        yield CreateIssueSuccess(fileName: result);
+        emit(CreateIssueSuccess(fileName: result));
       } catch (error) {
-        yield CreateIssueFailure(error: error);
+        emit(CreateIssueFailure(error: error));
       }
     }
 
     if (event is UpdateSaleDateEvent) {
-      yield CreateIssueLoading();
+      emit(CreateIssueLoading());
       try {
         // if (event.type == 0) {
-        String result = await createIssuePaht(event.quotationParams);
+        String result = await createIssuePaht(event.quotationParams!);
 
-        yield CreateIssueSuccess(fileName: result);
+        emit(CreateIssueSuccess(fileName: result));
       } catch (error) {
-        yield CreateIssueFailure(error: error);
+        emit(CreateIssueFailure(error: error));
       }
     }
 
     if(event is GetListQuotationDetailEvent){
       try {
-        yield GetListQuotationDetailLoading();
-        List<QuotationDetailModel>  listQuotationDetailModel=   await getQuotationDetailPaht(event.id);
-        yield GetListQuotationDetailSuccess(listQuotationDetailModel :listQuotationDetailModel);
+        emit(GetListQuotationDetailLoading());
+        List<QuotationDetailModel>  listQuotationDetailModel=   await getQuotationDetailPaht(event.id ?? 0);
+        emit(GetListQuotationDetailSuccess(listQuotationDetailModel :listQuotationDetailModel));
       } catch (error) {
-        yield CreateIssueFailure(error: error);
+        emit(CreateIssueFailure(error: error));
       }
     }
   }

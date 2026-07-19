@@ -1,7 +1,7 @@
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/validate.dart';
-import 'package:citizen_app/features/common/widgets/inputs/input_decorator_custom.dart';
+import 'package:citizen_app/features/common/widgets/inputs/c_input_decoration.dart';
 import 'package:citizen_app/features/common/widgets/inputs/text_form_field_custom.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -11,22 +11,22 @@ abstract class OnInputAddressClickListener {
 }
 
 class InputOpenTimeWidget extends StatefulWidget {
-  final FocusNode focusNode;
-  final Function focusError;
+  final FocusNode? focusNode;
+  final Function? focusError;
   final TextEditingController controller;
-  final String label;
+  final String? label;
   final bool isRequired;
-  final List<Validate> validates;
+  final List<Validate>? validates;
   final double scrollPadding;
   final bool scrollPaddingForTop;
-  final String id;
-  final State ctx;
-  String hint;
-  final Key key;
-  final String defaultValue;
+  final String? id;
+  final State? ctx;
+  String? hint;
+  final String? defaultValue;
 
   InputOpenTimeWidget(
-      {this.controller,
+      {Key? key,
+      required this.controller,
       this.focusNode,
       this.label,
       this.scrollPaddingForTop = false,
@@ -37,8 +37,8 @@ class InputOpenTimeWidget extends StatefulWidget {
       required this.id,
       this.focusError,
       this.hint,
-      this.key,
-      this.defaultValue});
+      this.defaultValue})
+      : super(key: key);
 
   @override
   _InputOpenTimeWidgetState createState() => _InputOpenTimeWidgetState();
@@ -51,12 +51,12 @@ class _InputOpenTimeWidgetState extends State<InputOpenTimeWidget> {
   void initState() {
     //widget.hint = widget.label;
     if (widget.controller.text.isEmpty && widget.defaultValue != null) {
-      widget.controller.text = widget.defaultValue;
+      widget.controller.text = widget.defaultValue ?? "";
     }
 
     widget.controller.addListener(() {
       if (widget.controller.text.isEmpty) {
-        widget.controller.text = widget.hint;
+        widget.controller.text = widget.hint ?? "";
       }
     });
     super.initState();
@@ -71,22 +71,22 @@ class _InputOpenTimeWidgetState extends State<InputOpenTimeWidget> {
         readOnly: _readOnly,
         textAlign: TextAlign.center,
         onTap: () {
-          (widget.ctx as OnInputAddressClickListener).onClick(widget.id);
+          (widget.ctx as OnInputAddressClickListener).onClick(widget.id ?? "");
         },
         focusNode: widget.focusNode,
         style: GoogleFonts.inter(
           fontSize: FONT_EX_MIDDLE,
           color: PRIMARY_TEXT_COLOR,
         ),
-        validator: (String value) {
+        validator: (String? value) {
           if (widget.validates != null) {
             if (value == widget.hint) {
-              widget.focusError(widget.focusNode);
+              widget.focusError?.call(widget.focusNode);
               return trans(LABEL_REQUIRED_FIELD_SELECTED);
             }
-            for (var validate in widget.validates) {
+            for (var validate in widget.validates!) {
               if (validate.validate(value) != null) {
-                widget.focusError(widget.focusNode);
+                widget.focusError?.call(widget.focusNode);
                 return validate.validate(value);
               }
             }

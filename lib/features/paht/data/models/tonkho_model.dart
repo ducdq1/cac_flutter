@@ -8,10 +8,10 @@ import 'package:citizen_app/features/paht/domain/entities/tonkho_entity.dart';
 
 class TonKhoModel extends TonKhoEntity {
   TonKhoModel({
-    String sError,
-    double so_luong,
-    String dvt,
-    String ten_vt,
+    String? sError,
+    double? so_luong,
+    String? dvt,
+    String? ten_vt,
   }) : super(sError: sError, so_luong: so_luong, dvt: dvt, ten_vt: ten_vt);
 
   factory TonKhoModel.fromJson(Map json) {

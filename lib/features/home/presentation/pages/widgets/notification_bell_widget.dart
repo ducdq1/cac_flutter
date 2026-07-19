@@ -8,7 +8,7 @@ import 'package:citizen_app/features/home/presentation/bloc/bloc/home_page_bloc.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 
 class NotificationBellWidget extends StatefulWidget {
   @override

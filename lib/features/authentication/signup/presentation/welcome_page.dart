@@ -89,11 +89,13 @@ class _WelcomePageState extends State<WelcomePage> {
                           ),
                         ),
                         SizedBox(height: 45),
-                        RaisedButton(
-                          elevation: 0,
-                          color: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(36.0),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            elevation: 0,
+                            backgroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(36.0),
+                            ),
                           ),
                           child: Center(
                             child: Padding(

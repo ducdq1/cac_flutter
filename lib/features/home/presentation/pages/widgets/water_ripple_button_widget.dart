@@ -15,7 +15,7 @@ class WaterRippleButtonWidget extends StatefulWidget {
 
 class _WaterRippleButtonWidgetState extends State<WaterRippleButtonWidget>
     with TickerProviderStateMixin {
-  AnimationController _controller;
+  late AnimationController _controller;
 
   @override
   void initState() {

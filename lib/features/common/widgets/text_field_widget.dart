@@ -23,27 +23,27 @@ class TextFieldWidget extends StatefulWidget {
       required this.isShowSuffixIcon,
       this.onChange,
       this.errorText,
-      this.key,
+      Key? key,
       this.maxLines,
-      this.hintText});
-  final Key key;
+      this.hintText})
+      : super(key: key);
   final TextEditingController controller;
   final TextInputType textInputType;
-  final Icon icon;
-  final bool obscureText;
-  final Widget suffixIcon;
-  final FocusNode focusNode;
-  final Function onFieldSubmitted;
+  final Icon? icon;
+  final bool? obscureText;
+  final Widget? suffixIcon;
+  final FocusNode? focusNode;
+  final Function? onFieldSubmitted;
   final bool isDone;
-  final int maxLength;
-  final Function validator;
+  final int? maxLength;
+  final Function? validator;
   final Color color;
-  final Function onTap;
+  final Function? onTap;
   final bool isShowSuffixIcon;
-  final Function onChange;
-  final String errorText;
-  final int maxLines;
-  final String hintText;
+  final Function? onChange;
+  final String? errorText;
+  final int? maxLines;
+  final String? hintText;
   @override
   State<TextFieldWidget> createState() => _TextFieldWidgetState();
 }
@@ -52,19 +52,20 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      key: widget.key,
-      onChanged: widget.onChange,
-      onTap: widget.onTap,
+      onChanged: widget.onChange == null ? null : (v) => widget.onChange!(v),
+      onTap: widget.onTap == null ? null : () => widget.onTap!(),
       cursorColor: Colors.blue,
       obscuringCharacter: "*",
       focusNode: widget.focusNode,
-      onFieldSubmitted: widget.onFieldSubmitted,
+      onFieldSubmitted: widget.onFieldSubmitted == null
+          ? null
+          : (v) => widget.onFieldSubmitted!(v),
       textInputAction:
           widget.isDone ? TextInputAction.done : TextInputAction.next,
-      obscureText: widget.obscureText == null ? false : widget.obscureText,
+      obscureText: widget.obscureText ?? false,
       style: GoogleFonts.inter(fontSize: FONT_MIDDLE, color: Color(0xff617882)),
-      maxLength: widget.maxLength == null ? null : widget.maxLength,
-      maxLines: widget.maxLines == null ? 1 : widget.maxLines,
+      maxLength: widget.maxLength,
+      maxLines: widget.maxLines ?? 1,
       decoration: InputDecoration(
           hintText: widget.hintText,
           border: OutlineInputBorder(
@@ -95,7 +96,7 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
                             ),
                           ),
                         )
-                      : widget.suffixIcon,
+                      : widget.suffixIcon!,
                 )
               : null,
           contentPadding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
@@ -110,7 +111,8 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
               ),
               borderSide: BorderSide(color: Color(0xffC7D0DB), width: 1))),
       keyboardType: widget.textInputType,
-      validator: widget.validator,
+      validator:
+          widget.validator == null ? null : (v) => widget.validator!(v),
       controller: widget.controller,
     );
   }

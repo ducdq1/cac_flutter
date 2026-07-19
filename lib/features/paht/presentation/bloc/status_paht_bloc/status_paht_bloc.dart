@@ -18,28 +18,28 @@ class StatusPahtBloc extends Bloc<StatusPahtEvent, StatusPahtState> {
   StatusPahtBloc(
       {required this.getListStatusPublic,
       required this.getListStatusPersonal})
-      : super(StatusPahtInitial());
+      : super(StatusPahtInitial()) {
+    on<StatusPahtEvent>(_onEvent);
+  }
 
-  @override
-  Stream<StatusPahtState> mapEventToState(
-    StatusPahtEvent event,
-  ) async* {
+  Future<void> _onEvent(
+      StatusPahtEvent event, Emitter<StatusPahtState> emit) async {
     if (event is ListStatusPublicFetched) {
-      yield StatusPahtLoading();
+      emit(StatusPahtLoading());
       try {
-        List<StatusModel> listStatus = await getListStatusPublic(NoParams());
-        yield StatusPahtSuccess(listStatus: listStatus);
+        List<StatusModel> listStatus = (await getListStatusPublic(NoParams())).cast<StatusModel>();
+        emit(StatusPahtSuccess(listStatus: listStatus));
       } catch (error) {
-        yield StatusPahtFailure(error: error.message);
+        emit(StatusPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
     if (event is ListStatusPersonalFetched) {
-      yield StatusPahtLoading();
+      emit(StatusPahtLoading());
       try {
-        List<StatusModel> listStatus = await getListStatusPersonal(NoParams());
-        yield StatusPahtSuccess(listStatus: listStatus);
+        List<StatusModel> listStatus = (await getListStatusPersonal(NoParams())).cast<StatusModel>();
+        emit(StatusPahtSuccess(listStatus: listStatus));
       } catch (error) {
-        yield StatusPahtFailure(error: error.message);
+        emit(StatusPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
   }

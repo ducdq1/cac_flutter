@@ -1,31 +1,31 @@
 import 'package:citizen_app/features/authentication/signup/data/models/signup_model.dart';
 
 abstract class SignUpEntity {
-  String phone;
-  String password;
-  String name;
-  String dob;
-  int gender;
-  String email;
-  String identityNo;
-  String permanentAddress;
-  String permanentProvince;
-  String permanentDistrict;
-  String permanentWard;
-  String permanentProvinceName;
-  String permanentDistrictName;
-  String permanentWardName;
+  String? phone;
+  String? password;
+  String? name;
+  String? dob;
+  int? gender;
+  String? email;
+  String? identityNo;
+  String? permanentAddress;
+  String? permanentProvince;
+  String? permanentDistrict;
+  String? permanentWard;
+  String? permanentProvinceName;
+  String? permanentDistrictName;
+  String? permanentWardName;
 
-  String currentAddress;
-  String currentProvince;
-  String currentDistrict;
-  String currentWard;
+  String? currentAddress;
+  String? currentProvince;
+  String? currentDistrict;
+  String? currentWard;
 
-  String currentProvinceName;
-  String currentDistrictName;
-  String currentWardName;
-  String captchaId;
-  String captcha;
+  String? currentProvinceName;
+  String? currentDistrictName;
+  String? currentWardName;
+  String? captchaId;
+  String? captcha;
 
   // SignUpEntity(
   //   {
@@ -49,7 +49,8 @@ abstract class SignUpEntity {
   //   }
   // );
 
-  copyWith(SignUpEntity another) {
+  copyWith(SignUpEntity? another) {
+    if (another == null) return this;
     final copy = SignUpModel();
     copy.password = another.password ?? this.password;
     copy.phone = another.phone ?? this.phone;

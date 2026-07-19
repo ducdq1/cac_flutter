@@ -42,9 +42,9 @@ class ChooseProductPage extends StatefulWidget {
 }
 
 class SearchProductParam extends Equatable {
-  final String productCode;
-  final String productName;
-  final String userName;
+  final String? productCode;
+  final String? productName;
+  final String? userName;
   final bool isApproveAble;
 
   SearchProductParam(
@@ -69,26 +69,26 @@ class SearchProductParam extends Equatable {
 class _ChooseProductPageState extends State<ChooseProductPage>
     with TickerProviderStateMixin
     implements OnButtonClickListener {
-  TabController _controller;
+  late TabController _controller;
   final tabs = [trans(TITLE_INFORMATION_SCREEN), trans(LABEL_MEDIA_PAHT)];
-  int _index;
-  PahtDetailArgument arg;
-  String productCode;
-  int productId;
-  ProductModel productModel;
-  TonKhoModel tonKhoModel;
+  late int _index;
+  late PahtDetailArgument arg;
+  late String productCode;
+  late int productId;
+  late ProductModel productModel;
+  late TonKhoModel tonKhoModel;
   bool firstLoad = true;
-  FocusNode _passFocusNode;
-  TextEditingController _passController;
-  TextEditingController _notController;
-  TextEditingController _priceController;
-  FocusNode _priceFocusNode;
-  FocusNode _noteFocusNode;
+  late FocusNode _passFocusNode;
+  late TextEditingController _passController;
+  late TextEditingController _notController;
+  late TextEditingController _priceController;
+  late FocusNode _priceFocusNode;
+  late FocusNode _noteFocusNode;
   int selectedImageId = -1;
-  ImageModel image;
-  QuotationDetailModel quotationDetailModel;
+  ImageModel? image;
+  QuotationDetailModel? quotationDetailModel;
   bool isApproveAble = false;
-  TextEditingController expireDateController;
+  late TextEditingController expireDateController;
   int userType =0 ;
   final pref = singleton<SharedPreferences>();
 
@@ -115,24 +115,24 @@ class _ChooseProductPageState extends State<ChooseProductPage>
 
   @override
   Widget build(BuildContext context) {
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
 
     if (firstLoad) {
       firstLoad = false;
-      arg = ModalRoute.of(context).settings.arguments as PahtDetailArgument;
-      productCode = arg.productCode;
-      productId = arg.productId;
+      arg = ModalRoute.of(context)!.settings.arguments as PahtDetailArgument;
+      productCode = arg.productCode ?? '';
+      productId = arg.productId ?? 0;
       quotationDetailModel = arg.quotationDetailModel;
       if (quotationDetailModel != null) {
-        _passController.text = quotationDetailModel.amount.toString().replaceAll(RegExp(r"([.]*0)(?!.*\d)"), "");
-        _notController.text = quotationDetailModel.note;
-        selectedImageId = quotationDetailModel.attachId;
-        isApproveAble = arg.isApproveAble;
+        _passController.text = quotationDetailModel!.amount.toString().replaceAll(RegExp(r"([.]*0)(?!.*\d)"), "");
+        _notController.text = quotationDetailModel!.note ?? '';
+        selectedImageId = quotationDetailModel!.attachId ?? -1;
+        isApproveAble = arg.isApproveAble ?? false;
         if (isApproveAble) {
           setState(() {
-            _priceController.text = quotationDetailModel.price != null
+            _priceController.text = quotationDetailModel!.price != null
                 ? NumberFormat.decimalPattern()
-                    .format(quotationDetailModel.price)
+                    .format(quotationDetailModel!.price)
                 : "";
           });
         }
@@ -155,10 +155,10 @@ class _ChooseProductPageState extends State<ChooseProductPage>
           }, builder: (context, state) {
             child:
             if (state is DetailedPahtSuccess) {
-              if (state.searchProductModel.lstProduct != null &&
-                  state.searchProductModel.lstProduct.isNotEmpty) {
-                productModel = state.searchProductModel.lstProduct[0];
-                tonKhoModel = state.searchProductModel.tonKhoModel;
+              if (state.searchProductModel!.lstProduct != null &&
+                  state.searchProductModel!.lstProduct!.isNotEmpty) {
+                productModel = state.searchProductModel!.lstProduct![0];
+                tonKhoModel = state.searchProductModel!.tonKhoModel!;
 
                 return GestureDetector(
                   onTap: () {
@@ -238,10 +238,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                                                     )),
                                                 SizedBox(height: 10),
                                                 Text(
-                                                  productModel == null
-                                                      ? ""
-                                                      : productModel
-                                                          .productName,
+                                                  productModel.productName ?? "",
                                                   style: GoogleFonts.inter(
                                                     fontSize: FONT_MIDDLE,
                                                     color:
@@ -278,10 +275,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                                                       )),
                                                   SizedBox(height: 10),
                                                   Text(
-                                                    productModel == null
-                                                        ? ""
-                                                        : productModel
-                                                            .productCode,
+                                                    productModel.productCode ?? "",
                                                     style: GoogleFonts.inter(
                                                       fontSize: FONT_MIDDLE,
                                                       color:
@@ -349,11 +343,10 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                                           child: Container(
                                               width: 200,
                                               padding: const EdgeInsets.only(bottom: 0.0),
-                                              child: RaisedButton(
-                                                  color: PRIMARY_COLOR,
-                                                  shape: RoundedRectangleBorder(
+                                              child: ElevatedButton(
+                                                  style: ElevatedButton.styleFrom(backgroundColor: PRIMARY_COLOR, shape: RoundedRectangleBorder(
                                                     borderRadius: BorderRadius.circular(36),
-                                                  ),
+                                                  )),
                                                   onPressed: () {
                                                     showViewPriceDialog(context: context, giaBan: productModel.salePrice!=null ? productModel.salePrice.toString(): "Chưa có giá",
                                                         giaNhap: productModel.price!=null ? productModel.price.toString(): "Chưa có giá",
@@ -408,8 +401,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                                             width: MediaQuery.of(context)
                                                 .size
                                                 .width,
-                                            child: productModel
-                                                    .images.isNotEmpty
+                                            child: (productModel.images ?? []).isNotEmpty
                                                 ? GridView.count(
                                                     shrinkWrap: true,
                                                     physics:
@@ -421,8 +413,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                                                             4.0),
                                                     mainAxisSpacing: 4.0,
                                                     crossAxisSpacing: 4.0,
-                                                    children: _getTiles(
-                                                        productModel.images,
+                                                    children: _getTiles((productModel.images ?? []).cast<ImageModel>(),
                                                         context))
                                                 : Text("Không có hình ảnh",
                                                     style: GoogleFonts.inter(
@@ -561,8 +552,8 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                                 ),
                                 Expanded(
                                   child: Text(
-                                    quotationDetailModel.amount != null
-                                        ? quotationDetailModel.amount.toString().replaceAll(RegExp(r"([.]*0)(?!.*\d)"), "")
+                                    quotationDetailModel!.amount != null
+                                        ? quotationDetailModel!.amount.toString().replaceAll(RegExp(r"([.]*0)(?!.*\d)"), "")
                                         : "",
                                     style: GoogleFonts.inter(
                                       color: DESCRIPTION_COLOR,
@@ -607,9 +598,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                                 ),
                                 Expanded(
                                   child: Text(
-                                    quotationDetailModel.note == null
-                                        ? ""
-                                        : quotationDetailModel.note,
+                                    quotationDetailModel!.note ?? "",
                                     style: GoogleFonts.inter(
                                       color: DESCRIPTION_COLOR,
                                       fontSize: FONT_MIDDLE,
@@ -744,7 +733,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                           selectedImageId = -1;
                           image = null;
                         } else {
-                          selectedImageId = imageModel.attachId;
+                          selectedImageId = imageModel.attachId ?? -1;
                           image = imageModel;
                         }
                       });
@@ -752,7 +741,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
                   },
                   child: CachedNetworkImage(
                     fit: BoxFit.cover,
-                    imageUrl: '$baseUrl' + imageModel.path + imageModel.name,
+                    imageUrl: '$baseUrl' + (imageModel.path ?? '') + (imageModel.name ?? ''),
                     placeholder: (context, url) =>
                         new CircularProgressIndicator(strokeWidth: 2.0),
                     height: 15,
@@ -800,9 +789,9 @@ class _ChooseProductPageState extends State<ChooseProductPage>
           return;
         }
 
-        quotationDetailModel.price = price;
-        if (quotationDetailModel.amount != null) {
-          quotationDetailModel.value = price * quotationDetailModel.amount;
+        quotationDetailModel!.price = price;
+        if (quotationDetailModel!.amount != null) {
+          quotationDetailModel!.value = price * (quotationDetailModel!.amount ?? 0);
         }
         Navigator.pop(context, quotationDetailModel);
       } else {
@@ -820,7 +809,7 @@ class _ChooseProductPageState extends State<ChooseProductPage>
         } else {
           QuotationDetailModel model = QuotationDetailModel(
               quotationDetailId: quotationDetailModel != null
-                  ? quotationDetailModel.quotationDetailId
+                  ? quotationDetailModel!.quotationDetailId
                   : null,
               productCode: productModel.productCode,
               productId: productModel.productId,

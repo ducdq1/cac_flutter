@@ -6,26 +6,25 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'input_decorator_custom.dart';
-import 'text_field_custom.dart';
+import 'c_input_decoration.dart';
 
 class InputValidateCustomWidget extends StatefulWidget {
-  final String label;
+  final String? label;
   final bool isRequired;
   final FocusNode focusNode;
-  final Function(FocusNode) focusError;
+  final Function(FocusNode)? focusError;
   final TextInputType textInputType;
   final TextEditingController controller;
   final bool obscureText;
-  final List<Validate> validates;
+  final List<Validate>? validates;
   final double scrollPadding;
   final bool readOnly;
-  final String defaultValue;
-  final Function focusAction;
+  final String? defaultValue;
+  final Function? focusAction;
   final TextInputAction textInputAction;
   final bool scrollPaddingForTop;
-  final Function onEditingComplete;
-  final int limitLength;
+  final Function? onEditingComplete;
+  final int? limitLength;
   final bool isShowBorder;
   final String hintText;
 
@@ -81,7 +80,9 @@ class _InputValidateCustomWidgetState extends State<InputValidateCustomWidget> {
     return SizedBox(
       height: 64,
       child: TextFormFieldCustom(
-        onEditingComplete: widget.onEditingComplete,
+        onEditingComplete: widget.onEditingComplete == null
+            ? null
+            : () => widget.onEditingComplete!(),
         obscureText: _obscureText,
         controller: widget.controller,
         readOnly: widget.readOnly,
@@ -93,19 +94,19 @@ class _InputValidateCustomWidgetState extends State<InputValidateCustomWidget> {
           color: PRIMARY_TEXT_COLOR,
         ),
         inputFormatters: [
-          LengthLimitingTextInputFormatter(widget.limitLength),
+          LengthLimitingTextInputFormatter(widget.limitLength ?? 1000),
           widget.textInputType == TextInputType.number
               ? FilteringTextInputFormatter.digitsOnly
               : FilteringTextInputFormatter.singleLineFormatter
         ],
         onFieldSubmitted: (String value) {
-          widget.focusAction();
+          widget.focusAction?.call();
         },
-        validator: (String value) {
+        validator: (String? value) {
           if (widget.validates != null) {
-            for (var validate in widget.validates) {
+            for (var validate in widget.validates!) {
               if (validate.validate(value) != null) {
-                widget.focusError(widget.focusNode);
+                widget.focusError?.call(widget.focusNode);
                 return validate.validate(value);
               }
             }

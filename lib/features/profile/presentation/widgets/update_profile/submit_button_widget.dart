@@ -5,9 +5,9 @@ import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart'
 import 'package:flutter/material.dart';
 
 class SubmitButtonWidget extends StatefulWidget {
-  final Function validate;
-  final Function invalidate;
-  final GlobalKey<FormState> formKey;
+  final Function? validate;
+  final Function? invalidate;
+  final GlobalKey<FormState>? formKey;
 
   SubmitButtonWidget({this.formKey, this.invalidate, this.validate});
   @override
@@ -26,10 +26,10 @@ class _SubmitButtonWidgetState extends State<SubmitButtonWidget>
 
   @override
   onClick(String id) {
-    if (widget.formKey.currentState.validate()) {
-      widget.validate();
+    if (widget.formKey?.currentState?.validate() ?? false) {
+      widget.validate?.call();
     } else {
-      widget.invalidate();
+      widget.invalidate?.call();
     }
   }
 }

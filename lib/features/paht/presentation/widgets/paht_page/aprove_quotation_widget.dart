@@ -26,7 +26,7 @@ class ApproveQuotation extends StatefulWidget {
 }
 
 class _ApproveQuotationState extends State<ApproveQuotation> {
-  Completer<void> _refreshCompleter;
+  Completer<void>? _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
   final scrollThreshold = 200.0;
@@ -122,11 +122,11 @@ class _ApproveQuotationState extends State<ApproveQuotation> {
                         }
                         if (state is PublicPahtSuccess) {
                           return ListViewPahtsWidget(
-                              hasReachedMax: state.hasReachedMax,
-                              pahts: state.paht,
+                              hasReachedMax: state.hasReachedMax ?? false,
+                              pahts: state.paht ?? [],
                               isPersonal: true,
                               scrollController: scrollController,
-                              loadmore: state.hasReachedMax ? false : true,
+                              loadmore: (state.hasReachedMax ?? false) ? false : true,
                               isApproveAble: true
                           );
                         }

@@ -14,6 +14,6 @@ class AddressControll {
 
   Future<List<AddressEntity>> fetch(
       AddressType addressType, int parrentId) async {
-    return await addressCommands[addressType].execute(parrentId);
+    return await addressCommands[addressType]!.execute(parrentId);
   }
 }

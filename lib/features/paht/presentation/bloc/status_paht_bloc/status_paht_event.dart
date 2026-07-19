@@ -4,7 +4,7 @@ abstract class StatusPahtEvent extends Equatable {
   const StatusPahtEvent();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class ListStatusPublicFetched extends StatusPahtEvent {}

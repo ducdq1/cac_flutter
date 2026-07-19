@@ -3,7 +3,7 @@ import 'package:citizen_app/features/authentication/signup/domain/repositories/a
 import 'package:citizen_app/injection_container.dart';
 
 class ActiveAccountRepositoryImpl extends ActiveAccountRepository {
-  SignUpDataSource dataSource;
+  late SignUpDataSource dataSource;
 
   ActiveAccountRepositoryImpl() {
     dataSource =
@@ -11,12 +11,12 @@ class ActiveAccountRepositoryImpl extends ActiveAccountRepository {
   }
 
   @override
-  Future<String> otp({String phone}) async {
+  Future<String> otp({String? phone}) async {
     return await dataSource.otp(phone: phone);
   }
 
   @override
-  Future active({String username, String otp}) async {
+  Future active({String? username, String? otp}) async {
     return await dataSource.activeAccount(
         username: username, otp: otp);
   }

@@ -27,19 +27,19 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   bool _isAuthViettel = false;
-  String avartarPath;
+  late String avartarPath;
   String fullName = "";
   String userName = "";
   bool isCustomer = true;
-  int userType;
+  late int userType;
   @override
   void initState() {
     SharedPreferences prefs = singleton<SharedPreferences>();
     if (prefs != null) {
-      avartarPath = prefs.getString("avartarPath");
+      avartarPath = prefs.getString("avartarPath") ?? "";
       avartarPath = '$baseUrl' + (avartarPath == null ? '' : avartarPath);
-      fullName = prefs.getString("fullName");
-      userName = prefs.getString("userName");
+      fullName = prefs.getString("fullName") ?? "";
+      userName = prefs.getString("userName") ?? "";
       userType = prefs.getInt("userType")??0;
       isCustomer = isCustomerUser();
     }
@@ -54,7 +54,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Future<bool> isAuthViettel() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     if (prefs != null) {
-      int isAuthViettel = prefs.getInt("isAuthViettel");
+      int isAuthViettel = prefs.getInt("isAuthViettel") ?? 0;
 
       if (isAuthViettel == 1) {
         return true;
@@ -147,7 +147,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 // route: ROUTER_INFO_PAGE,
                 page: null,
                 callback: () async {
-                  String url;
+                  String url = "";
                   if (Platform.isAndroid) {
                     url =
                         'https://play.google.com/store/apps/details?id=com.noithat.cac';

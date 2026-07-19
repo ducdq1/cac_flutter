@@ -6,10 +6,10 @@ import 'package:citizen_app/injection_container.dart';
 import 'package:http/http.dart' as http;
 
 class AccountRepositoryImpl implements AccountRepository {
-  static http.Client client;
+  static http.Client? client;
   @override
-  String phone;
-  AccountDataSource remoteDataSource;
+  String? phone;
+  late AccountDataSource remoteDataSource;
 
   AccountRepositoryImpl({this.phone, this.otpCode, this.password}) {
     if (client == null) {
@@ -17,7 +17,7 @@ class AccountRepositoryImpl implements AccountRepository {
 
     }
     remoteDataSource =
-        AccountDataSourceImpl(client: client, networkRequest: singleton());
+        AccountDataSourceImpl(client: client!, networkRequest: singleton());
   }
 
   void close() {
@@ -25,24 +25,24 @@ class AccountRepositoryImpl implements AccountRepository {
   }
 
   @override
-  Future<String> getOtpCode({String password, String phone}) async {
+  Future<String> getOtpCode({String? password, String? phone}) async {
     return await remoteDataSource.otp(phone: phone, password: password);
   }
 
   @override
-  Future<AuthEntity> signin([String param]) async {
+  Future<AuthEntity> signin([String? param]) async {
     return await remoteDataSource.auth(
         otpCode: otpCode, phone: phone, password: password);
   }
 
   @override
-  String otpCode;
+  String? otpCode;
 
   @override
-  String password;
+  String? password;
 
   @override
-  Future<AuthEntity> signInWithAccount({String password, String phone,bool isCustomer,String inviter,int cusGroup}) async {
+  Future<AuthEntity?> signInWithAccount({String? password, String? phone,bool? isCustomer,String? inviter,int? cusGroup}) async {
     return await remoteDataSource.authNonOtp(phone: phone, password: password, isCustomer: isCustomer,inviter: inviter,cusGroup: cusGroup);
   }
 

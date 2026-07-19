@@ -4,19 +4,19 @@ import 'package:citizen_app/features/profile/domain/repositories/update_profile_
 import 'package:citizen_app/injection_container.dart';
 
 class UpdateProfileRepositoryImpl implements UpdateProfileRepository {
-  UpdateProfileDataSource dataSource;
+  late UpdateProfileDataSource dataSource;
 
   UpdateProfileRepositoryImpl() {
     dataSource = UpdateProfileDataSourceImpl(client: singleton());
   }
 
   @override
-  Future<UpdateProfileEntity> getProfile({int userId}) async {
+  Future<UpdateProfileEntity> getProfile({int? userId}) async {
     return await dataSource.fetchUser(userId: userId);
   }
 
   @override
-  Future updateProfile({UpdateProfileEntity profile}) async {
+  Future updateProfile({UpdateProfileEntity? profile}) async {
     return await dataSource.update(profile);
   }
 }

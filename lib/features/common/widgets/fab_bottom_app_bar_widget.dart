@@ -10,7 +10,7 @@ import 'package:citizen_app/features/customer/presentation/bloc/notification/not
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 
 class FABBottomAppBarItem {
   FABBottomAppBarItem({
@@ -20,18 +20,18 @@ class FABBottomAppBarItem {
     this.badgeCount = 0,
   });
 
-  Widget icon;
-  Widget iconActive;
-  String text;
+  Widget? icon;
+  Widget? iconActive;
+  String? text;
   final int badgeCount;
 }
 
 class FABBottomAppBarWidget extends StatefulWidget {
   FABBottomAppBarWidget(
-      {this.items,
+      {required this.items,
       this.centerItemText,
-      this.height: 70.0,
-      this.iconSize: 30.0,
+      this.height = 70.0,
+      this.iconSize = 30.0,
       this.backgroundColor,
       this.color,
       this.selectedColor = PRIMARY_COLOR,
@@ -42,14 +42,14 @@ class FABBottomAppBarWidget extends StatefulWidget {
   }
 
   final List<FABBottomAppBarItem> items;
-  final String centerItemText;
+  final String? centerItemText;
   final double height;
   final double iconSize;
-  final Color backgroundColor;
-  final Color color;
+  final Color? backgroundColor;
+  final Color? color;
   final Color selectedColor;
-  final NotchedShape notchedShape;
-  final ValueChanged<int> onTabSelected;
+  final NotchedShape? notchedShape;
+  final ValueChanged<int>? onTabSelected;
   final bool isBuildCenterButton;
 
   @override
@@ -86,7 +86,7 @@ class FABBottomAppBarWidgetState extends State<FABBottomAppBarWidget> {
       // BlocProvider.of<ProductCategoryBloc>(context)
       //     .add(ListProductCategoriesFetching());
     }else {
-      widget.onTabSelected(index);
+      widget.onTabSelected?.call(index);
       setState(() {
         _selectedIndex = index;
       });
@@ -170,12 +170,12 @@ class FABBottomAppBarWidgetState extends State<FABBottomAppBarWidget> {
   }
 
   Widget _buildTabItem({
-    FABBottomAppBarItem item,
-    int index,
-    ValueChanged<int> onPressed,
-    int badgeCount,
+    required FABBottomAppBarItem item,
+    required int index,
+    required ValueChanged<int> onPressed,
+    required int badgeCount,
   }) {
-    Color color = _selectedIndex == index ? widget.selectedColor : widget.color;
+    Color? color = _selectedIndex == index ? widget.selectedColor : widget.color;
     return Expanded(
       child: SizedBox(
         height: widget.height,
@@ -192,7 +192,8 @@ class FABBottomAppBarWidgetState extends State<FABBottomAppBarWidget> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Stack(children: [
-                      _selectedIndex == index ? item.iconActive : item.icon,
+                      (_selectedIndex == index ? item.iconActive : item.icon) ??
+                          SizedBox(),
                       index != 2 || badgeCount <= 0
                           ? SizedBox()
                           : Positioned(
@@ -225,7 +226,7 @@ class FABBottomAppBarWidgetState extends State<FABBottomAppBarWidget> {
                       height: 5,
                     ),
                     Text(
-                      item.text,
+                      item.text ?? '',
                       style: GoogleFonts.inter(
                         color: color,
                         fontWeight: _selectedIndex == index

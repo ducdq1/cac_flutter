@@ -22,15 +22,15 @@ class BusinessHourEditPage extends StatefulWidget {
 class _BusinessHourEditPageState extends State<BusinessHourEditPage>
     implements OnInputAddressClickListener, OnButtonClickListener {
   List<BusinessHourEntity> BUSINESS_HOUR = [];
-  BusinessHourArgument args;
+  late BusinessHourArgument args;
   List<int> listDayChoosed = [];
   bool _isOpenHourChecked = false;
   bool _isCloseHourChecked = false;
-  TextEditingController _openTimeController;
-  TextEditingController _closeTimeController;
-  TimeOfDay openTimeSelected;
-  TimeOfDay closeTimeSelected;
-  String errorMessage = null;
+  late TextEditingController _openTimeController;
+  late TextEditingController _closeTimeController;
+  TimeOfDay? openTimeSelected;
+  TimeOfDay? closeTimeSelected;
+  String? errorMessage;
   final ValueNotifier<bool> _isVisible = ValueNotifier<bool>(false);
   bool isCreatePage = true;
 
@@ -43,8 +43,8 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
 
   initValue(BusinessHourArgument args) async {
     if (args != null) {
-      BUSINESS_HOUR = args.businessHour;
-      listDayChoosed.add(args.dayEdit);
+      BUSINESS_HOUR = args.businessHour ?? [];
+      listDayChoosed.add(args.dayEdit ?? 0);
       for (int i = 0; i < BUSINESS_HOUR.length; i++) {
         if (args.dayEdit == BUSINESS_HOUR[i].day) {
           switch (BUSINESS_HOUR[i].status) {
@@ -66,14 +66,14 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
               setState(() {
                 _isVisible.value = true;
                 openTimeSelected =
-                    getTimeOfDayFroData(BUSINESS_HOUR[i].openTime);
+                    getTimeOfDayFroData(BUSINESS_HOUR[i].openTime ?? '');
                 closeTimeSelected =
-                    getTimeOfDayFroData(BUSINESS_HOUR[i].closeTime);
+                    getTimeOfDayFroData(BUSINESS_HOUR[i].closeTime ?? '');
                 if (!_isCloseHourChecked && !_isOpenHourChecked) {
                   _openTimeController.text =
-                      openTimeSelected.format(context).toString();
+                      openTimeSelected?.format(context).toString() ?? '';
                   _closeTimeController.text =
-                      closeTimeSelected.format(context).toString();
+                      closeTimeSelected?.format(context).toString() ?? '';
                 }
               });
               break;
@@ -91,7 +91,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
     }
   }
 
-  TimeOfDay getTimeOfDayFroData(String data) {
+  TimeOfDay? getTimeOfDayFroData(String data) {
     try {
       return TimeOfDay(
           hour: int.parse(data.split(":")[0]),
@@ -104,7 +104,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
   Widget build(BuildContext context) {
     if (isCreatePage) {
       isCreatePage = false;
-      args = ModalRoute.of(context).settings.arguments as BusinessHourArgument;
+      args = ModalRoute.of(context)!.settings.arguments as BusinessHourArgument;
       initValue(args);
     }
 
@@ -142,13 +142,13 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
                 ValueListenableBuilder(
                   valueListenable: _isVisible,
                   child: openTimeWidget(),
-                  builder: (BuildContext context, dynamic value, Widget child) {
-                    return value ? child : SizedBox();
+                  builder: (BuildContext context, dynamic value, Widget? child) {
+                    return value == true ? (child ?? SizedBox()) : SizedBox();
                   },
                 ),
                 Visibility(
                   child: Text(
-                    errorMessage == null ? '' : errorMessage,
+                    errorMessage ?? '',
                     style: GoogleFonts.inter(
                       fontSize: FONT_SMALL,
                       color: Colors.red,
@@ -216,7 +216,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
       children: [
         Expanded(
           child: Container(
-            child: FlatButton(
+            child: TextButton(
                 // here toggle the bool value so that when you click
                 // on the whole item, it will reflect changes in Checkbox
                 onPressed: () => setState(() {
@@ -241,7 +241,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
                           value: _isOpenHourChecked,
                           onChanged: (value) {
                             setState(() {
-                              _isOpenHourChecked = value;
+                              _isOpenHourChecked = value ?? false;
                               if (_isOpenHourChecked && _isCloseHourChecked) {
                                 _isCloseHourChecked = !_isOpenHourChecked;
                               }
@@ -262,7 +262,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
         ),
         Expanded(
           child: Container(
-            child: FlatButton(
+            child: TextButton(
                 // here toggle the bool value so that when you click
                 // on the whole item, it will reflect changes in Checkbox
                 onPressed: () => setState(() {
@@ -287,7 +287,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
                           value: _isCloseHourChecked,
                           onChanged: (value) {
                             setState(() {
-                              _isCloseHourChecked = value;
+                              _isCloseHourChecked = value ?? false;
                               if (_isOpenHourChecked && _isCloseHourChecked) {
                                 _isOpenHourChecked = !_isCloseHourChecked;
                               }
@@ -380,7 +380,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
     );
   }
 
-  void selectTime(TextEditingController controller, TimeOfDay timeSelected,
+  void selectTime(TextEditingController controller, TimeOfDay? timeSelected,
       String id) async {
     setState(() {
       errorMessage = null;
@@ -392,7 +392,7 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
     timeSelected =
         await showTimePicker(context: context, initialTime: timeSelected);
     setState(() {
-      controller.text = timeSelected.format(context).toString();
+      controller.text = timeSelected?.format(context).toString() ?? '';
       if (id.compareTo("openTime") == 0) {
         openTimeSelected = timeSelected;
       } else if (id.compareTo("closeTime") == 0) {
@@ -413,22 +413,22 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
           } else {
             BUSINESS_HOUR[j].status = OPEN_TIME_STATUS;
             BUSINESS_HOUR[j].openTime =
-                openTimeSelected.format(context).toString();
+                openTimeSelected?.format(context).toString() ?? '';
             BUSINESS_HOUR[j].closeTime =
-                closeTimeSelected.format(context).toString();
+                closeTimeSelected?.format(context).toString() ?? '';
           }
         }
       }
     }
   }
 
-  String validateOpenTimeData() {
+  String? validateOpenTimeData() {
     if (!_isOpenHourChecked && !_isCloseHourChecked) {
       String errorMessage = trans(LABEL_CLOSE_TIME_INVALID);
-      if (closeTimeSelected.hour < openTimeSelected.hour) {
+      if (closeTimeSelected!.hour < openTimeSelected!.hour) {
         return errorMessage;
-      } else if ((closeTimeSelected.hour == openTimeSelected.hour) &&
-          (closeTimeSelected.minute < openTimeSelected.minute)) {
+      } else if ((closeTimeSelected!.hour == openTimeSelected!.hour) &&
+          (closeTimeSelected!.minute < openTimeSelected!.minute)) {
         return errorMessage;
       }
     }

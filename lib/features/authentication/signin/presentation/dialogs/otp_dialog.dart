@@ -2,7 +2,7 @@ import 'package:citizen_app/features/authentication/signin/presentation/dialogs/
 import 'package:flutter/material.dart';
 
 Future<void> showOtpDialog(BuildContext context, String phone,
-    [String password, bool isViettelSignIn = true]) async {
+    [String? password, bool isViettelSignIn = true]) async {
   return await showDialog<void>(
     context: context,
     barrierDismissible: false,

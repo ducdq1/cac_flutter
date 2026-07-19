@@ -1,16 +1,16 @@
 import 'dart:convert';
 
 abstract class AuthEntity {
-  String access_token;
-  String token_type;
-  String refresh_token;
-  String scope;
-  String avartarPath;
-  String fullName;
-  int userId;
-  String userName;
-  int userType;
-  String role;
+  String? access_token;
+  String? token_type;
+  String? refresh_token;
+  String? scope;
+  String? avartarPath;
+  String? fullName;
+  int? userId;
+  String? userName;
+  int? userType;
+  String? role;
 
   AuthEntity.fromJson(Map json) {
     this.access_token = json['access_token'];

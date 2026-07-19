@@ -2,8 +2,8 @@ import 'package:citizen_app/core/resources/colors.dart';
 import 'package:flutter/material.dart';
 
 class OTPInputWidget extends StatefulWidget {
-  final FocusNode node;
-  final Function enter;
+  final FocusNode? node;
+  final Function? enter;
 
   OTPInputWidget({this.node, this.enter});
 
@@ -45,8 +45,8 @@ class _OTPInputWidgetState extends State<OTPInputWidget> {
         ),
         onChanged: (String value) {
           if(value.trim().isNotEmpty) {
-            widget.node.nextFocus();
-            widget.enter(value.trim());
+            widget.node?.nextFocus();
+            widget.enter?.call(value.trim());
           } else {
             controller.clear();
           }

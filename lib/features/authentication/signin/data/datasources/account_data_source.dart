@@ -16,13 +16,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 
 abstract class AccountDataSource {
-  Future<AuthEntity> auth({String otpCode, String phone, String password});
+  Future<AuthEntity> auth({String? otpCode, String? phone, String? password});
 
-  Future<AuthEntity> authNonOtp({String phone, String password,bool isCustomer,String inviter,int cusGroup});
+  Future<AuthEntity?> authNonOtp({String? phone, String? password,bool? isCustomer,String? inviter,int? cusGroup});
 
   Future<UserEntity> getUserInfo();
 
-  Future<String> otp({String phone, String password});
+  Future<String> otp({String? phone, String? password});
 }
 
 class AccountDataSourceImpl implements AccountDataSource {
@@ -33,9 +33,9 @@ class AccountDataSourceImpl implements AccountDataSource {
 
   @override
   Future<AuthEntity> auth(
-      {String phone, String otpCode, String password}) async {
+      {String? phone, String? otpCode, String? password}) async {
     try {
-      final body = jsonEncode(<String, String>{
+      final body = jsonEncode(<String, String?>{
         "username": phone,
         "osType": "TL",
         "factorAuth": '1',
@@ -44,7 +44,7 @@ class AccountDataSourceImpl implements AccountDataSource {
       });
       print(body);
       final response = await client.post(
-        '$baseUrl/uaa/v1/users/login-otp',
+        Uri.parse('$baseUrl/uaa/v1/users/login-otp'),
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'Accept-Language': 'vi',
@@ -65,11 +65,11 @@ class AccountDataSourceImpl implements AccountDataSource {
   }
 
   @override
-  Future<String> otp({String phone, String password}) async {
+  Future<String> otp({String? phone, String? password}) async {
     try {
       print('vao otp');
       final body = jsonEncode(
-        <String, String>{
+        <String, String?>{
           "username": phone,
           "password": password,
           "osType": "MB",
@@ -78,7 +78,7 @@ class AccountDataSourceImpl implements AccountDataSource {
       );
       print(body);
       final response = await client.post(
-        '$baseUrl/uaa/v1/users/login',
+        Uri.parse('$baseUrl/uaa/v1/users/login'),
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'Accept-Language': 'vi',
@@ -99,10 +99,10 @@ class AccountDataSourceImpl implements AccountDataSource {
   }
 
   @override
-  Future<AuthEntity> authNonOtp({String phone, String password,bool isCustomer,String inviter,int cusGroup}) async {
+  Future<AuthEntity?> authNonOtp({String? phone, String? password,bool? isCustomer,String? inviter,int? cusGroup}) async {
     try {
       var body;
-      if (isCustomer) {
+      if (isCustomer ?? false) {
         body  = jsonEncode(
           <String, dynamic>{
             "phone": phone,
@@ -113,7 +113,7 @@ class AccountDataSourceImpl implements AccountDataSource {
         );
       } else {
         body  = jsonEncode(
-          <String, String>{
+          <String, String?>{
             "userName": phone,
             "pw": password
           },
@@ -122,7 +122,7 @@ class AccountDataSourceImpl implements AccountDataSource {
 
       print(body);
       final response = await client
-          .post(isCustomer? '$base_cus_url_api/workers/login' : '$baseUrl_api/login',
+          .post(Uri.parse((isCustomer ?? false)? '$base_cus_url_api/workers/login' : '$baseUrl_api/login'),
             headers: {
               'Accept-Language': 'vi',
               'Content-Type': 'application/json'
@@ -165,7 +165,7 @@ class AccountDataSourceImpl implements AccountDataSource {
       };
 
       final response = await client.get(
-          '$vtmaps_baseUrl/auth/v1/user/user-info',
+          Uri.parse('$vtmaps_baseUrl/auth/v1/user/user-info'),
           headers: headers);
       var data = jsonDecode(utf8.decode(response.bodyBytes));
       if (response.statusCode == 200) {

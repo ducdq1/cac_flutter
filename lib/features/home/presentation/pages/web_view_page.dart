@@ -27,7 +27,6 @@ import 'package:citizen_app/features/common/dialogs/delete_confirm_dialog.dart';
 import 'package:citizen_app/features/common/widgets/buttons/outline_custom_button.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/widgets/inputs/input_validate_custom_widget.dart';
-import 'package:citizen_app/features/common/widgets/inputs/text_field_custom.dart';
 import 'package:citizen_app/features/common/widgets/widgets.dart';
 import 'package:citizen_app/features/number_trivia/presentation/widgets/widgets.dart';
 import 'package:citizen_app/features/paht/data/models/media_picker_ios_model.dart';
@@ -73,7 +72,7 @@ class _WebViewPageState extends State<WebViewPage>
   bool downloading = true;
   String downloadingStr = "No data";
   double download = 0.0;
-  File f;
+  late File f;
 
   // FlutterWebviewPlugin flutterWebViewPlugin = FlutterWebviewPlugin();
   // double lineProgress = 0.0;

@@ -3,11 +3,11 @@ import 'package:citizen_app/features/profile/domain/entities/update_profile_enti
 abstract class UpdateProfileEvent {}
 
 class FetchingProfileEvent extends UpdateProfileEvent {
-  final int userId;
+  final int? userId;
   FetchingProfileEvent({this.userId});
 }
 
 class UpdatingProfileEvent extends UpdateProfileEvent {
-  final UpdateProfileEntity profile;
+  final UpdateProfileEntity? profile;
   UpdatingProfileEvent({this.profile});
 }

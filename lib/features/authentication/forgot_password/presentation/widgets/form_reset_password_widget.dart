@@ -20,13 +20,13 @@ class FormResetPasswordWidget extends StatefulWidget {
 
 class _FormResetPasswordWidgetState extends State<FormResetPasswordWidget>
     implements OnButtonClickListener {
-  FocusNode _phoneFocusNode;
-  FocusNode _secretCodeFocusNode;
-  FocusNode _newPasswordFocusNode;
-  TextEditingController _phoneController;
-  TextEditingController _secretCodeController;
-  TextEditingController _newPasswordController;
-  GlobalKey<FormState> _formKey;
+  late FocusNode _phoneFocusNode;
+  late FocusNode _secretCodeFocusNode;
+  late FocusNode _newPasswordFocusNode;
+  late TextEditingController _phoneController;
+  late TextEditingController _secretCodeController;
+  late TextEditingController _newPasswordController;
+  late GlobalKey<FormState> _formKey;
 
   @override
   void initState() {
@@ -102,7 +102,7 @@ class _FormResetPasswordWidgetState extends State<FormResetPasswordWidget>
   @override
   onClick(String id) {
     final state = BlocProvider.of<ForgotPasswordBloc>(context).state;
-    if (_formKey.currentState.validate() &&
+    if ((_formKey.currentState?.validate() ?? false) &&
         state is FetchSecretCodeSucceedState) {
       BlocProvider.of<ForgotPasswordBloc>(context).add(ResetPasswordEvent(
         newPassword: _newPasswordController.text.trim(),

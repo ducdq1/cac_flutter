@@ -19,12 +19,12 @@ class FormSecretCodeWidget extends StatefulWidget {
 
 class _FormSecretCodeWidgetState extends State<FormSecretCodeWidget>
     implements OnButtonClickListener {
-  FocusNode _phoneFocusNode;
-  FocusNode _captchFocusNode;
-  TextEditingController _phoneController;
-  TextEditingController _captchaController;
-  CaptchaIdObserve _captchaIdObserve;
-  GlobalKey<FormState> _formKey;
+  late FocusNode _phoneFocusNode;
+  late FocusNode _captchFocusNode;
+  late TextEditingController _phoneController;
+  late TextEditingController _captchaController;
+  late CaptchaIdObserve _captchaIdObserve;
+  late GlobalKey<FormState> _formKey;
 
   @override
   void initState() {
@@ -82,9 +82,9 @@ class _FormSecretCodeWidgetState extends State<FormSecretCodeWidget>
 
   @override
   onClick(String id) {
-    if (_formKey.currentState.validate()) {
+    if (_formKey.currentState?.validate() ?? false) {
       BlocProvider.of<ForgotPasswordBloc>(context).add(FetchSecretCodeEvent(
-        captchaId: _captchaIdObserve.id.trim(),
+        captchaId: _captchaIdObserve.id?.trim(),
         captcha: _captchaController.text.trim(),
         phone: _phoneController.text.trim(),
       ));

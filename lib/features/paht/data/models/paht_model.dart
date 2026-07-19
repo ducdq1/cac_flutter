@@ -4,23 +4,23 @@ import 'package:citizen_app/features/paht/domain/entities/paht_entity.dart';
 import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
 
 class PahtModel extends PahtEntity {
-  PahtModel({int quotationID,
-    String quotationNumber,
-    String cusName,
-    String cusAddress,
-    String cusPhone,
-    String createUserCode,
-    int type,
-    int status,
-    int totalPrice,
-    String modifyDate,
-    String createUserFullName,
-    String fileName,
-    String note,
-    String quotationDate,
-    String saledDate,
-    bool isInvalid,
-    String quotationUserName
+  PahtModel({int? quotationID,
+    String? quotationNumber,
+    String? cusName,
+    String? cusAddress,
+    String? cusPhone,
+    String? createUserCode,
+    int? type,
+    int? status,
+    int? totalPrice,
+    String? modifyDate,
+    String? createUserFullName,
+    String? fileName,
+    String? note,
+    String? quotationDate,
+    String? saledDate,
+    bool? isInvalid,
+    String? quotationUserName
   })
       : super(
       quotationID: quotationID,

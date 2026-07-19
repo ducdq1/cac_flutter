@@ -9,16 +9,16 @@ import 'package:flutter/services.dart';
 const SIZE_ARROW_BACK_ICON = 24.0;
 
 class VideoPlayerPage extends StatefulWidget {
-  final String url;
-  final String title;
+  final String? url;
+  final String? title;
   VideoPlayerPage({this.url, this.title});
   @override
   _VideoPlayerPageState createState() => _VideoPlayerPageState();
 }
 
 class _VideoPlayerPageState extends State<VideoPlayerPage> {
-  VideoPlayerController _controller;
-  ChewieController _chewieController;
+  late VideoPlayerController _controller;
+  late ChewieController _chewieController;
 
   Future<void> _initPlayer() async {
     _controller = VideoPlayerController.network(
@@ -96,7 +96,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
           // ],
         ),
         body: _chewieController != null &&
-                _chewieController.videoPlayerController.value.initialized
+                _chewieController.videoPlayerController.value.isInitialized
             ? Chewie(
                 controller: _chewieController,
               )

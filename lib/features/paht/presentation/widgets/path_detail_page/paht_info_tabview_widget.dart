@@ -16,9 +16,9 @@ import 'info_tabview_widgets/result_widget.dart';
 import 'skeletons_widget.dart/skeleton_detailed_paht_widget.dart';
 
 class PahtInfoTabViewWidget extends StatefulWidget {
-  final ProductModel productModel;
-  final TonKhoModel tonKhoModel;
-  final bool isViewTonKho;
+  final ProductModel? productModel;
+  final TonKhoModel? tonKhoModel;
+  final bool? isViewTonKho;
   PahtInfoTabViewWidget({Key? key, this.productModel, this.tonKhoModel, this.isViewTonKho = true})
       : super(key: key);
 
@@ -34,7 +34,7 @@ class _PahtInfoTabViewWidgetState extends State<PahtInfoTabViewWidget> {
       color: Color.fromARGB(153, 250, 245, 232),
       child: NotificationListener<OverscrollIndicatorNotification>(
         onNotification: (OverscrollIndicatorNotification overscroll) {
-          overscroll.disallowGlow();
+          overscroll.disallowIndicator();
           return false;
         },
         child: Column(
@@ -43,7 +43,7 @@ class _PahtInfoTabViewWidgetState extends State<PahtInfoTabViewWidget> {
             SizedBox(width: 16),
             Expanded(
               child: ReportWidget(
-                productModel: widget.productModel,
+                productModel: widget.productModel!,
                 tonKhoModel: widget.tonKhoModel,
                 isViewTonKho: widget.isViewTonKho,
               ),

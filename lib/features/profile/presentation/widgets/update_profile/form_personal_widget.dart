@@ -18,17 +18,17 @@ class FormPersonalWidget extends StatefulWidget {
   final TextEditingController genderController;
   final TextEditingController dobController;
   final TextEditingController phoneController;
-  final Function focusNodeError;
+  final Function? focusNodeError;
   final double scrollPadding;
 
   FormPersonalWidget({
     this.scrollPadding = 200,
-    this.dobController,
-    this.emailController,
-    this.genderController,
-    this.identityNoController,
-    this.usernameController,
-    this.phoneController,
+    required this.dobController,
+    required this.emailController,
+    required this.genderController,
+    required this.identityNoController,
+    required this.usernameController,
+    required this.phoneController,
     this.focusNodeError,
   });
   @override
@@ -36,11 +36,11 @@ class FormPersonalWidget extends StatefulWidget {
 }
 
 class _FormPersonalWidgetState extends State<FormPersonalWidget> {
-  FocusNode _usernameFocusNode;
-  FocusNode _idNumberFocusNode;
-  FocusNode _emailFocusNode;
-  FocusNode _phoneFocusNode;
-  Gender _defaultGender;
+  late FocusNode _usernameFocusNode;
+  late FocusNode _idNumberFocusNode;
+  late FocusNode _emailFocusNode;
+  late FocusNode _phoneFocusNode;
+  late Gender _defaultGender;
 
   @override
   void initState() {
@@ -90,7 +90,7 @@ class _FormPersonalWidgetState extends State<FormPersonalWidget> {
               EmptyValidate(),
             ],
             focusError: (FocusNode focusNode) {
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
           ),
           SizedBox(height: 5),
@@ -139,7 +139,7 @@ class _FormPersonalWidgetState extends State<FormPersonalWidget> {
                 context: context),
             validates: [IDCodeValidate()],
             focusError: (FocusNode focusNode) {
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
           ),
           SizedBox(height: 5),
@@ -156,7 +156,7 @@ class _FormPersonalWidgetState extends State<FormPersonalWidget> {
                 context: context),
             validates: [IDCodeValidate()],
             focusError: (FocusNode focusNode) {
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
           ),
           SizedBox(height: 5),
@@ -171,7 +171,7 @@ class _FormPersonalWidgetState extends State<FormPersonalWidget> {
               EmailValidate(),
             ],
             focusError: (FocusNode focusNode) {
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
             scrollPadding: MediaQuery.of(context).size.height / 2,
           ),

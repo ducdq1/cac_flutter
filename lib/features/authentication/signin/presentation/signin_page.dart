@@ -36,7 +36,7 @@ class SignInPage extends StatefulWidget {
 class _SignInPageState extends State<SignInPage> {
   /// [_formKey] helps us validate form signin
   /// [Form] has [key] property should be assigned by [_formKey]
-  GlobalKey<FormState> _formKey;
+  late GlobalKey<FormState> _formKey;
 
   @override
   void initState() {
@@ -59,11 +59,11 @@ class _SignInPageState extends State<SignInPage> {
             title: new Text('Thông báo'),
             content: new Text('Bạn muốn thoát ứng dụng?'),
             actions: <Widget>[
-              new FlatButton(
+              new TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
                 child: new Text('No'),
               ),
-              new FlatButton(
+              new TextButton(
                 onPressed: () {
                   exit(0);
                 },
@@ -83,11 +83,11 @@ class _SignInPageState extends State<SignInPage> {
         statusBarIconBrightness: Brightness.dark,
       ),
     );
-    final args = ModalRoute.of(context).settings.arguments;
+    final args = ModalRoute.of(context)?.settings.arguments;
     return BaseLayoutWidget(
         title: 'Cập nhật thông tin cá nhân',
         onPop: (){
-          bool isLoginRequired = pref.getBool("isLoginRequired");
+          bool? isLoginRequired = pref.getBool("isLoginRequired");
 
           if (isLoginRequired != null &&
               isLoginRequired == true) {
@@ -104,9 +104,9 @@ class _SignInPageState extends State<SignInPage> {
                     .add(AuthenticatedEvent(auth: state.auth));
                 if (args != null) {
                   Navigator.of(context)
-                      .pushNamedAndRemoveUntil(args, (route) => false);
+                      .pushNamedAndRemoveUntil(args as String, (route) => false);
                 } else {
-                  if (state.isCustomer) {
+                  if (state.isCustomer == true) {
                     Navigator.of(context).pushNamedAndRemoveUntil(
                         ROUTER_CUS_HOME_PAGE, (route) => false);
                   } else {
@@ -121,7 +121,7 @@ class _SignInPageState extends State<SignInPage> {
               } else if (state is SignInFaildState) {
                 Navigator.pop(context);
                 Fluttertoast.showToast(
-                  msg: state.message,
+                  msg: state.message ?? '',
                   toastLength: Toast.LENGTH_SHORT,
                   gravity: ToastGravity.BOTTOM,
                   timeInSecForIosWeb: 1,

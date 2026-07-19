@@ -13,7 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'group_button_widget.dart';
 
 class FormSignInViettelWidget extends StatefulWidget {
-  final GlobalKey<FormState> formKey;
+  final GlobalKey<FormState>? formKey;
 
   FormSignInViettelWidget({this.formKey});
   @override
@@ -22,8 +22,8 @@ class FormSignInViettelWidget extends StatefulWidget {
 }
 
 class _FormSignInViettelWidgetState extends State<FormSignInViettelWidget> {
-  FocusNode _phoneFocusNode;
-  TextEditingController _phoneController;
+  late FocusNode _phoneFocusNode;
+  late TextEditingController _phoneController;
   bool _isButtonDisabled = false;
 
   @override

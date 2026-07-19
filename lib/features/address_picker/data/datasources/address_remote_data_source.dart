@@ -34,7 +34,7 @@ class AddressRemoteDataSource {
 
     print(url);
     try {
-      final response = await http.get(url);
+      final response = await http.get(Uri.parse(url));
       if (response.statusCode == 200) {
         final jsonBody = jsonDecode(response.body)['data'] as List;
         switch (addressType) {
@@ -70,15 +70,15 @@ class AddressRemoteDataSource {
     }
   }
 
-  Future<List<WardModel>> fetchWards(int parentId) async {
+  Future<List<AddressEntity>> fetchWards(int parentId) async {
     return await this.fetchAddress(AddressType.ward, parentId);
   }
 
-  Future<List<DistrictModel>> fetchDistricts(int parentId) async {
+  Future<List<AddressEntity>> fetchDistricts(int parentId) async {
     return await this.fetchAddress(AddressType.district, parentId);
   }
 
-  Future<List<ProvinceModel>> fetchProvices(int parentId) async {
+  Future<List<AddressEntity>> fetchProvices(int parentId) async {
     return await this.fetchAddress(AddressType.province, parentId);
   }
 }

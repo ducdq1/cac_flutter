@@ -13,7 +13,7 @@ abstract class AppModuleLocalDataSource {
 }
 
 class AppModuleLocalDataSourceImpl implements AppModuleLocalDataSource {
-  final SharedPreferences sharedPreferences;
+  final SharedPreferences? sharedPreferences;
 
   AppModuleLocalDataSourceImpl({required this.sharedPreferences});
 

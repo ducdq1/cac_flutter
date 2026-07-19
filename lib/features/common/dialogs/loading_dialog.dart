@@ -7,7 +7,7 @@ abstract class OnLoadingDialogPopListener {
   onPop();
 }
 
-Future showLoadingDialog(BuildContext context, String title, [State state]) {
+Future showLoadingDialog(BuildContext context, String title, [State? state]) {
   final alert = AlertDialog(
     content: new Row(
       children: [

@@ -9,9 +9,9 @@ abstract class OnButtonClickListener {
 }
 
 class PrimaryButton extends StatelessWidget {
-  final String label;
-  final String id;
-  final State ctx;
+  final String? label;
+  final String? id;
+  final State? ctx;
 
   PrimaryButton({required this.label, this.id, this.ctx});
   @override
@@ -19,20 +19,22 @@ class PrimaryButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       height: 40,
-      child: RaisedButton(
-          color: PRIMARY_COLOR,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(36),
+      child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: PRIMARY_COLOR,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(36),
+            ),
           ),
           onPressed: () {
             try {
-              (ctx as OnButtonClickListener).onClick(id);
+              (ctx as OnButtonClickListener).onClick(id ?? '');
             } catch (e) {
               throw e;
             }
           },
           child: AutoSizeText(
-            label,
+            label ?? '',
             style: GoogleFonts.inter(
               fontSize: FONT_EX_SMALL,
               color: Colors.white,

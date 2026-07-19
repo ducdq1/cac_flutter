@@ -15,8 +15,8 @@ import 'package:google_fonts/google_fonts.dart';
 const NUMBER_OTP = 6;
 
 class OTPDialogWidget extends StatefulWidget {
-  final String phone;
-  final String password;
+  final String? phone;
+  final String? password;
   final bool isViettelSignIn;
   OTPDialogWidget({this.phone, this.isViettelSignIn = true, this.password});
   @override
@@ -27,10 +27,10 @@ class _OTPDialogWidgetState extends State<OTPDialogWidget>
     implements OnButtonClickListener {
   bool _shouldCountDown = true;
   int count = 0;
-  String _otpEnter;
-  TextEditingController _controller;
+  late String _otpEnter;
+  late TextEditingController _controller;
   //StreamController<ErrorAnimationType> _errorController;
-  GlobalKey<FormState> _formKey;
+  late GlobalKey<FormState> _formKey;
 
   @override
   void initState() {

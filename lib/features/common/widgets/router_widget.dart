@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 
 class RouterWidget {
-  BuildContext context;
-  Function route;
+  BuildContext? context;
+  Function? route;
 
   RouterWidget({this.context, this.route});
 

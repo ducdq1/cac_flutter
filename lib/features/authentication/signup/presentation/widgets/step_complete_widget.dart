@@ -11,7 +11,7 @@ class StepCompleteWidget extends StatefulWidget {
   final int completeIndex;
   final double width;
 
-  StepCompleteWidget({this.total, this.completeIndex = -1, this.width = 150});
+  StepCompleteWidget({this.total = 0, this.completeIndex = -1, this.width = 150});
 
   @override
   _StepCompleteWidgetState createState() => _StepCompleteWidgetState();

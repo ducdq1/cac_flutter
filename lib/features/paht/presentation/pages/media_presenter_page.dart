@@ -12,8 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
-import 'package:share/share.dart';
+import 'package:gal/gal.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:citizen_app/features/paht/data/models/media_model.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
@@ -27,7 +27,7 @@ class MediaPresenterPage extends StatefulWidget {
   final bool isPhoto;
   final int initialIndex;
 
-  MediaPresenterPage({this.urls, this.isPhoto = true, this.initialIndex = 0});
+  MediaPresenterPage({this.urls = const [], this.isPhoto = true, this.initialIndex = 0});
 
   @override
   _MediaPresenterPageState createState() => _MediaPresenterPageState();
@@ -35,54 +35,29 @@ class MediaPresenterPage extends StatefulWidget {
 
 class _MediaPresenterPageState extends State<MediaPresenterPage>
     with TickerProviderStateMixin {
-  TabController _controller;
-  int _currentIndex;
+  late TabController _controller;
+  late int _currentIndex;
 
   _shareMedia() async {
     await Share.share('${widget.urls[_currentIndex]}');
   }
 
   _saveImageToGallery() async {
-    final PermissionHandler _permissionHandler = PermissionHandler();
-    var permissionStatus =
-        await _permissionHandler.checkPermissionStatus(PermissionGroup.storage);
-
-    switch (permissionStatus) {
-      case PermissionStatus.granted:
-        saveImage('${'$baseUrl' + widget.urls[_currentIndex].path+widget.urls[_currentIndex].name}');
-        break;
-      case PermissionStatus.denied:
-        await _permissionHandler
-            .requestPermissions([PermissionGroup.storage]);
-        var permissionStatus = await _permissionHandler
-            .checkPermissionStatus(PermissionGroup.storage);
-        switch (permissionStatus) {
-          case PermissionStatus.granted:
-            saveImage('${'$baseUrl' + widget.urls[_currentIndex].path+widget.urls[_currentIndex].name}');
-            break;
-        }
-
-        break;
-      case PermissionStatus.restricted:
-        await _permissionHandler.requestPermissions([PermissionGroup.storage]);
-        break;
-      case PermissionStatus.unknown:
-        // do something
-        break;
-      default:
+    var status = await Permission.storage.status;
+    if (!status.isGranted) {
+      status = await Permission.storage.request();
+    }
+    if (status.isGranted) {
+      saveImage('${'$baseUrl' + (widget.urls[_currentIndex].path ?? '') + (widget.urls[_currentIndex].name ?? '')}');
     }
   }
 
   void saveImage(String value) async{
     var response = await Dio().get(value,
         options: Options(responseType: ResponseType.bytes));
-    final result = await ImageGallerySaver.saveImage(
-      Uint8List.fromList(response.data),
-      quality: 80,
-      name: DateTime.now().toUtc().toString(),
-    );
+    await Gal.putImageBytes(Uint8List.fromList(response.data),
+        name: DateTime.now().toUtc().toString());
     Fluttertoast.showToast(msg: "Lưu file thành công ");
-    print(result);
   }
 
   @override
@@ -161,7 +136,7 @@ class _MediaPresenterPageState extends State<MediaPresenterPage>
               child: TabBarView(
                 controller: _controller,
                 children: widget.urls
-                    .map((url) => ImageViewerWidget(url: '$baseUrl' + url.path+ url.name))
+                    .map((url) => ImageViewerWidget(url: '$baseUrl' + (url.path ?? '') + (url.name ?? '')))
                     .toList(),
               ),
             ),
@@ -181,7 +156,7 @@ class _MediaPresenterPageState extends State<MediaPresenterPage>
                 margin: EdgeInsets.symmetric(horizontal: 34),
                 child: NotificationListener<OverscrollIndicatorNotification>(
                   onNotification: (OverscrollIndicatorNotification overscroll) {
-                    overscroll.disallowGlow();
+                    overscroll.disallowIndicator();
                     return false;
                   },
                   child: TabBar(
@@ -196,7 +171,7 @@ class _MediaPresenterPageState extends State<MediaPresenterPage>
                       color: Colors.transparent,
                     ),
                     tabs: widget.urls
-                        .map((url) => PreviewImageWidget(url: '$baseUrl' + url.path+url.name))
+                        .map((url) => PreviewImageWidget(url: '$baseUrl' + (url.path ?? '') + (url.name ?? '')))
                         .toList(),
                   ),
                 ),

@@ -17,20 +17,20 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 
 class UpdatePahtArgument {
-  final String content;
-  final String address;
-  final String latitude;
-  final String longitude;
-  final int poiType;
-  final List<dynamic> listMedia;
-  final String pahtId;
-  final String hyperlink;
-  final String phone;
-  final List<BusinessHourEntity> BUSINESS_HOUR;
-  final PahtModel pahtModel;
-  final bool isUpdateAble;
-  final bool isApproveAble;
-  final bool isSaled;
+  final String? content;
+  final String? address;
+  final String? latitude;
+  final String? longitude;
+  final int? poiType;
+  final List<dynamic>? listMedia;
+  final String? pahtId;
+  final String? hyperlink;
+  final String? phone;
+  final List<BusinessHourEntity>? BUSINESS_HOUR;
+  final PahtModel? pahtModel;
+  final bool? isUpdateAble;
+  final bool? isApproveAble;
+  final bool? isSaled;
 
   UpdatePahtArgument(
       {this.content,
@@ -50,13 +50,13 @@ class UpdatePahtArgument {
 }
 
 class PahtDetailArgument {
-  final QuotationDetailModel quotationDetailModel;
-  final PahtModel poiDetail;
-  final String id;
-  final String title;
-  String productCode;
-  final bool isUpdateAble;
-  final bool isApproveAble;
+  final QuotationDetailModel? quotationDetailModel;
+  final PahtModel? poiDetail;
+  final String? id;
+  final String? title;
+  String? productCode;
+  final bool? isUpdateAble;
+  final bool? isApproveAble;
 
   PahtDetailArgument(
       {this.id,
@@ -72,12 +72,12 @@ class ListViewProductsWidget extends StatefulWidget {
   final List<ProductModel> pahts;
   final bool isPersonal;
   final bool hasReachedMax;
-  final ScrollController scrollController;
+  final ScrollController? scrollController;
   final bool loadmore;
   final double paddingBottom;
-  final bool isApproveAble;
-  final Function onTap;
-  final String textSearch;
+  final bool? isApproveAble;
+  final Function? onTap;
+  final String? textSearch;
 
   ListViewProductsWidget(
       {required this.pahts,
@@ -152,7 +152,7 @@ class _ListViewProductsWidgetState extends State<ListViewProductsWidget> {
                                   : ProductITemWidget(
                                       pahtModel: widget.pahts[index],
                                       onTap: () {
-                                        widget.onTap(
+                                        widget.onTap?.call(
                                             widget.pahts[index].productId);
                                       },
                                     )),

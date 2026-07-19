@@ -29,7 +29,7 @@ class SaledQuotation extends StatefulWidget {
 }
 
 class _SaledQuotationState extends State<SaledQuotation> {
-  Completer<void> _refreshCompleter;
+  Completer<void>? _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
   final scrollThreshold = 200.0;
@@ -109,11 +109,11 @@ class _SaledQuotationState extends State<SaledQuotation> {
                         }
                         if (state is PersonalPahtSuccess) {
                           return ListViewPahtsWidget(
-                            hasReachedMax: state.hasReachedMax,
-                            pahts: state.paht,
+                            hasReachedMax: state.hasReachedMax ?? false,
+                            pahts: state.paht ?? [],
                             isPersonal: true,
                             scrollController: scrollController,
-                            loadmore: state.hasReachedMax ? false : true,
+                            loadmore: (state.hasReachedMax ?? false) ? false : true,
                              isApproveAble: false,
                             isSaled: true,
                           );
@@ -121,11 +121,11 @@ class _SaledQuotationState extends State<SaledQuotation> {
 
                         if (state is PersonalPahtLoadmore) {
                           return ListViewPahtsWidget(
-                            hasReachedMax: state.hasReachedMax,
-                            pahts: state.paht,
+                            hasReachedMax: state.hasReachedMax ?? false,
+                            pahts: state.paht ?? [],
                             isPersonal: true,
                             scrollController: scrollController,
-                            loadmore: state.hasReachedMax ? false : true,
+                            loadmore: (state.hasReachedMax ?? false) ? false : true,
                             isApproveAble: false,
                             isSaled: true,
                           );

@@ -5,11 +5,11 @@ import 'package:citizen_app/injection_container.dart';
 
 class SsoRepositoryImpl implements SsoRepository {
   @override
-  String pass;
+  String? pass;
 
   @override
-  String phone;
-  SsoDataSource remoteDataSource;
+  String? phone;
+  late SsoDataSource remoteDataSource;
 
   SsoRepositoryImpl({this.pass, this.phone}) {
     remoteDataSource =
@@ -17,7 +17,7 @@ class SsoRepositoryImpl implements SsoRepository {
   }
 
   @override
-  Future<AuthEntity> signin([String param]) async {
+  Future<AuthEntity> signin([String? param]) async {
     return await remoteDataSource.auth(password: pass, phone: phone);
   }
 }

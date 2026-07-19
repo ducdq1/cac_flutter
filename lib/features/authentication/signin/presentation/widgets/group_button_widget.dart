@@ -4,13 +4,13 @@ import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart'
 import 'package:flutter/material.dart';
 
 class GroupButtonWidget extends StatefulWidget {
-  final String primaryLabel;
-  final String secondaryLabel;
-  final String primaryBtnId;
-  final String secondBtnId;
-  final GlobalKey<FormState> formKey;
-  final bool isViettelSignin;
-  final Function onSubmit;
+  final String? primaryLabel;
+  final String? secondaryLabel;
+  final String? primaryBtnId;
+  final String? secondBtnId;
+  final GlobalKey<FormState>? formKey;
+  final bool? isViettelSignin;
+  final Function? onSubmit;
 
   GroupButtonWidget({
     this.primaryLabel,
@@ -71,12 +71,12 @@ class _GroupButtonWidgetState extends State<GroupButtonWidget>
       return;
     }
 
-    if (widget.formKey.currentState.validate()) {
-      if (widget.isViettelSignin) {
-        widget.onSubmit();
+    if (widget.formKey?.currentState?.validate() ?? false) {
+      if (widget.isViettelSignin ?? false) {
+        widget.onSubmit?.call();
       } else {
         print('Dang nhap thuong');
-        widget.onSubmit();
+        widget.onSubmit?.call();
       }
     }
   }

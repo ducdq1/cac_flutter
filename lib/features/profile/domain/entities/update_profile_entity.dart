@@ -2,21 +2,21 @@ import 'dart:convert';
 
 abstract class UpdateProfileEntity {
   bool isViettelAuth = false;
-  int userId;
-  String customerName;
-  String identityNo;
-  String phone;
-  int gender;
-  String dob;
-  String email;
-  String currentAddress;
-  String permanentAddress;
-  String permanentProvince;
-  String permanentDistrict;
-  String permanentWard;
-  String currentProvince;
-  String currentDistrict;
-  String currentWard;
+  int? userId;
+  String? customerName;
+  String? identityNo;
+  String? phone;
+  int? gender;
+  String? dob;
+  String? email;
+  String? currentAddress;
+  String? permanentAddress;
+  String? permanentProvince;
+  String? permanentDistrict;
+  String? permanentWard;
+  String? currentProvince;
+  String? currentDistrict;
+  String? currentWard;
 
   UpdateProfileEntity.fromJson(Map json) {
     this.userId = json['userId'];

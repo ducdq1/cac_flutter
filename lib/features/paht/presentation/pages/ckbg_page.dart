@@ -23,7 +23,7 @@ class CKBGPage extends StatefulWidget {
 }
 
 class _CKBGPageState extends State<CKBGPage> {
-  Completer<void> _refreshCompleter;
+  late Completer<void> _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
   final scrollThreshold = 200.0;
@@ -96,11 +96,11 @@ class _CKBGPageState extends State<CKBGPage> {
                         }
                         if (state is ListCKBGSuccess) {
                           return ListViewCKBGWidget(
-                              hasReachedMax: state.hasReachedMax,
-                              pahts: state.paht,
+                              hasReachedMax: state.hasReachedMax ?? false,
+                              pahts: state.paht ?? [],
                               isPersonal: true,
                               scrollController: scrollController,
-                              loadmore: state.hasReachedMax ? false : true
+                              loadmore: (state.hasReachedMax ?? false) ? false : true
                           );
                         }
 

@@ -2,10 +2,10 @@ import 'package:citizen_app/features/home/domain/entities/entities.dart';
 import 'package:equatable/equatable.dart';
 
 class AppModuleEntity extends Equatable {
-  final List<AppHeaderEntity> headers;
-  final List<AppServiceEntity> services;
-  final List<AppFooterEntity> footers;
-  final bool hasNotification;
+  final List<AppHeaderEntity>? headers;
+  final List<AppServiceEntity>? services;
+  final List<AppFooterEntity>? footers;
+  final bool? hasNotification;
 
   AppModuleEntity({
     this.headers,
@@ -15,7 +15,7 @@ class AppModuleEntity extends Equatable {
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
         headers,
         services,
         footers,

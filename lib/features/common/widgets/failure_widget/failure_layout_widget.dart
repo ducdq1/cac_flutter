@@ -5,17 +5,17 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 class FailureWidget extends StatelessWidget {
-  final String message;
-  final Function onPressed;
-  final String labelButton;
-  final Widget body;
+  final String? message;
+  final Function? onPressed;
+  final String? labelButton;
+  final Widget? body;
   const FailureWidget(
       {Key? key, this.message, this.onPressed, this.labelButton, this.body})
       : super(key: key);
   @override
   Widget build(BuildContext context) {
     if (message != null) {
-      Fluttertoast.showToast(msg: message);
+      Fluttertoast.showToast(msg: message!);
     }
     return Padding(
       padding: const EdgeInsets.only(top: 50.0),
@@ -36,7 +36,7 @@ class FailureWidget extends StatelessWidget {
             SizedBox(
               height: 25,
             ),
-            body,
+            body ?? SizedBox(),
             SizedBox(
               height: 15,
             ),
@@ -48,8 +48,8 @@ class FailureWidget extends StatelessWidget {
 }
 
 class SubmitButon extends StatelessWidget {
-  final String label;
-  final Function onPressed;
+  final String? label;
+  final Function? onPressed;
   const SubmitButon({Key? key, this.onPressed, this.label}) : super(key: key);
   @override
   Widget build(BuildContext context) {
@@ -58,16 +58,16 @@ class SubmitButon extends StatelessWidget {
         child: SizedBox(
           width: double.infinity,
           height: 44,
-          child: OutlineButton(
-            disabledBorderColor: DISABLE_COLOR,
-            disabledTextColor: DISABLE_TEXT_COLOR,
-            onPressed: onPressed,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(36),
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(36),
+              ),
+              side: BorderSide(color: PRIMARY_COLOR, width: 0.8),
             ),
-            borderSide: BorderSide(color: PRIMARY_COLOR, width: 0.8),
+            onPressed: onPressed == null ? null : () => onPressed!(),
             child: Text(
-              label,
+              label ?? '',
               style: GoogleFonts.inter(
                 fontSize: FONT_MIDDLE,
                 color: PRIMARY_COLOR,

@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:equatable/equatable.dart';
 
 class MediaPickerIOSModel extends Equatable {
-  final int id;
-  final String path;
-  final String type;
+  final int? id;
+  final String? path;
+  final String? type;
 
   MediaPickerIOSModel({
     this.id,
@@ -14,7 +14,7 @@ class MediaPickerIOSModel extends Equatable {
   });
 
   @override
-  List<Object> get props => [id, path, type];
+  List<Object?> get props => [id, path, type];
   factory MediaPickerIOSModel.fromJson(Map<String, dynamic> json) {
     return MediaPickerIOSModel(
       id: json['id'],

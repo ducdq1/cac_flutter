@@ -5,13 +5,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ForgotPasswordBloc
     extends Bloc<ForgotPasswordEvent, ForgotPasswordState> {
-  ForgotPasswordBloc() : super(null);
+  ForgotPasswordBloc() : super(ForgotPasswordInitState()) {
+    on<ForgotPasswordEvent>(_onEvent);
+  }
 
-  @override
-  Stream<ForgotPasswordState> mapEventToState(
-      ForgotPasswordEvent event) async* {
+  Future<void> _onEvent(
+      ForgotPasswordEvent event, Emitter<ForgotPasswordState> emit) async {
     if (event is FetchSecretCodeEvent) {
-      yield FetchSecretCodeProcessingState();
+      emit(FetchSecretCodeProcessingState());
       try {
         final repo = ForgotPasswordRepositoryImpl();
         await repo.getSecretCode(
@@ -19,12 +20,12 @@ class ForgotPasswordBloc
           captchaId: event.captchaId,
           captch: event.captcha,
         );
-        yield FetchSecretCodeSucceedState();
+        emit(FetchSecretCodeSucceedState());
       } catch (e) {
-        yield FetchSecretCodeFaildState(message: e.message);
+        emit(FetchSecretCodeFaildState(message: (e as dynamic).message?.toString()));
       }
     } else if (event is ResetPasswordEvent) {
-      yield ResetPasswordProcessingState();
+      emit(ResetPasswordProcessingState());
       try {
         final repo = ForgotPasswordRepositoryImpl();
         await repo.resetPassword(
@@ -32,9 +33,9 @@ class ForgotPasswordBloc
           secretCode: event.secretCode,
           newPassword: event.newPassword,
         );
-        yield ResetPasswordSucceedState();
+        emit(ResetPasswordSucceedState());
       } catch (e) {
-        yield ResetPasswordFaildState(message: e.message);
+        emit(ResetPasswordFaildState(message: (e as dynamic).message?.toString()));
       }
     }
   }

@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'confirm_widget.dart';
 
 Future showConfirmDialog({
-  BuildContext context,
-  String title,
-  String label,
-  Icon icon,
-  Function onSubmit,
+  required BuildContext context,
+  String? title,
+  String? label,
+  Icon? icon,
+  Function? onSubmit,
 }) async {
   return await showDialog(
     context: context,

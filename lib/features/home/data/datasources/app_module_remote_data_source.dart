@@ -14,7 +14,7 @@ abstract class AppModuleRemoteDataSource {
 
 class AppModuleRemoteDataSourceImpl implements AppModuleRemoteDataSource {
   final http.Client client;
-  final NetworkRequest networkRequest;
+  final NetworkRequest? networkRequest;
   AppModuleRemoteDataSourceImpl(
       {required this.client, required this.networkRequest});
 

@@ -4,7 +4,7 @@ abstract class CreateIssueState extends Equatable {
   const CreateIssueState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class CreateIssueInitial extends CreateIssueState {}
@@ -14,12 +14,12 @@ class CreateIssueLoading extends CreateIssueState {
 }
 
 class CreateIssueFailure extends CreateIssueState {
-  final dynamic error;
+  final dynamic? error;
 
   CreateIssueFailure({required this.error});
 }
 class GetListQuotationDetailSuccess extends CreateIssueState {
-  final List<QuotationDetailModel> listQuotationDetailModel;
+  final List<QuotationDetailModel>? listQuotationDetailModel;
   GetListQuotationDetailSuccess({this.listQuotationDetailModel});
 }
 
@@ -28,7 +28,7 @@ class GetListQuotationDetailLoading extends CreateIssueState {
 }
 
 class CreateIssueSuccess extends CreateIssueState {
-  final String fileName;
+  final String? fileName;
   CreateIssueSuccess({this.fileName});
 }
 

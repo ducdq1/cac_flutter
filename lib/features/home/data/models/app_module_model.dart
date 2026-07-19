@@ -3,10 +3,10 @@ import 'package:citizen_app/features/home/domain/entities/entities.dart';
 
 class AppModuleModel extends AppModuleEntity {
   AppModuleModel({
-    List<AppHeaderModel> headers,
-    List<AppServiceModel> services,
-    List<AppFooterModel> footers,
-    bool hasNotification,
+    List<AppHeaderModel>? headers,
+    List<AppServiceModel>? services,
+    List<AppFooterModel>? footers,
+    bool? hasNotification,
   }) : super(
           headers: headers,
           services: services,
@@ -15,7 +15,7 @@ class AppModuleModel extends AppModuleEntity {
         );
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
         headers,
         services,
         footers,

@@ -7,7 +7,7 @@ import 'package:citizen_app/core/functions/handle_time.dart';
 class SubCommentWidget extends StatefulWidget {
   final CommentEntity comment;
 
-  SubCommentWidget({this.comment});
+  SubCommentWidget({required this.comment});
 
   @override
   _SubCommentWidgetState createState() => _SubCommentWidgetState();
@@ -36,8 +36,8 @@ class _SubCommentWidgetState extends State<SubCommentWidget> {
                   text: TextSpan(
                     text: widget.comment.phoneNumber == null
                         ? 'xxxxxxxxx'
-                        : widget.comment.phoneNumber.substring(
-                                0, widget.comment.phoneNumber.length - 3) +
+                        : widget.comment.phoneNumber!.substring(
+                                0, widget.comment.phoneNumber!.length - 3) +
                             'xxx',
                     style: GoogleFonts.inter(
                       fontWeight: FontWeight.bold,
@@ -59,7 +59,7 @@ class _SubCommentWidgetState extends State<SubCommentWidget> {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  handleTime(widget.comment.createdAt),
+                  handleTime(widget.comment.createdAt ?? ''),
                   style: GoogleFonts.inter(
                     color: SECONDARY_TEXT_COLOR,
                     fontSize: FONT_SMALL,

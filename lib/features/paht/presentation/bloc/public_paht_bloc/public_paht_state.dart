@@ -4,7 +4,7 @@ abstract class PublicPahtState extends Equatable {
   const PublicPahtState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class PublicPahtInitial extends PublicPahtState {}
@@ -12,23 +12,23 @@ class PublicPahtInitial extends PublicPahtState {}
 class PublicPahtLoading extends PublicPahtState {}
 
 class SearchProductLoadMore extends PublicPahtState {
-  final List<ProductModel> lstProduct;
-  final bool hasReachedMax;
-  final int offset;
-  final String error;
+  final List<ProductModel>? lstProduct;
+  final bool? hasReachedMax;
+  final int? offset;
+  final String? error;
 
   SearchProductLoadMore(
       {required this.lstProduct, this.hasReachedMax, this.offset, this.error});
 }
 
 class SearchProductSuccess extends PublicPahtState {
-  final List<ProductModel> lstProduct;
-  final bool hasReachedMax;
-  final int offset;
-  final String error;
+  final List<ProductModel>? lstProduct;
+  final bool? hasReachedMax;
+  final int? offset;
+  final String? error;
 
   SearchProductSuccess copyWith(
-      {List<ProductModel> lstProduct, bool hasReachedMax, int offset}) {
+      {List<ProductModel>? lstProduct, bool? hasReachedMax, int? offset}) {
     return SearchProductSuccess(
         lstProduct: lstProduct ?? this.lstProduct,
         hasReachedMax: hasReachedMax ?? this.hasReachedMax,
@@ -39,7 +39,7 @@ class SearchProductSuccess extends PublicPahtState {
       {required this.lstProduct, this.hasReachedMax, this.offset, this.error});
 }
 class SearchProducttFailure extends PublicPahtState {
-  final dynamic error;
+  final dynamic? error;
 
   SearchProducttFailure({required this.error});
   @override
@@ -47,15 +47,15 @@ class SearchProducttFailure extends PublicPahtState {
 }
 
 class ListCKBGSuccess extends PublicPahtState {
-  final List<CKBGModel> paht;
-  final bool hasReachedMax;
-  final int offset;
-  final String error;
+  final List<CKBGModel>? paht;
+  final bool? hasReachedMax;
+  final int? offset;
+  final String? error;
   ListCKBGSuccess(
       {required this.paht, this.hasReachedMax, this.offset, this.error});
 
   ListCKBGSuccess copyWith(
-      {List<CKBGModel> paht, bool hasReachedMax, int offset}) {
+      {List<CKBGModel>? paht, bool? hasReachedMax, int? offset}) {
     return ListCKBGSuccess(
         paht: paht ?? this.paht,
         hasReachedMax: hasReachedMax ?? this.hasReachedMax,
@@ -63,23 +63,23 @@ class ListCKBGSuccess extends PublicPahtState {
   }
 
   @override
-  List<Object> get props => [paht, offset, hasReachedMax];
+  List<Object?> get props => [paht, offset, hasReachedMax];
   @override
   String toString() => 'PublicPahtSuccess';
 }
 
 
 class CKBGRefreshSuccess extends PublicPahtState {
-  final List<CKBGModel> paht;
-  final bool hasReachedMax;
-  final int offset;
-  final int limit;
+  final List<CKBGModel>? paht;
+  final bool? hasReachedMax;
+  final int? offset;
+  final int? limit;
 
   const CKBGRefreshSuccess(
       {this.paht, this.hasReachedMax, this.offset, this.limit});
 
   CKBGRefreshSuccess copyWith(
-      {List<PahtModel> warnings, bool hasReachedMax, int offset}) {
+      {List<CKBGModel>? warnings, bool? hasReachedMax, int? offset}) {
     return CKBGRefreshSuccess(
         paht: warnings ?? this.paht,
         hasReachedMax: hasReachedMax ?? this.hasReachedMax,
@@ -89,15 +89,15 @@ class CKBGRefreshSuccess extends PublicPahtState {
 }
 
 class PublicPahtSuccess extends PublicPahtState {
-  final List<PahtModel> paht;
-  final bool hasReachedMax;
-  final int offset;
-  final String error;
+  final List<PahtModel>? paht;
+  final bool? hasReachedMax;
+  final int? offset;
+  final String? error;
   PublicPahtSuccess(
       {required this.paht, this.hasReachedMax, this.offset, this.error});
 
   PublicPahtSuccess copyWith(
-      {List<PahtModel> paht, bool hasReachedMax, int offset}) {
+      {List<PahtModel>? paht, bool? hasReachedMax, int? offset}) {
     return PublicPahtSuccess(
         paht: paht ?? this.paht,
         hasReachedMax: hasReachedMax ?? this.hasReachedMax,
@@ -105,13 +105,13 @@ class PublicPahtSuccess extends PublicPahtState {
   }
 
   @override
-  List<Object> get props => [paht, offset, hasReachedMax];
+  List<Object?> get props => [paht, offset, hasReachedMax];
   @override
   String toString() => 'PublicPahtSuccess';
 }
 
 class PublicPahtFailure extends PublicPahtState {
-  final dynamic error;
+  final dynamic? error;
 
   PublicPahtFailure({required this.error});
   @override
@@ -119,16 +119,16 @@ class PublicPahtFailure extends PublicPahtState {
 }
 
 class PublicPahtRefreshSuccess extends PublicPahtState {
-  final List<PahtModel> paht;
-  final bool hasReachedMax;
-  final int offset;
-  final int limit;
+  final List<PahtModel>? paht;
+  final bool? hasReachedMax;
+  final int? offset;
+  final int? limit;
 
   const PublicPahtRefreshSuccess(
       {this.paht, this.hasReachedMax, this.offset, this.limit});
 
   PublicPahtRefreshSuccess copyWith(
-      {List<PahtModel> warnings, bool hasReachedMax, int offset}) {
+      {List<PahtModel>? warnings, bool? hasReachedMax, int? offset}) {
     return PublicPahtRefreshSuccess(
         paht: warnings ?? this.paht,
         hasReachedMax: hasReachedMax ?? this.hasReachedMax,
@@ -137,11 +137,11 @@ class PublicPahtRefreshSuccess extends PublicPahtState {
   }
 
   @override
-  List<Object> get props => [paht, offset, hasReachedMax];
+  List<Object?> get props => [paht, offset, hasReachedMax];
 
   @override
   String toString() =>
-      'PublicPahtRefreshSuccess { paht: ${paht.length}, offset: $offset, hasReachedMax: $hasReachedMax }';
+      'PublicPahtRefreshSuccess { paht: ${paht?.length}, offset: $offset, hasReachedMax: $hasReachedMax }';
 }
 
 class FilterPublicPahtSuccess extends PublicPahtState {}
@@ -150,7 +150,7 @@ class SearchPublicPahtSuccess extends PublicPahtState {}
 class DeletePersonalPahtSuccess extends PublicPahtState {}
 
 class DeletePersonalPahtFailure extends PublicPahtState {
-  final dynamic error;
+  final dynamic? error;
 
   DeletePersonalPahtFailure({this.error});
   @override

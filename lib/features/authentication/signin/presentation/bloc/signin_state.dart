@@ -11,13 +11,13 @@ class SignInOtpConfirmState extends SignInState {}
 class SignInAccountConfirmState extends SignInState {}
 
 class SignInOtpState extends SignInState {
-  final String phone;
+  final String? phone;
   SignInOtpState({this.phone});
 }
 
 class SignInAccountState extends SignInState {
-  final String phone;
-  final String password;
+  final String? phone;
+  final String? password;
 
   SignInAccountState({this.phone, this.password});
 }
@@ -30,12 +30,12 @@ class SignInAccountSucceedState extends SignInState {
 }
 
 class SignInSucceedState extends SignInState {
-  AuthEntity auth;
-  bool isCustomer;
+  AuthEntity? auth;
+  bool? isCustomer;
   SignInSucceedState({this.auth,this.isCustomer});
 }
 
 class SignInFaildState extends SignInState {
-  String message;
+  String? message;
   SignInFaildState({this.message});
 }

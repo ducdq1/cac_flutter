@@ -19,10 +19,12 @@ class PersonalPahtBloc extends Bloc<PersonalPahtEvent, PersonalPahtState> {
 
   PersonalPahtBloc(
       {required this.getListPersonalPaht, required this.deletePaht})
-      : super(PersonalPahtInitial());
+      : super(PersonalPahtInitial()) {
+    on<PersonalPahtEvent>(_onEvent);
+  }
 
   bool _hasReachedMax(PersonalPahtState state) =>
-      state is PersonalPahtSuccess && state.hasReachedMax;
+      state is PersonalPahtSuccess && (state.hasReachedMax ?? false);
 
   // @override
   // Stream<Transition<PersonalPahtEvent, PersonalPahtState>> transformEvents(
@@ -35,65 +37,63 @@ class PersonalPahtBloc extends Bloc<PersonalPahtEvent, PersonalPahtState> {
   //   );
   // }
 
-  @override
-  Stream<PersonalPahtState> mapEventToState(
-    PersonalPahtEvent event,
-  ) async* {
+  Future<void> _onEvent(
+      PersonalPahtEvent event, Emitter<PersonalPahtState> emit) async {
     final currentState = state;
     final prefs = singleton<SharedPreferences>();
     final userName = prefs.get('token').toString();
     if (event is SearchPersonalButtonPressedEvent) {
-      yield PersonalPahtLoading();
+      emit(PersonalPahtLoading());
 
-      List<PahtModel> listPublicPaht = await getListPersonalPaht(PahtParams(
+      List<PahtModel> listPublicPaht = (await getListPersonalPaht(PahtParams(
           limit: 10,
           offset: 0,
           search: event.search,
           status: 1,
-          userName: userName, isSaled: event.isSaled));
+          userName: userName, isSaled: event.isSaled))).cast<PahtModel>();
 
-      yield PersonalPahtSuccess(
+      emit(PersonalPahtSuccess(
           paht: listPublicPaht,
           offset: 0,
-          hasReachedMax: listPublicPaht.length < 10 ? true : false);
+          hasReachedMax: listPublicPaht.length < 10 ? true : false));
       return;
     }
 
     if (event is FilterPersonalButtonPressedEvent) {
-      yield PersonalPahtLoading();
-      List<PahtModel> listPublicPaht = await getListPersonalPaht(PahtParams(
+      emit(PersonalPahtLoading());
+      List<PahtModel> listPublicPaht = (await getListPersonalPaht(PahtParams(
           limit: 10,
           offset: 0,
           search: event.search != null ? '=${event.search}' : null,
           status: 1,
           userName: userName, isSaled: event.isSaled,
 
-           ));
-      yield PersonalPahtSuccess(
+           ))).cast<PahtModel>();
+      emit(PersonalPahtSuccess(
           paht: listPublicPaht,
           offset: 0,
-          hasReachedMax: listPublicPaht.length < 10 ? true : false);
+          hasReachedMax: listPublicPaht.length < 10 ? true : false));
       return;
     }
 
     if (event is ListPersonalPahtFetchedEvent) {
       if (event.error != null) {
-        yield PersonalPahtFailure(error: event.error);
+        emit(PersonalPahtFailure(error: event.error));
         return;
       }
 
-      yield PersonalPahtSuccess(
+      emit(PersonalPahtSuccess(
           paht: event.paht,
           offset: event.offset,
-          hasReachedMax: event.paht.length < 10 ? true : false,
-          error: event.error);
+          hasReachedMax: (event.paht ?? []).length < 10 ? true : false,
+          error: event.error));
       return;
     }
 
     if (event is ListPersonalPahtFetchingEvent) {
       if (currentState is PersonalPahtInitial ||
           currentState is PersonalPahtFailure) {
-        yield PersonalPahtLoading();
+        emit(PersonalPahtLoading());
       }
 
       try {
@@ -110,127 +110,127 @@ class PersonalPahtBloc extends Bloc<PersonalPahtEvent, PersonalPahtState> {
                   status: 1,
               userName: userName, isSaled: event.isSaled))
               .then((value) {
-            add(ListPersonalPahtFetchedEvent(offset: 0, paht: value));
+            add(ListPersonalPahtFetchedEvent(offset: 0, paht: value.cast<PahtModel>()));
             return;
           }).catchError((error) {
             add(ListPersonalPahtFetchedEvent(
-                offset: 0, paht: [], error: error.message));
+                offset: 0, paht: [], error: (error as dynamic).message?.toString()));
           });
         } else if (currentState is PersonalPahtSuccess &&
             !_hasReachedMax(currentState)) {
-          int nextOffset = currentState.offset + 1;
+          int nextOffset = (currentState.offset ?? 0) + 1;
           print('nextOffset ' + nextOffset.toString());
-          // yield PersonalPahtLoadmore();
-          yield PersonalPahtLoadmore(
+          // emit(PersonalPahtLoadmore());
+          emit(PersonalPahtLoadmore(
             paht: currentState.paht,
             offset: currentState.offset,
             hasReachedMax: false,
-          );
+          ));
 
-          List<PahtModel> listPersonalPaht = await getListPersonalPaht(
+          List<PahtModel> listPersonalPaht = (await getListPersonalPaht(
               PahtParams(
                   limit: 10,
                   offset: nextOffset,
                   search: event.search != null ? '=${event.search}' : null,
                   status: 1,
-                  userName: userName, isSaled: event.isSaled));
+                  userName: userName, isSaled: event.isSaled))).cast<PahtModel>();
 
           print(" yield PersonalPahtSuccess...");
 
-          yield listPersonalPaht.isEmpty
+          emit(listPersonalPaht.isEmpty
               ? currentState.copyWith(
                   hasReachedMax: true, offset: currentState.offset)
               : PersonalPahtSuccess(
-                  paht: currentState.paht + listPersonalPaht,
+                  paht: (currentState.paht ?? []) + listPersonalPaht,
                   offset: nextOffset,
                   hasReachedMax: listPersonalPaht.isNotEmpty &&
                           listPersonalPaht.length == 10
                       ? false
                       : true,
-                );
+                ));
 
           return;
         } else {
           if (currentState is PersonalPahtSuccess) {
-            yield PersonalPahtSuccess(
+            emit(PersonalPahtSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-            );
+            ));
           }
           return;
         }
       } catch (error) {
         if (currentState is PersonalPahtSuccess) {
-          yield PersonalPahtSuccess(
+          emit(PersonalPahtSuccess(
             paht: currentState.paht,
             offset: currentState.offset,
             hasReachedMax: true,
-          );
+          ));
         } else if (currentState is PersonalPahtRefreshSuccess) {
-          yield PersonalPahtSuccess(
+          emit(PersonalPahtSuccess(
             paht: currentState.paht,
             offset: currentState.offset,
             hasReachedMax: true,
-          );
+          ));
         } else
-          yield PersonalPahtFailure(error: error.message);
+          emit(PersonalPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
     if (event is PersonalPahtRefreshRequestedEvent) {
       if (event.type == 1) {
-        yield PersonalPahtLoading();
+        emit(PersonalPahtLoading());
       }
       try {
-        List<PahtModel> listPersonalPaht = await getListPersonalPaht(PahtParams(
+        List<PahtModel> listPersonalPaht = (await getListPersonalPaht(PahtParams(
             limit: 10,
             offset: 0,
             search: event.search != null ? '=${event.search}' : null,
            status: 1,
-            userName: userName, isSaled: event.isSaled));
+            userName: userName, isSaled: event.isSaled))).cast<PahtModel>();
 
-        yield PersonalPahtRefreshSuccess(
+        emit(PersonalPahtRefreshSuccess(
             paht: listPersonalPaht,
             offset:0,
-            hasReachedMax: listPersonalPaht.length < 10 ? true : false);
-        yield PersonalPahtSuccess(
+            hasReachedMax: listPersonalPaht.length < 10 ? true : false));
+        emit(PersonalPahtSuccess(
             paht: listPersonalPaht,
             offset: 0,
-            hasReachedMax: listPersonalPaht.length < 10 ? true : false);
+            hasReachedMax: listPersonalPaht.length < 10 ? true : false));
         return;
       } catch (error) {
         if (currentState is PersonalPahtSuccess) {
-          yield PersonalPahtSuccess(
+          emit(PersonalPahtSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-              error: error.message);
+              error: (error as dynamic).message?.toString()));
         } else if (currentState is PersonalPahtRefreshSuccess) {
-          yield PersonalPahtSuccess(
+          emit(PersonalPahtSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-              error: error.message);
+              error: (error as dynamic).message?.toString()));
         } else {
-          yield PersonalPahtFailure(error: error.message);
+          emit(PersonalPahtFailure(error: (error as dynamic).message?.toString()));
         }
       }
     }
     if (event is DeleteButtonPressedEvent) {
       try {
-        await deletePaht(event.id);
-        yield DeletePersonalPahtSuccess();
-        List<PahtModel> results = await getListPersonalPaht(PahtParams(
+        await deletePaht(event.id ?? "");
+        emit(DeletePersonalPahtSuccess());
+        List<PahtModel> results = (await getListPersonalPaht(PahtParams(
             offset: 0,
             limit: 10,
             status: 1,
             search: '',
-            userName: userName, isSaled: event.isSaled));
+            userName: userName, isSaled: event.isSaled))).cast<PahtModel>();
 
-        yield PersonalPahtSuccess(
-            paht: results, hasReachedMax: results.length < 10 ? true : false);
+        emit(PersonalPahtSuccess(
+            paht: results, hasReachedMax: results.length < 10 ? true : false));
       } catch (error) {
-        yield DeletePersonalPahtFailure(error: error);
+        emit(DeletePersonalPahtFailure(error: error));
       }
     }
   }

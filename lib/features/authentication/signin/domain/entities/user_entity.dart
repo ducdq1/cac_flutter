@@ -1,15 +1,15 @@
 import 'dart:convert';
 
 abstract class UserEntity {
- String address;
-  String avatarThumbUrl;
- String  avatarUrl;
- String birthday;
- String email;
- String  fullName;
- int id;
- String phone;
- String userName;
+ String? address;
+  String? avatarThumbUrl;
+ String?  avatarUrl;
+ String? birthday;
+ String? email;
+ String?  fullName;
+ int? id;
+ String? phone;
+ String? userName;
 
  UserEntity.fromJson(Map json) {
     this.address = json['address'];

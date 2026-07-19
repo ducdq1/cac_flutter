@@ -25,14 +25,14 @@ class ChangePasswordPage extends StatefulWidget {
 
 class _ChangePasswordPageState extends State<ChangePasswordPage>
     implements OnButtonClickListener {
-  FocusNode _oldPasswordFocusNode;
-  FocusNode _newPasswordFocusNode;
-  FocusNode _confirmPasswordFocusNode;
+  late FocusNode _oldPasswordFocusNode;
+  late FocusNode _newPasswordFocusNode;
+  late FocusNode _confirmPasswordFocusNode;
 
-  TextEditingController _oldPasswordController;
-  TextEditingController _newPasswordController;
-  TextEditingController _confirmPasswordController;
-  GlobalKey<FormState> _formKey;
+  late TextEditingController _oldPasswordController;
+  late TextEditingController _newPasswordController;
+  late TextEditingController _confirmPasswordController;
+  late GlobalKey<FormState> _formKey;
 
   @override
   void initState() {
@@ -65,7 +65,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage>
           } else if (state is ChangePasswordFaildState) {
             Navigator.pop(context);
             Fluttertoast.showToast(
-              msg: state.message,
+              msg: state.message ?? "",
               toastLength: Toast.LENGTH_SHORT,
               gravity: ToastGravity.BOTTOM,
               timeInSecForIosWeb: 1,
@@ -133,7 +133,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage>
   @override
   onClick(String id) {
     final auth = BlocProvider.of<AuthBloc>(context).state;
-    if (_formKey.currentState.validate() && auth is AuthenticatedState) {
+    if ((_formKey.currentState?.validate() ?? false) && auth is AuthenticatedState) {
       BlocProvider.of<ChangePasswordBloc>(context)
           .add(StartChangingPasswordEvent(
         username: '',// auth.auth.phone,

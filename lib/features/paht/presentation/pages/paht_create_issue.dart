@@ -12,7 +12,6 @@ import 'package:citizen_app/features/common/dialogs/input_dialog.dart';
 import 'package:citizen_app/features/common/widgets/buttons/outline_custom_button.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/widgets/inputs/input_validate_custom_widget.dart';
-import 'package:citizen_app/features/common/widgets/inputs/text_field_custom.dart';
 import 'package:citizen_app/features/common/widgets/widgets.dart';
 import 'package:citizen_app/features/number_trivia/presentation/widgets/widgets.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_detail_model.dart';
@@ -59,35 +58,35 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
   static const platform = const MethodChannel('citizens.app/media_picker_ios');
 
   List<int> listMediaDeleted = [];
-  int currentAlbumIndex;
+  late int currentAlbumIndex;
   dynamic listMediaFromIOS;
   List<BusinessHourEntity> BUSINESS_HOUR = [];
   bool isAddedBusinessHour = false;
-  TextEditingController _poiNameController;
-  TextEditingController _phoneNumberController;
-  TextEditingController _addressController;
-  TextEditingController _webController;
-  TextEditingController saledDateController;
-  FocusNode _contentFocusNode;
-  FocusNode _focusNodeError;
-  GlobalKey<FormState> _formKey;
-  String _poiTypeValue;
+  late TextEditingController _poiNameController;
+  late TextEditingController _phoneNumberController;
+  late TextEditingController _addressController;
+  late TextEditingController _webController;
+  late TextEditingController saledDateController;
+  late FocusNode _contentFocusNode;
+  late FocusNode _focusNodeError;
+  late GlobalKey<FormState> _formKey;
+  late String _poiTypeValue;
   bool _isSubmitted = false;
-  ScrollController scrollController;
-  FocusNode _poiNameFocusNode;
-  FocusNode _addressFocusNode;
-  FocusNode _phoneNumberFocusNode;
-  FocusNode _webFocusNode;
-  ScrollController parentScrollController;
-  PahtModel pahtModel;
+  late ScrollController scrollController;
+  late FocusNode _poiNameFocusNode;
+  late FocusNode _addressFocusNode;
+  late FocusNode _phoneNumberFocusNode;
+  late FocusNode _webFocusNode;
+  late ScrollController parentScrollController;
+  late PahtModel pahtModel;
 
   String _error = 'No Error Dectected';
   List<QuotationDetailModel> listQuotationDetailModel = [];
   final prefs = singleton<SharedPreferences>();
-  int imageIdSelected;
+  late int imageIdSelected;
 
-  AnimationController _controller;
-  Animation<double> _animation;
+  late AnimationController _controller;
+  late Animation<double> _animation;
 
   bool _isKhachHangLe = true;
   bool _isUpdateAble = true;
@@ -97,22 +96,22 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
     'longitude': null
   };
 
-  UpdatePahtArgument args;
+  late UpdatePahtArgument args;
 
   initValue(args) async {
     if (args != null && args.pahtModel != null) {
       pahtModel = args.pahtModel;
       _isUpdateAble = args.isUpdateAble;
       if (pahtModel.cusName != null) {
-        _poiNameController.text = pahtModel.cusName;
+        _poiNameController.text = pahtModel.cusName ?? '';
       }
 
       if (pahtModel.cusAddress != null) {
-        _addressController.text = pahtModel.cusAddress;
+        _addressController.text = pahtModel.cusAddress ?? '';
       }
 
       if (pahtModel.cusPhone != null) {
-        _phoneNumberController.text = pahtModel.cusPhone;
+        _phoneNumberController.text = pahtModel.cusPhone ?? '';
       }
       if (pahtModel.type != null) {
         _isKhachHangLe = pahtModel.type == 0;
@@ -120,7 +119,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
 
       if (pahtModel.saledDate != null) {
         String saledDate = DateFormat("dd/MM/yyyy")
-            .format(DateTime.parse(pahtModel.saledDate));
+            .format(DateTime.parse(pahtModel.saledDate!));
         saledDateController.text = saledDate;
       }
 
@@ -136,7 +135,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
       duration: const Duration(milliseconds: 700),
       vsync: this,
     );
-    final Animation curve = CurvedAnimation(
+    final Animation<double> curve = CurvedAnimation(
       parent: _controller,
       curve: Curves.fastOutSlowIn,
     );
@@ -156,7 +155,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
     scrollController = new ScrollController();
     Future.delayed(Duration.zero, () {
       setState(() {
-        args = ModalRoute.of(context).settings.arguments as UpdatePahtArgument;
+        args = ModalRoute.of(context)!.settings.arguments as UpdatePahtArgument;
       });
       initValue(args);
     });
@@ -213,38 +212,16 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                       splashColor: Colors.grey,
                       onPressed: () async {
                         clearFocus();
-                        final PermissionHandler _permissionHandler =
-                            PermissionHandler();
-                        var permissionStatus = await _permissionHandler
-                            .checkPermissionStatus(PermissionGroup.camera);
-
-                        switch (permissionStatus) {
-                          case PermissionStatus.granted:
-                            Navigator.pushNamed(context, ROUTER_QRCODE_SCANER)
-                                .then((value) => {
-                                      if (value != null)
-                                        {gotoDetailProductPage(value, null)}
-                                    });
-
-                            break;
-                          case PermissionStatus.denied:
-                          case PermissionStatus.restricted:
-                          case PermissionStatus.unknown:
-                            await _permissionHandler
-                                .requestPermissions([PermissionGroup.camera]);
-                            var permissionStatus = await _permissionHandler
-                                .checkPermissionStatus(PermissionGroup.camera);
-                            switch (permissionStatus) {
-                              case PermissionStatus.granted:
-                                Navigator.pushNamed(
-                                        context, ROUTER_QRCODE_SCANER)
-                                    .then((value) => {
-                                          if (value != null)
-                                            {gotoDetailProductPage(value, null)}
-                                        });
-                            }
-                            break;
-                          default:
+                        var permissionStatus = await Permission.camera.status;
+                        if (!permissionStatus.isGranted) {
+                          permissionStatus = await Permission.camera.request();
+                        }
+                        if (permissionStatus.isGranted) {
+                          Navigator.pushNamed(context, ROUTER_QRCODE_SCANER)
+                              .then((value) => {
+                                    if (value != null)
+                                      {gotoDetailProductPage(value as String?, null)}
+                                  });
                         }
                       },
                     ),
@@ -276,7 +253,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                                     fromCreateQuotationPage: true))
                             .then((value) => {
                                   if (value != null)
-                                    {gotoDetailProductPage(null, value)}
+                                    {gotoDetailProductPage(null, value as int?)}
                                 });
                       },
                     ),
@@ -293,7 +270,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
           listener: (_, state) {
             if (state is GetListQuotationDetailSuccess) {
               setState(() {
-                listQuotationDetailModel = state.listQuotationDetailModel;
+                listQuotationDetailModel = state.listQuotationDetailModel ?? [];
               });
             }
 
@@ -654,7 +631,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                       .then((value) {
                     if (value != null) {
                       setState(() {
-                        listQuotationDetailModel[index] = value;
+                        listQuotationDetailModel[index] = value as QuotationDetailModel;
                       });
                     }
                   });
@@ -833,7 +810,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
           children: [
             Expanded(
               child: Container(
-                child: FlatButton(
+                child: TextButton(
                     // here toggle the bool value so that when you click
                     // on the whole item, it will reflect changes in Checkbox
                     onPressed: () => setState(() {
@@ -850,7 +827,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                                   value: _isKhachHangLe,
                                   onChanged: (value) {
                                     setState(() {
-                                      _isKhachHangLe = value;
+                                      _isKhachHangLe = value ?? false;
                                     });
                                   })),
                           // You can play with the width to adjust your
@@ -862,7 +839,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
             ),
             Expanded(
               child: Container(
-                child: FlatButton(
+                child: TextButton(
                     // here toggle the bool value so that when you click
                     // on the whole item, it will reflect changes in Checkbox
                     onPressed: () => setState(() {
@@ -879,7 +856,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                                   value: !_isKhachHangLe,
                                   onChanged: (value) {
                                     setState(() {
-                                      _isKhachHangLe = !value;
+                                      _isKhachHangLe = !(value ?? false);
                                     });
                                   })),
                           // You can play with the width to adjust your
@@ -918,7 +895,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
         return;
       }
 
-      if (_formKey.currentState.validate()) {
+      if (_formKey.currentState?.validate() ?? false) {
         final userName = prefs.get('userName').toString();
         final userFullName = prefs.get('fullName').toString();
 
@@ -944,7 +921,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
       Navigator.pop(context);
     }
     if (id == 'view_pdf_btn') {
-      if (pahtModel.fileName == null || pahtModel.fileName.isEmpty) {
+      if ((pahtModel.fileName ?? '').isEmpty) {
         Fluttertoast.showToast(msg: 'Không có file báo giá để xem');
         return;
       }
@@ -953,7 +930,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
         MaterialPageRoute(
             builder: (context) => WebViewPage(
                   title: 'Chi tiết báo giá',
-                  link: '$baseUrl' + 'bao_gia/' + pahtModel.fileName,
+                  link: '$baseUrl' + 'bao_gia/' + (pahtModel.fileName ?? ''),
                   model: pahtModel,
                 )),
       );
@@ -1027,7 +1004,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
     FocusScope.of(context).requestFocus(FocusNode());
   }
 
-  void gotoDetailProductPage(String cameraScanResult, int productId) {
+  void gotoDetailProductPage(String? cameraScanResult, int? productId) {
     Navigator.pushNamed(context, ROUTER_CHOOSE_PRODUCT,
             arguments: PahtDetailArgument(
                 productCode: cameraScanResult, productId: productId))
@@ -1036,7 +1013,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                 {
                   setState(() {
                     if (value is QuotationDetailModel) {
-                      QuotationDetailModel exist;
+                      QuotationDetailModel? exist;
                       int indexExist = -1;
                       for (int i = 0;
                           i < listQuotationDetailModel.length;
@@ -1061,11 +1038,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
 }
 
 Future<bool> _checkPermission() async {
-  final permissionStorageGroup =
-      Platform.isIOS ? PermissionGroup.photos : PermissionGroup.storage;
-  Map<PermissionGroup, PermissionStatus> res =
-      await PermissionHandler().requestPermissions([
-    permissionStorageGroup,
-  ]);
-  return res[permissionStorageGroup] == PermissionStatus.granted;
+  final permission = Platform.isIOS ? Permission.photos : Permission.storage;
+  final status = await permission.request();
+  return status.isGranted;
 }

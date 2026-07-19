@@ -15,7 +15,7 @@ const DESCRIPTION_COLOR = Color(0xff353739);
 
 class ProductITemWidget extends StatelessWidget {
   final ProductModel pahtModel;
-  final Function onTap;
+  final Function? onTap;
 
   ProductITemWidget({required this.pahtModel, required this.onTap});
 
@@ -32,7 +32,7 @@ class ProductITemWidget extends StatelessWidget {
       ),
       margin: EdgeInsets.all(10),
       child: InkWell(
-        onTap: () => onTap(),
+        onTap: () => onTap?.call(),
         child: Column(
           children: [
             Container(
@@ -76,9 +76,7 @@ class ProductITemWidget extends StatelessWidget {
                                     ),
                                     Expanded(
                                       child: Text(
-                                        pahtModel.productCode == null
-                                            ? ''
-                                            : pahtModel.productCode,
+                                        pahtModel.productCode ?? '',
                                         style: GoogleFonts.inter(
                                           fontSize: FONT_MIDDLE,
                                           color: Color(0xff0F8E70),
@@ -117,7 +115,7 @@ class ProductITemWidget extends StatelessWidget {
                             )
                           ]),
                         ),
-                        pahtModel.unit == null || pahtModel.unit.isEmpty
+                        (pahtModel.unit ?? "").isEmpty
                             ? SizedBox()
                             : Padding(
                                 padding: const EdgeInsets.only(bottom: 8.0),
@@ -143,9 +141,7 @@ class ProductITemWidget extends StatelessWidget {
                                           ),
                                           children: <TextSpan>[
                                             TextSpan(
-                                              text: pahtModel.unit == null
-                                                  ? ''
-                                                  : pahtModel.unit,
+                                              text: pahtModel.unit ?? '',
                                               style: GoogleFonts.inter(
                                                 color: PRIMARY_TEXT_COLOR,
                                                 fontSize: FONT_MIDDLE,
@@ -160,7 +156,7 @@ class ProductITemWidget extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                        pahtModel.size == null || pahtModel.size.isEmpty
+                        (pahtModel.size ?? "").isEmpty
                             ? SizedBox()
                             : Padding(
                                 padding: const EdgeInsets.only(bottom: 10),
@@ -186,9 +182,7 @@ class ProductITemWidget extends StatelessWidget {
                                         ),
                                         children: <TextSpan>[
                                           TextSpan(
-                                            text: pahtModel.size == null
-                                                ? ''
-                                                : pahtModel.size,
+                                            text: pahtModel.size ?? '',
                                             style: GoogleFonts.inter(
                                               color: PRIMARY_TEXT_COLOR,
                                               fontSize: FONT_MIDDLE,
@@ -202,7 +196,7 @@ class ProductITemWidget extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                        pahtModel.feature == null || pahtModel.feature.isEmpty
+                        (pahtModel.feature ?? "").isEmpty
                             ? SizedBox()
                             : Padding(
                                 padding: const EdgeInsets.only(bottom: 10),

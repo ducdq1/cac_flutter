@@ -5,14 +5,14 @@ import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
 import 'package:equatable/equatable.dart';
 
 class TonKhoEntity extends Equatable {
-  String sError;
-  double so_luong;
-  String dvt;
-  String ten_vt;
+  String? sError;
+  double? so_luong;
+  String? dvt;
+  String? ten_vt;
 
   TonKhoEntity({this.sError, this.so_luong,this.dvt,this.ten_vt});
 
   @override
   // TODO: implement props
-  List<Object> get props => throw UnimplementedError();
+  List<Object?> get props => throw UnimplementedError();
 }

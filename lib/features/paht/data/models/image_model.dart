@@ -6,7 +6,7 @@ import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
 import 'package:citizen_app/features/paht/domain/entities/product_entity.dart';
 
 class ImageModel extends ImageEntity {
-  ImageModel({int attachId, String path,String name})
+  ImageModel({int? attachId, String? path,String? name})
       : super(attachId: attachId, path: path,name: name);
 
   factory ImageModel.fromJson(Map json) {

@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 
 class ResponseDataSuccessModel extends Equatable {
-  final int code;
-  final String message;
-  final List data;
+  final int? code;
+  final String? message;
+  final List? data;
 
   ResponseDataSuccessModel({
     this.code,
@@ -21,7 +21,7 @@ class ResponseDataSuccessModel extends Equatable {
               }).toList());
   }
   @override
-  List<Object> get props => [code, message, data];
+  List<Object?> get props => [code, message, data];
   @override
   String toString() =>
       'Response { code: ${code.toString()}, message: $message}';

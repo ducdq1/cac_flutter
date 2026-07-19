@@ -6,16 +6,16 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class ChangePasswordDataSource {
-  Future change(ChangePasswordEntity entity);
+  Future change(ChangePasswordEntity? entity);
 }
 
 class ChangePasswordDataSourceImpl implements ChangePasswordDataSource {
   final http.Client client;
 
-  ChangePasswordDataSourceImpl({this.client});
+  ChangePasswordDataSourceImpl({required this.client});
 
   @override
-  Future change(ChangePasswordEntity entity) async {
+  Future change(ChangePasswordEntity? entity) async {
     try {
       final prefrs = singleton<SharedPreferences>();
       final token = prefrs.get('token').toString();
@@ -25,11 +25,11 @@ class ChangePasswordDataSourceImpl implements ChangePasswordDataSource {
         'Authorization': 'bearer $token',
         'Content-Type': 'application/json',
       };
-      final body = jsonEncode(entity.toJson());
+      final body = jsonEncode(entity!.toJson());
       print(headers);
       print(body);
       final response = await client.put(
-        '$baseUrl/uaa/v1/users/passwords',
+        Uri.parse('$baseUrl/uaa/v1/users/passwords'),
         body: body,
         headers: headers,
       );

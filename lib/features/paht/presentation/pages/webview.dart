@@ -11,7 +11,7 @@ class WebView extends StatefulWidget {
     this.onWebViewCreated,
   }) : super(key: key);
 
-  final WebViewCreatedCallback onWebViewCreated;
+  final WebViewCreatedCallback? onWebViewCreated;
 
   @override
   State<StatefulWidget> createState() => WebViewState();
@@ -40,7 +40,7 @@ class WebViewState extends State<WebView> {
     if (widget.onWebViewCreated == null) {
       return;
     }
-    widget.onWebViewCreated(new WebViewController(id));
+    widget.onWebViewCreated!(new WebViewController(id));
   }
 }
 
@@ -49,7 +49,7 @@ class WebViewController {
     this._channel = new MethodChannel('webview$id');
   }
 
-  MethodChannel _channel;
+  late MethodChannel _channel;
 
   Future<void> loadUrl(String url) async {
     return _channel.invokeMethod('loadUrl', url);

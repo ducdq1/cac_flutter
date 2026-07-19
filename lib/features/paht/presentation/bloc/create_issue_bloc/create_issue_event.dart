@@ -4,11 +4,11 @@ abstract class CreateIssueEvent extends Equatable {
   const CreateIssueEvent();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class GetListQuotationDetailEvent extends CreateIssueEvent {
-  final int id;
+  final int? id;
   GetListQuotationDetailEvent(
       {this.id  });
   @override
@@ -17,9 +17,9 @@ class GetListQuotationDetailEvent extends CreateIssueEvent {
 }
 
 class CreateIssueButtonPresseEvent extends CreateIssueEvent {
-  final IssueParams params;
-  final int type;
-  final QuotationParams quotationParams;
+  final IssueParams? params;
+  final int? type;
+  final QuotationParams? quotationParams;
   CreateIssueButtonPresseEvent(
       {this.params,this.type,this.quotationParams});
   @override
@@ -28,9 +28,9 @@ class CreateIssueButtonPresseEvent extends CreateIssueEvent {
 }
 
 class UpdateSaleDateEvent extends CreateIssueEvent {
-  final IssueParams params;
-  final int type;
-  final QuotationParams quotationParams;
+  final IssueParams? params;
+  final int? type;
+  final QuotationParams? quotationParams;
   UpdateSaleDateEvent(
       {this.params,this.type,this.quotationParams});
   @override

@@ -5,10 +5,10 @@ import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
 
 class ConfirmDialog extends StatefulWidget {
-  final String label;
-  final Function onSubmit;
-  final String title;
-  final Icon icon;
+  final String? label;
+  final Function? onSubmit;
+  final String? title;
+  final Icon? icon;
 
   ConfirmDialog({this.onSubmit, this.label, this.icon, this.title});
 
@@ -18,8 +18,8 @@ class ConfirmDialog extends StatefulWidget {
 
 class _ConfirmDialogState extends State<ConfirmDialog>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
 
   @override
   void initState() {
@@ -61,7 +61,7 @@ class _ConfirmDialogState extends State<ConfirmDialog>
               ),
               SizedBox(height: 20),
               Text(
-                widget.title,
+                widget.title ?? '',
                 style: TextStyle(
                   fontSize: FONT_MIDDLE,
                   color: PRIMARY_TEXT_COLOR,
@@ -72,15 +72,17 @@ class _ConfirmDialogState extends State<ConfirmDialog>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    elevation: 0,
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
-                      side: BorderSide(color: PRIMARY_COLOR),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side: BorderSide(color: PRIMARY_COLOR),
+                      ),
                     ),
                     child: Center(
                       child: Text(
@@ -92,20 +94,22 @@ class _ConfirmDialogState extends State<ConfirmDialog>
                       ),
                     ),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       Navigator.of(context).pop();
-                      widget.onSubmit();
+                      widget.onSubmit?.call();
                     },
-                    elevation: 0,
-                    color: PRIMARY_COLOR,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
-                      side: BorderSide(color: PRIMARY_COLOR),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: PRIMARY_COLOR,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side: BorderSide(color: PRIMARY_COLOR),
+                      ),
                     ),
                     child: Center(
                       child: Text(
-                        widget.label,
+                        widget.label ?? '',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: FONT_EX_SMALL,

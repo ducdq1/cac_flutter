@@ -3,7 +3,7 @@ import 'package:citizen_app/features/authentication/signin/domain/entities/auth_
 abstract class AuthEvent {}
 
 class AuthenticatedEvent extends AuthEvent {
-  final AuthEntity auth;
+  final AuthEntity? auth;
 
   AuthenticatedEvent({this.auth});
 }

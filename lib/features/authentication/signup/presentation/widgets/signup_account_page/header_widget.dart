@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class HeaderWidget extends StatelessWidget {
-  final String svgIcon;
+  final String? svgIcon;
 
   HeaderWidget({this.svgIcon});
   @override

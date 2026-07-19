@@ -13,7 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ApproveConfirmDialog extends StatefulWidget {
-  final Function onOK;
+  final Function? onOK;
   ApproveConfirmDialog({this.onOK});
   @override
   _ApproveConfirmDialogConfirmDialogState createState() => _ApproveConfirmDialogConfirmDialogState();
@@ -21,8 +21,8 @@ class ApproveConfirmDialog extends StatefulWidget {
 
 class _ApproveConfirmDialogConfirmDialogState extends State<ApproveConfirmDialog>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
 
   @override
   void initState() {
@@ -77,16 +77,14 @@ class _ApproveConfirmDialogConfirmDialogState extends State<ApproveConfirmDialog
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    elevation: 0,
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
+                    style: ElevatedButton.styleFrom(elevation: 0, backgroundColor: Colors.white, shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0),
                       side: BorderSide(color: PRIMARY_COLOR),
-                    ),
+                    )),
                     child: Center(
                       child: Text(
                         trans(CANCEL),
@@ -97,17 +95,15 @@ class _ApproveConfirmDialogConfirmDialogState extends State<ApproveConfirmDialog
                       ),
                     ),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
-                      widget.onOK();
+                      widget.onOK?.call();
                     },
-                    elevation: 0,
-                    color: PRIMARY_COLOR,
-                    shape: RoundedRectangleBorder(
+                    style: ElevatedButton.styleFrom(elevation: 0, backgroundColor: PRIMARY_COLOR, shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0),
                       side: BorderSide(color: PRIMARY_COLOR),
-                    ),
+                    )),
                     child: Center(
                       child: Text(
                         'Lưu báo giá',

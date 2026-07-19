@@ -16,18 +16,18 @@ class GetListPersonalPaht implements UseCase<PahtEntity, PahtParams> {
 }
 
 class PahtParams extends Equatable {
-  final String search;
-  final String userName;
-  final int limit;
-  final int offset;
-  final int status;
-  final bool isApproveAble;
-  final bool isSaled;
+  final String? search;
+  final String? userName;
+  final int? limit;
+  final int? offset;
+  final int? status;
+  final bool? isApproveAble;
+  final bool? isSaled;
 
   PahtParams({this.search,this.userName, this.limit, this.offset, this.status,this.isApproveAble = false,this.isSaled = false});
   @override
   // TODO: implement props
-  List<Object> get props => throw UnimplementedError();
+  List<Object?> get props => throw UnimplementedError();
 
   Map<String, dynamic> toJson() {
     return {

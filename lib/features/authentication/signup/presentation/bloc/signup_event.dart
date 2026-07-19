@@ -3,13 +3,13 @@ import 'package:citizen_app/features/authentication/signup/domain/entities/signu
 abstract class SignUpEvent {}
 
 class SignUpUpdateFieldsEvent extends SignUpEvent {
-  final SignUpEntity entity;
+  final SignUpEntity? entity;
 
   SignUpUpdateFieldsEvent({this.entity});
 }
 
 class RegisterAccountEvent extends SignUpEvent {
-  final SignUpEntity entity;
+  final SignUpEntity? entity;
 
   RegisterAccountEvent({this.entity});
 }

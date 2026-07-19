@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 
 import 'widgets/group_signup_button_widget.dart';
 import 'widgets/signup_account_page/form_account_widget.dart';
@@ -22,10 +22,10 @@ class SignUpAccountPage extends StatefulWidget {
 }
 
 class _SignUpAccountPageState extends State<SignUpAccountPage> {
-  GlobalKey<FormState> _formKey;
-  TextEditingController _phoneController;
-  TextEditingController _passController;
-  FocusNode _focusNodeError;
+  late GlobalKey<FormState> _formKey;
+  late TextEditingController _phoneController;
+  late TextEditingController _passController;
+  FocusNode? _focusNodeError;
 
   void _focusError(FocusNode focusNode) {
     if (_focusNodeError == null) _focusNodeError = focusNode;

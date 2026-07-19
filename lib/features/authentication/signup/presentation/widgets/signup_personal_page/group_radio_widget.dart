@@ -6,17 +6,17 @@ import 'package:google_fonts/google_fonts.dart';
 import 'required_label_widget.dart';
 
 class RadioData<T> {
-  String label;
-  T value;
+  String? label;
+  T? value;
 
   RadioData({this.label, this.value});
 }
 
 class GroupRadioWidget<T> extends StatefulWidget {
-  final T defaultValue;
+  final T? defaultValue;
   final bool isRequired;
   final String label;
-  final Function onChoice;
+  final Function? onChoice;
   final List<RadioData<T>> radios;
 
   GroupRadioWidget({
@@ -31,7 +31,7 @@ class GroupRadioWidget<T> extends StatefulWidget {
 }
 
 class _GroupRadioWidgetState<T> extends State<GroupRadioWidget> {
-  T _radioSelected;
+  dynamic _radioSelected;
 
   @override
   void initState() {
@@ -63,11 +63,11 @@ class _GroupRadioWidgetState<T> extends State<GroupRadioWidget> {
                     padding: EdgeInsets.symmetric(horizontal: 0.0),
                     value: item.value,
                     groupValue: _radioSelected,
-                    onChanged: (T newValue) {
+                    onChanged: (newValue) {
                       setState(() {
                         _radioSelected = newValue;
                       });
-                      widget.onChoice(_radioSelected);
+                      widget.onChoice?.call(_radioSelected);
                     },
                   ),
                 );
@@ -89,20 +89,20 @@ class LabeledRadio<T> extends StatelessWidget {
     this.onChanged,
   });
 
-  final String label;
-  final EdgeInsets padding;
-  final T groupValue;
-  final T value;
-  final Function onChanged;
+  final String? label;
+  final EdgeInsets? padding;
+  final T? groupValue;
+  final T? value;
+  final Function? onChanged;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        if (value != groupValue) onChanged(value);
+        if (value != groupValue) onChanged?.call(value);
       },
       child: Padding(
-        padding: padding,
+        padding: padding ?? EdgeInsets.zero,
         child: Row(
           children: <Widget>[
             Theme(
@@ -116,7 +116,7 @@ class LabeledRadio<T> extends StatelessWidget {
             ),
             SizedBox(width: 5),
             Text(
-              label,
+              label ?? '',
               style: GoogleFonts.openSans(
                 fontSize: FONT_MIDDLE,
                 color: PRIMARY_TEXT_COLOR,

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RequiredLabelWidget extends StatelessWidget {
-  final String label;
+  final String? label;
   final bool isRequired;
   final Color color;
 
@@ -16,7 +16,7 @@ class RequiredLabelWidget extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            label,
+            label ?? '',
             style: GoogleFonts.openSans(
               fontSize: FONT_MIDDLE,
               fontWeight: FontWeight.bold,

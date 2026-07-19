@@ -5,16 +5,18 @@ import 'active_account_event.dart';
 import 'active_account_state.dart';
 
 class ActiveAccountBloc extends Bloc<ActiveAccountEvent, ActiveAccountState> {
-  ActiveAccountBloc() : super(null);
+  ActiveAccountBloc() : super(ActiveAccountInitState()) {
+    on<ActiveAccountEvent>(_onEvent);
+  }
 
-  @override
-  Stream<ActiveAccountState> mapEventToState(ActiveAccountEvent event) async* {
+  Future<void> _onEvent(
+      ActiveAccountEvent event, Emitter<ActiveAccountState> emit) async {
     if (state is ActiveAccountOtpState && event is ResendOtpCodeEvent) {
       add(OtpRequestCodeEvent(phone: (state as ActiveAccountOtpState).phone));
     }
 
     if (event is OtpRequestCodeEvent) {
-      yield ActiveAccountOtpState(phone: event.phone);
+      emit(ActiveAccountOtpState(phone: event.phone));
       final otpRepo = ActiveAccountRepositoryImpl();
       try {
         await otpRepo.otp(phone: event.phone);
@@ -22,16 +24,16 @@ class ActiveAccountBloc extends Bloc<ActiveAccountEvent, ActiveAccountState> {
         print(e);
       }
     } else if (event is ActiveAccountByOtpEvent) {
-      yield ActiveAccountLoadingState();
+      emit(ActiveAccountLoadingState());
       final otpRepo = ActiveAccountRepositoryImpl();
       try {
         await otpRepo.active(
           username: event.phone,
           otp: event.otp,
         );
-        yield ActiveAccountSucceedState();
+        emit(ActiveAccountSucceedState());
       } catch (e) {
-        yield ActiveAccountFaildState(message: e.message);
+        emit(ActiveAccountFaildState(message: (e as dynamic).message?.toString()));
       }
     }
   }

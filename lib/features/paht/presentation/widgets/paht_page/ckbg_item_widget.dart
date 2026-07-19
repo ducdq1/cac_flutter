@@ -15,9 +15,9 @@ const DESCRIPTION_COLOR = Color(0xff353739);
 
 class CKBGItemWidget extends StatelessWidget {
   final CKBGModel pahtModel;
-  final Function onTap;
-  final Function onEdit;
-  final Function onDelete;
+  final Function? onTap;
+  final Function? onEdit;
+  final Function? onDelete;
 
   CKBGItemWidget(
       {required this.pahtModel,
@@ -27,35 +27,32 @@ class CKBGItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return   Slidable.builder(
-            actionPane: SlidableDrawerActionPane(),
-            actionExtentRatio: 0.25,
-            secondaryActionDelegate: SlideActionBuilderDelegate(
-                actionCount: 2,
-                builder: (context, index, animation, renderingMode) {
-                  if (index == 0) {
-                    return IconSlideAction(
-                      color: Color.fromRGBO(97, 120, 130, 0.2),
-                      iconWidget: SvgPicture.asset(
-                        SVG_ASSETS_PATH + 'icon_edit.svg',
-                        color: Color.fromRGBO(53, 55, 57, 0.8),
-                        height: 24,
-                        width: 24,
-                      ),
-                      onTap: onEdit,
-                    );
-                  } else {
-                    return IconSlideAction(
-                      color: Color.fromRGBO(221, 48, 48, 0.9),
-                      onTap: onDelete,
-                      iconWidget: SvgPicture.asset(
-                        SVG_ASSETS_PATH + 'icon_recycle_bin.svg',
-                        height: 28,
-                        width: 23,
-                      ),
-                    );
-                  }
-                }),
+    return   Slidable(
+            endActionPane: ActionPane(
+              motion: const DrawerMotion(),
+              extentRatio: 0.5,
+              children: [
+                CustomSlidableAction(
+                  backgroundColor: Color.fromRGBO(97, 120, 130, 0.2),
+                  onPressed: (_) => onEdit?.call(),
+                  child: SvgPicture.asset(
+                    SVG_ASSETS_PATH + 'icon_edit.svg',
+                    color: Color.fromRGBO(53, 55, 57, 0.8),
+                    height: 24,
+                    width: 24,
+                  ),
+                ),
+                CustomSlidableAction(
+                  backgroundColor: Color.fromRGBO(221, 48, 48, 0.9),
+                  onPressed: (_) => onDelete?.call(),
+                  child: SvgPicture.asset(
+                    SVG_ASSETS_PATH + 'icon_recycle_bin.svg',
+                    height: 28,
+                    width: 23,
+                  ),
+                ),
+              ],
+            ),
             child: _itemWidget(context),
           );
   }
@@ -68,7 +65,7 @@ class CKBGItemWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
       ),
       child: InkWell(
-        onTap: () => onTap(),
+        onTap: () => onTap?.call(),
         child: Column(
           children: [
             Container(
@@ -131,9 +128,7 @@ class CKBGItemWidget extends StatelessWidget {
                             ),
                             Expanded(
                               child: Text(
-                                pahtModel.cusName == null
-                                    ? ''
-                                    : pahtModel.cusName,
+                                pahtModel.cusName ?? '',
                                 style: GoogleFonts.inter(
                                   fontSize: FONT_MIDDLE,
                                   color: PRIMARY_TEXT_COLOR,
@@ -160,9 +155,7 @@ class CKBGItemWidget extends StatelessWidget {
                               ),
                               Expanded(
                                 child: Text(
-                                  pahtModel.cusAddress == null
-                                      ? ''
-                                      : pahtModel.cusAddress,
+                                  pahtModel.cusAddress ?? '',
                                   style: GoogleFonts.inter(
                                       color: DESCRIPTION_COLOR,
                                       fontSize: FONT_MIDDLE,
@@ -175,7 +168,7 @@ class CKBGItemWidget extends StatelessWidget {
                             ],
                           ),
                         ),
-                        pahtModel.cusPhone == null || pahtModel.cusPhone.isEmpty
+                        (pahtModel.cusPhone ?? "").isEmpty
                             ? SizedBox()
                             : Padding(
                                 padding: const EdgeInsets.only(bottom: 10),
@@ -190,9 +183,7 @@ class CKBGItemWidget extends StatelessWidget {
                                       width: 5,
                                     ),
                                     Text(
-                                        pahtModel.cusPhone == null
-                                            ? ''
-                                            : pahtModel.cusPhone,
+                                        pahtModel.cusPhone ?? '',
                                         style: GoogleFonts.inter(
                                           color: DESCRIPTION_COLOR,
                                           fontSize: FONT_MIDDLE,
@@ -216,13 +207,13 @@ class CKBGItemWidget extends StatelessWidget {
                                   text: TextSpan(
                                 children: <TextSpan>[
                                   TextSpan(
-                                      text: handleTime(pahtModel.modifyDate),
+                                      text: handleTime(pahtModel.modifyDate!),
                                       style: GoogleFonts.inter(
                                         color: DESCRIPTION_COLOR,
                                         fontSize: FONT_MIDDLE,
                                       )),
                                   TextSpan(
-                                      text: '  -  '+ pahtModel.createUserCode.toUpperCase(),
+                                      text: '  -  '+ (pahtModel.createUserCode ?? '').toUpperCase(),
                                       style: GoogleFonts.inter(
                                         color: Colors.blue,
                                         fontSize: FONT_MIDDLE,

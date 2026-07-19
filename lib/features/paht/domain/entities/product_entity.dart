@@ -6,35 +6,35 @@ import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
 import 'package:equatable/equatable.dart';
 
 class ProductEntity extends Equatable {
-  int productId;
-  String maHangHoa;
-  String productName;
-  String salePrice;
-  String size;
-  String unit;
-  String feature;
-  String dongGoi;
-  String dsp;
-  String madeIn;
-  String productCode;
-  String price;
-  int productType;
-  String color;
-  String createDate;
-  List<ImageEntity> images;
-  String priceBLKM;
-  String priceDL;
-  String priceDLKM;
-  String priceNHAPKM;
-  String maDaiLy;
-  String image;
-  String thongSoKT;
-  String warranty;
-  String noiSanXuat;
+  int? productId;
+  String? maHangHoa;
+  String? productName;
+  String? salePrice;
+  String? size;
+  String? unit;
+  String? feature;
+  String? dongGoi;
+  String? dsp;
+  String? madeIn;
+  String? productCode;
+  String? price;
+  int? productType;
+  String? color;
+  String? createDate;
+  List<ImageEntity>? images;
+  String? priceBLKM;
+  String? priceDL;
+  String? priceDLKM;
+  String? priceNHAPKM;
+  String? maDaiLy;
+  String? image;
+  String? thongSoKT;
+  String? warranty;
+  String? noiSanXuat;
 
   @override
   // TODO: implement props
-  List<Object> get props => throw UnimplementedError();
+  List<Object?> get props => throw UnimplementedError();
 
   ProductEntity(
       {this.productId,

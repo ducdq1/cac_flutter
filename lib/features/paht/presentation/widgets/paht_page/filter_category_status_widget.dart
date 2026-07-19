@@ -19,8 +19,8 @@ const TEXT_CATEGORY_COLOR = Color(0xff4B4B4B);
 const TEXT_CHOSEN_CATEGORY_COLOR = Colors.white;
 
 class FilterCategoryContainer extends StatefulWidget {
-  final int indexTab;
-  final bool isRefresh;
+  final int? indexTab;
+  final bool? isRefresh;
   FilterCategoryContainer({required this.indexTab, this.isRefresh});
 
   @override
@@ -97,17 +97,17 @@ class _FilterCategoryContainerState extends State<FilterCategoryContainer> {
 }
 
 class FilterField extends StatefulWidget {
-  final String titleFilter;
-  final List<dynamic> list;
-  final bool categoryLoading;
-  final int indexTab;
-  final int filterType;
-  final bool isRefresh;
+  final String? titleFilter;
+  final List<dynamic>? list;
+  final bool? categoryLoading;
+  final int? indexTab;
+  final int? filterType;
+  final bool? isRefresh;
   FilterField(
       {required this.filterType,
         required this.titleFilter,
         required this.list,
-        this.categoryLoading: false,
+        this.categoryLoading = false,
         required this.indexTab,
         this.isRefresh});
 
@@ -152,7 +152,7 @@ class _FilterFieldState extends State<FilterField> {
           },
         );
       }
-      _isRefresh = widget.isRefresh;
+      _isRefresh = widget.isRefresh ?? false;
       isChooseAll = true;
     }
 
@@ -184,13 +184,13 @@ class _FilterFieldState extends State<FilterField> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              widget.titleFilter,
+              widget.titleFilter ?? '',
               style: TextStyle(
                   fontSize: FONT_SMALL,
                   fontWeight: FontWeight.bold,
                   color: SECONDARY_TEXT_COLOR),
             ),
-            FlatButton(
+            TextButton(
               onPressed: () {
                 isFilter = true;
 
@@ -219,7 +219,7 @@ class _FilterFieldState extends State<FilterField> {
             )
           ],
         ),
-        widget.categoryLoading
+        (widget.categoryLoading ?? false)
             ? SkeletonAnimation(
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -228,13 +228,16 @@ class _FilterFieldState extends State<FilterField> {
                   for (int i = 0; i < 5; i++)
                     Row(
                       children: [
-                        RaisedButton(
-                          color: Colors.grey[300],
-                          onPressed: () {},
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15.0),
-                            side: BorderSide(color: Colors.grey[300]),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.grey[300],
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15.0),
+                              side: BorderSide(color: Colors.grey[300]!),
+                            ),
                           ),
+                          onPressed: () {},
+                          child: SizedBox(),
                         ),
                         SizedBox(width: 8)
                       ],
@@ -251,14 +254,19 @@ class _FilterFieldState extends State<FilterField> {
               for (int i = 0; i < listData.length; i++)
                 Row(
                   children: [
-                    RaisedButton(
-                      color: widget.filterType == 0
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: widget.filterType == 0
                           ? (checkCategoriesSelected(listData[i].type)
                           ? PRIMARY_COLOR
                           : BUTTON_CATEGORY_COLOR)
                           : (checkStatusSelected(listData[i].id)
                           ? PRIMARY_COLOR
                           : BUTTON_CATEGORY_COLOR
+                      ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(32.0),
+                        ),
                       ),
                       onPressed: () {
                         isFilter = true;
@@ -348,9 +356,6 @@ class _FilterFieldState extends State<FilterField> {
                             ),
                           ),
                         ],
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(32.0),
                       ),
                     ),
                     SizedBox(

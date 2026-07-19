@@ -1,7 +1,7 @@
 abstract class AddressEntity {
-  String name;
-  String value;
-  int id;
+  String? name;
+  String? value;
+  int? id;
 
   AddressEntity({this.id, this.name, this.value});
 
@@ -11,9 +11,9 @@ abstract class AddressEntity {
     this.id = json['id'];
   }
 
-  copyWith({AddressEntity another}) {
-    this.id = another.id;
-    this.name = another.name;
-    this.value = another.value;
+  copyWith({AddressEntity? another}) {
+    this.id = another?.id;
+    this.name = another?.name;
+    this.value = another?.value;
   }
 }

@@ -10,8 +10,8 @@ import 'package:citizen_app/features/paht/presentation/pages/business_hour_edit_
 import 'package:citizen_app/features/common/widgets/buttons/outline_custom_button.dart';
 
 class BusinessHourArgument {
-  int dayEdit;
-  List<BusinessHourEntity> businessHour;
+  int? dayEdit;
+  List<BusinessHourEntity>? businessHour;
 
   BusinessHourArgument({this.businessHour, this.dayEdit});
 }
@@ -25,8 +25,8 @@ class BusinessHourPage extends StatefulWidget {
 
 class _BusinessHourPageState extends State<BusinessHourPage>
     implements OnButtonClickListener {
-  List<BusinessHourEntity> BUSINESS_HOUR;
-  BusinessHourArgument args;
+  late List<BusinessHourEntity> BUSINESS_HOUR;
+  late BusinessHourArgument args;
   bool isCreatePage = true;
 
   @override
@@ -34,7 +34,7 @@ class _BusinessHourPageState extends State<BusinessHourPage>
     Future.delayed(Duration.zero, () {
       setState(() {
         args =
-            ModalRoute.of(context).settings.arguments as BusinessHourArgument;
+            ModalRoute.of(context)?.settings.arguments as BusinessHourArgument;
       });
       initValue(args);
     });
@@ -43,7 +43,7 @@ class _BusinessHourPageState extends State<BusinessHourPage>
 
   initValue(BusinessHourArgument args) async {
     if (args != null) {
-      BUSINESS_HOUR = args.businessHour;
+      BUSINESS_HOUR = args.businessHour ?? [];
     }
   }
 
@@ -51,7 +51,7 @@ class _BusinessHourPageState extends State<BusinessHourPage>
   Widget build(BuildContext context) {
     if (isCreatePage) {
       isCreatePage = false;
-      args = ModalRoute.of(context).settings.arguments as BusinessHourArgument;
+      args = ModalRoute.of(context)?.settings.arguments as BusinessHourArgument;
       initValue(args);
     }
     return BaseLayoutWidget(

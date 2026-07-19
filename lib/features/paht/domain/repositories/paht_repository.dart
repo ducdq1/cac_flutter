@@ -38,7 +38,7 @@ abstract class PahtRepository {
 
   Future<bool> updatePaht(UpdatedParams updatedParams);
 
-  Future<bool> deletePaht({String id});
+  Future<bool> deletePaht({required String id});
 
   Future<bool> updateProcessor(String workerId,String processor);
 

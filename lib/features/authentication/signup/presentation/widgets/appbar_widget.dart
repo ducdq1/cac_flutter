@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppbarWidget extends StatelessWidget {
-  final String title;
+  final String? title;
 
   AppbarWidget({this.title});
 
@@ -23,7 +23,7 @@ class AppbarWidget extends StatelessWidget {
         ),
       ),
       title: Text(
-        title,
+        title ?? '',
         style: GoogleFonts.inter(
           fontSize: FONT_EX_LARGE,
           height: 1.8,

@@ -7,35 +7,36 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
-  SignUpBloc() : super(SignUpInitState(entity: SignUpModel()));
+  SignUpBloc() : super(SignUpInitState(entity: SignUpModel())) {
+    on<SignUpEvent>(_onEvent);
+  }
 
-  @override
-  Stream<SignUpState> mapEventToState(SignUpEvent event) async* {
+  Future<void> _onEvent(SignUpEvent event, Emitter<SignUpState> emit) async {
     if (event is SignUpUpdateFieldsEvent) {
-      final newEntity = state.entity.copyWith(event.entity);
+      final newEntity = state.entity?.copyWith(event.entity);
       print(newEntity);
-      yield SignUpUpdatedFieldsState(entity: newEntity);
+      emit(SignUpUpdatedFieldsState(entity: newEntity));
     } else if (event is RegisterAccountEvent) {
       if (event.entity == null) {
-        yield RegisteringAccountState(entity: state.entity);
+        emit(RegisteringAccountState(entity: state.entity));
         try {
           final signUpRepo = SignUpRepositoryImpl();
           print(state.entity);
           final auth = await signUpRepo.signUp(entity: state.entity);
           final prefs = singleton<SharedPreferences>();
           print('token: ${auth.access_token}');
-          await prefs.setString('token', auth.access_token);
-          yield RegisterAccountSucceedState(auth: auth);
+          await prefs.setString('token', auth.access_token ?? '');
+          emit(RegisterAccountSucceedState(auth: auth));
         } catch (e) {
           print(e);
-          yield RegisterAccountFaildState(
-            message: e.message,
+          emit(RegisterAccountFaildState(
+            message: (e as dynamic).message?.toString(),
             entity: state.entity,
-          );
+          ));
         }
       }
     } else if(event is SignUpClearEvent) {
-      yield SignUpInitState(entity: SignUpModel());
+      emit(SignUpInitState(entity: SignUpModel()));
     }
   }
 }

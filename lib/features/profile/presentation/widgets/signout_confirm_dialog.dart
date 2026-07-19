@@ -26,8 +26,8 @@ class SignOutConfirmDialog extends StatefulWidget {
 
 class _SignOutConfirmDialogState extends State<SignOutConfirmDialog>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
 
   @override
   void initState() {
@@ -82,16 +82,14 @@ class _SignOutConfirmDialogState extends State<SignOutConfirmDialog>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    elevation: 0,
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
+                    style: ElevatedButton.styleFrom(elevation: 0, backgroundColor: Colors.white, shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0),
                       side: BorderSide(color: PRIMARY_COLOR),
-                    ),
+                    )),
                     child: Center(
                       child: Text(
                         trans(CANCEL),
@@ -102,7 +100,7 @@ class _SignOutConfirmDialogState extends State<SignOutConfirmDialog>
                       ),
                     ),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       try{
                         showLoaderDialog(context);
@@ -112,7 +110,7 @@ class _SignOutConfirmDialogState extends State<SignOutConfirmDialog>
                         await unsubscribe('allCustomer');
                         await unsubscribe('customer');
                         if(pref.getString('myFirebaseUserId') !=null ) {
-                          FirebaseApi.updateUserStatus(pref.getString('myFirebaseUserId'), "offline");
+                          FirebaseApi.updateUserStatus(pref.getString('myFirebaseUserId') ?? '', "offline");
                         }
                       }catch(e){
                         print('-------------------- Loi day');
@@ -129,11 +127,13 @@ class _SignOutConfirmDialogState extends State<SignOutConfirmDialog>
                       Navigator.of(context).pushNamedAndRemoveUntil(
                           ROUTER_SIGNIN, (Route<dynamic> route) => false);
                     },
-                    elevation: 0,
-                    color: PRIMARY_COLOR,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
-                      side: BorderSide(color: PRIMARY_COLOR),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: PRIMARY_COLOR,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side: BorderSide(color: PRIMARY_COLOR),
+                      ),
                     ),
                     child: Center(
                       child: Text(
@@ -158,7 +158,7 @@ class _SignOutConfirmDialogState extends State<SignOutConfirmDialog>
       if(value== null){
         return null;
       }
-      await FirebaseMessaging().unsubscribeFromTopic(value);
+      await FirebaseMessaging.instance.unsubscribeFromTopic(value);
     }catch(e){
       print('-------------------- Loi day');
     }

@@ -1,7 +1,7 @@
 abstract class ChangePasswordEntity {
-  String username;
-  String oldPassword;
-  String newPassword;
+  String? username;
+  String? oldPassword;
+  String? newPassword;
 
   ChangePasswordEntity({this.newPassword, this.oldPassword, this.username});
 

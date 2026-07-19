@@ -20,13 +20,13 @@ import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 import 'ckbg_item_widget.dart';
 
 class UpdateCKBGArgument {
-  final String content;
-  final String address;
-  final String pahtId;
-  final String phone;
-  final CKBGModel pahtModel;
-  final bool isUpdateAble;
-  final List<CKBGDetailModel> listCKGBDetailModel;
+  final String? content;
+  final String? address;
+  final String? pahtId;
+  final String? phone;
+  final CKBGModel? pahtModel;
+  final bool? isUpdateAble;
+  final List<CKBGDetailModel>? listCKGBDetailModel;
   UpdateCKBGArgument(
       {this.content,
       this.address,
@@ -38,14 +38,14 @@ class UpdateCKBGArgument {
 }
 
 class CKBGDetailArgument {
-  final CKBGDetailModel ckbgDetailModel;
-  final CKBGModel ckbgDetail;
-  final String id;
-  final String title;
-  final String productCode;
-  final bool isUpdateAble;
-  final bool isApproveAble;
-  final bool fromCategoryPage;
+  final CKBGDetailModel? ckbgDetailModel;
+  final CKBGModel? ckbgDetail;
+  final String? id;
+  final String? title;
+  final String? productCode;
+  final bool? isUpdateAble;
+  final bool? isApproveAble;
+  final bool? fromCategoryPage;
   final productId;
 
   CKBGDetailArgument(
@@ -62,9 +62,9 @@ class CKBGDetailArgument {
 
 class ListViewCKBGWidget extends StatefulWidget {
   final List<CKBGModel> pahts;
-  final bool isPersonal;
+  final bool? isPersonal;
   final bool hasReachedMax;
-  final ScrollController scrollController;
+  final ScrollController? scrollController;
   final bool loadmore;
   final double paddingBottom;
   final bool isApproveAble;

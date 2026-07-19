@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class FrameLabelWidget extends StatefulWidget {
-  final String label;
-  final Widget child;
-  final EdgeInsets padding;
+  final String? label;
+  final Widget? child;
+  final EdgeInsets? padding;
 
   FrameLabelWidget({required this.label, required this.child, this.padding});
 
@@ -40,7 +40,7 @@ class _FrameLabelWidgetState extends State<FrameLabelWidget> {
               color: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 5),
               child: Text(
-                widget.label,
+                widget.label ?? '',
                 style: GoogleFonts.roboto(
                   fontSize: FONT_SMALL,
                   color: PRIMARY_TEXT_COLOR,

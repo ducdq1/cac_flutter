@@ -11,7 +11,6 @@ import 'package:citizen_app/features/common/widgets/buttons/outline_custom_butto
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/widgets/inputs/input_validate_custom_widget.dart';
 import 'package:citizen_app/features/common/widgets/inputs/input_validate_widget.dart';
-import 'package:citizen_app/features/common/widgets/inputs/text_field_custom.dart';
 import 'package:citizen_app/features/common/widgets/widgets.dart';
 import 'package:citizen_app/features/home/presentation/pages/web_view_ckbg_page.dart';
 import 'package:citizen_app/features/number_trivia/presentation/widgets/widgets.dart';
@@ -53,60 +52,60 @@ class CreateCKBGPage extends StatefulWidget {
 class _CreateCKBGPageState extends State<CreateCKBGPage>
     with SingleTickerProviderStateMixin
     implements OnButtonClickListener {
-  int currentAlbumIndex;
+  late int currentAlbumIndex;
   dynamic listMediaFromIOS;
   bool isAddedBusinessHour = false;
-  TextEditingController _poiNameController;
-  TextEditingController _phoneNumberController;
-  TextEditingController _addressController;
-  TextEditingController noteController;
-  FocusNode _focusNodeError;
-  GlobalKey<FormState> _formKey;
-  ScrollController scrollController;
-  FocusNode _poiNameFocusNode;
-  FocusNode _addressFocusNode;
-  FocusNode _phoneNumberFocusNode;
-  FocusNode _notFocusNode;
-  ScrollController parentScrollController;
-  CKBGModel pahtModel;
+  late TextEditingController _poiNameController;
+  late TextEditingController _phoneNumberController;
+  late TextEditingController _addressController;
+  late TextEditingController noteController;
+  late FocusNode _focusNodeError;
+  late GlobalKey<FormState> _formKey;
+  late ScrollController scrollController;
+  late FocusNode _poiNameFocusNode;
+  late FocusNode _addressFocusNode;
+  late FocusNode _phoneNumberFocusNode;
+  late FocusNode _notFocusNode;
+  late ScrollController parentScrollController;
+  late CKBGModel pahtModel;
   String NOTE_CONTENT =
       '- Ghi chú: Hàng trả lại không được vượt quá 10% so với hàng đặt.';
   List<CKBGDetailModel> listQuotationDetailModel = [];
   final prefs = singleton<SharedPreferences>();
-  int imageIdSelected;
+  late int imageIdSelected;
 
-  AnimationController _controller;
-  Animation<double> _animation;
+  late AnimationController _controller;
+  late Animation<double> _animation;
 
   bool _isSPGach = true;
 
-  UpdateCKBGArgument args;
+  late UpdateCKBGArgument args;
 
   initValue(UpdateCKBGArgument args) async {
     if (args != null && args.pahtModel != null) {
-      pahtModel = args.pahtModel;
-      listQuotationDetailModel = args.listCKGBDetailModel;
+      pahtModel = args.pahtModel!;
+      listQuotationDetailModel = args.listCKGBDetailModel ?? [];
       if (listQuotationDetailModel == null) {
         listQuotationDetailModel = [];
       }
 
       if (pahtModel.cusName != null) {
-        _poiNameController.text = pahtModel.cusName;
+        _poiNameController.text = pahtModel.cusName ?? '';
       }
 
       if (pahtModel.cusAddress != null) {
-        _addressController.text = pahtModel.cusAddress;
+        _addressController.text = pahtModel.cusAddress ?? '';
       }
 
       if (pahtModel.cusPhone != null) {
-        _phoneNumberController.text = pahtModel.cusPhone;
+        _phoneNumberController.text = pahtModel.cusPhone ?? '';
       }
 
       if (pahtModel.type != null) {
         _isSPGach = pahtModel.type == 0;
       }
       if (pahtModel.content != null) {
-        noteController.text = pahtModel.content;
+        noteController.text = pahtModel.content ?? '';
       } else {
         noteController.text = NOTE_CONTENT;
       }
@@ -125,7 +124,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
       duration: const Duration(milliseconds: 700),
       vsync: this,
     );
-    final Animation curve = CurvedAnimation(
+    final Animation<double> curve = CurvedAnimation(
       parent: _controller,
       curve: Curves.fastOutSlowIn,
     );
@@ -144,7 +143,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
     scrollController = new ScrollController();
     Future.delayed(Duration.zero, () {
       setState(() {
-        args = ModalRoute.of(context).settings.arguments as UpdateCKBGArgument;
+        args = ModalRoute.of(context)!.settings.arguments as UpdateCKBGArgument;
       });
       initValue(args);
     });
@@ -166,7 +165,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
           listener: (_, state) {
             if (state is GetListCKBGDetailSuccess) {
               setState(() {
-                listQuotationDetailModel = state.listCKBGDetailModel;
+                listQuotationDetailModel = state.listCKBGDetailModel ?? [];
               });
             }
 
@@ -182,7 +181,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
                 MaterialPageRoute(
                     builder: (context) => WebViewPageCKBG(
                           title: 'Chi tiết báo giá',
-                          link: '$baseUrl' + 'ck_bao_gia/' + state.fileName,
+                          link: '$baseUrl' + 'ck_bao_gia/' + (state.fileName ?? ''),
                         )),
               );
 
@@ -540,7 +539,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
                       .then((value) {
                     if (value != null) {
                       setState(() {
-                        listQuotationDetailModel[index] = value;
+                        listQuotationDetailModel[index] = value as CKBGDetailModel;
                       });
                     }
                   });
@@ -614,7 +613,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
           children: [
             Expanded(
               child: Container(
-                child: FlatButton(
+                child: TextButton(
                     // here toggle the bool value so that when you click
                     // on the whole item, it will reflect changes in Checkbox
                     onPressed: () => setState(() {
@@ -631,7 +630,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
                                   value: _isSPGach,
                                   onChanged: (value) {
                                     setState(() {
-                                      _isSPGach = value;
+                                      _isSPGach = value ?? false;
                                     });
                                   })),
                           // You can play with the width to adjust your
@@ -643,7 +642,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
             ),
             Expanded(
               child: Container(
-                child: FlatButton(
+                child: TextButton(
                     // here toggle the bool value so that when you click
                     // on the whole item, it will reflect changes in Checkbox
                     onPressed: () => setState(() {
@@ -660,7 +659,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
                                   value: !_isSPGach,
                                   onChanged: (value) {
                                     setState(() {
-                                      _isSPGach = !value;
+                                      _isSPGach = !(value ?? false);
                                     });
                                   })),
                           // You can play with the width to adjust your
@@ -703,27 +702,27 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
         if (listQuotationDetailModel[i].price == null) {
           Fluttertoast.showToast(
               msg: "Bạn chưa nhập giá cho sản phẩm: " +
-                  listQuotationDetailModel[i].productCode);
+                  (listQuotationDetailModel[i].productCode ?? ''));
           return;
         }
         if (listQuotationDetailModel[i].amount == null) {
           Fluttertoast.showToast(
               msg: "Bạn chưa nhập số lượng cho sản phẩm: " +
-                  listQuotationDetailModel[i].productCode);
+                  (listQuotationDetailModel[i].productCode ?? ''));
           return;
         }
 
         if (listQuotationDetailModel[i].percent == null) {
           Fluttertoast.showToast(
               msg: "Bạn chưa nhập đặt cọc (%) cho sản phẩm: " +
-                  listQuotationDetailModel[i].productCode);
+                  (listQuotationDetailModel[i].productCode ?? ''));
           return;
         }
 
         if (listQuotationDetailModel[i].pickDate == null) {
           Fluttertoast.showToast(
               msg: "Bạn chưa nhập ngày lấy hàng cho sản phẩm: " +
-                  listQuotationDetailModel[i].productCode);
+                  (listQuotationDetailModel[i].productCode ?? ''));
           return;
         }
 
@@ -732,7 +731,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
 
 
 
-      if (_formKey.currentState.validate()) {
+      if (_formKey.currentState?.validate() ?? false) {
         final userName = prefs.get('userName').toString();
         final userFullName = prefs.get('fullName').toString();
 
@@ -760,7 +759,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
 
 
     if (id == 'view_pdf_btn') {
-      if (pahtModel.fileName == null || pahtModel.fileName.isEmpty) {
+      if ((pahtModel.fileName ?? '').isEmpty) {
         Fluttertoast.showToast(msg: 'Không có file báo giá để xem');
         return;
       }
@@ -770,7 +769,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
         MaterialPageRoute(
             builder: (context) => WebViewPageCKBG(
                   title: 'Chi tiết báo giá',
-                  link: '$baseUrl' + 'ck_bao_gia/' + pahtModel.fileName,
+                  link: '$baseUrl' + 'ck_bao_gia/' + (pahtModel.fileName ?? ''),
                   //model: pahtModel,
                 )),
       );
@@ -790,7 +789,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
                 {
                   setState(() {
                     if (value is CKBGDetailModel) {
-                      CKBGDetailModel exist;
+                      CKBGDetailModel? exist;
                       int indexExist = -1;
                       for (int i = 0;
                           i < listQuotationDetailModel.length;
@@ -815,11 +814,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
 }
 
 Future<bool> _checkPermission() async {
-  final permissionStorageGroup =
-      Platform.isIOS ? PermissionGroup.photos : PermissionGroup.storage;
-  Map<PermissionGroup, PermissionStatus> res =
-      await PermissionHandler().requestPermissions([
-    permissionStorageGroup,
-  ]);
-  return res[permissionStorageGroup] == PermissionStatus.granted;
+  final permission = Platform.isIOS ? Permission.photos : Permission.storage;
+  final status = await permission.request();
+  return status.isGranted;
 }

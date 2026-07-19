@@ -10,13 +10,13 @@ part 'home_page_event.dart';
 part 'home_page_state.dart';
 
 class HomePageBloc extends Bloc<HomePageEvent, HomePageState> {
-  final GetListAppModulesUseCase getAppModulesUseCase;
+  final GetListAppModulesUseCase? getAppModulesUseCase;
   HomePageBloc({required this.getAppModulesUseCase})
       : super(HomePageInitial());
 
   @override
   Stream<HomePageState> mapEventToState(
-    HomePageEvent event,
+    HomePageEvent? event,
   ) async* {
     if (event is AppModulesFetched) {
       yield HomePageLoading();

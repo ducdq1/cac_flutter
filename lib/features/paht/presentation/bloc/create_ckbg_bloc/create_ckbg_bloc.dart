@@ -22,35 +22,35 @@ class CreateCKBGBloc extends Bloc<CreateCKBGEvent, CreateCKBGState> {
   final CreateCKBG createCKBG;
   final GetCKBGDetail getCKBGDetail;
   CreateCKBGBloc({required this.createCKBG,required this.getCKBGDetail})
-      : super(CreateCKBGInitial());
+      : super(CreateCKBGInitial()) {
+    on<CreateCKBGEvent>(_onEvent);
+  }
 
-  @override
-  Stream<CreateCKBGState> mapEventToState(
-    CreateCKBGEvent event,
-  ) async* {
+  Future<void> _onEvent(
+      CreateCKBGEvent event, Emitter<CreateCKBGState> emit) async {
     if (event is CreateCKBGButtonPresseEvent) {
-      yield CreateCKBGLoading();
+      emit(CreateCKBGLoading());
       try {
         PahtRepositoryImpl repo = PahtRepositoryImpl(localDataSource: singleton(),
           networkInfo: singleton(),
           remoteDataSource: singleton(),);
-        CKBGModel result = await repo.createCKBG(event.createCKBGParams);
-        yield CreateCKBGSuccess(fileName: result.fileName);
+        CKBGModel result = await repo.createCKBG(event.createCKBGParams!);
+        emit(CreateCKBGSuccess(fileName: result.fileName));
       } catch (error) {
-        yield CreateCKBGFailure(error: error);
+        emit(CreateCKBGFailure(error: error));
       }
     }
 
     if(event is GetListCKBGDetailEvent){
       try {
-        yield GetListCKBGDetailLoading();
+        emit(GetListCKBGDetailLoading());
         PahtRepositoryImpl repo = PahtRepositoryImpl(localDataSource: singleton(),
           networkInfo: singleton(),
           remoteDataSource: singleton(),);
-        List<CKBGDetailModel>  listCKBGDetailModel= await  repo.getListCKBGDetail(event.id);
-        yield GetListCKBGDetailSuccess(listCKBGDetailModel :listCKBGDetailModel);
+        List<CKBGDetailModel>  listCKBGDetailModel= await  repo.getListCKBGDetail(event.id ?? 0);
+        emit(GetListCKBGDetailSuccess(listCKBGDetailModel :listCKBGDetailModel));
       } catch (error) {
-        yield CreateCKBGFailure(error: error);
+        emit(CreateCKBGFailure(error: error));
       }
     }
   }

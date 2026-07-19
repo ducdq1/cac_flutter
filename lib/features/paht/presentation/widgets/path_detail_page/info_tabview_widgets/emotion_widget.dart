@@ -8,7 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'emotion_item_widget.dart';
 
 class EmotionWidget extends StatefulWidget {
-  final int emotion;
+  final int? emotion;
 
   EmotionWidget({this.emotion});
 

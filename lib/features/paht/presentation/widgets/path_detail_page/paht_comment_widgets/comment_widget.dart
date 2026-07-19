@@ -12,7 +12,7 @@ import 'package:citizen_app/core/functions/handle_time.dart';
 
 class CommentWidget extends StatefulWidget {
   final CommentEntity comment;
-  final Function onReply;
+  final Function? onReply;
   CommentWidget({required this.comment, required this.onReply});
 
   @override
@@ -46,8 +46,8 @@ class _CommentWidgetState extends State<CommentWidget> {
                   text: TextSpan(
                     text: widget.comment.phoneNumber == null
                         ? 'xxxxxxxxx'
-                        : widget.comment.phoneNumber.substring(
-                                0, widget.comment.phoneNumber.length - 3) +
+                        : widget.comment.phoneNumber!.substring(
+                                0, widget.comment.phoneNumber!.length - 3) +
                             'xxx',
                     style: GoogleFonts.inter(
                       fontWeight: FontWeight.bold,
@@ -69,7 +69,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  handleTime(widget.comment.createdAt),
+                  handleTime(widget.comment.createdAt ?? ''),
                   style: GoogleFonts.inter(
                     color: SECONDARY_TEXT_COLOR,
                     fontSize: FONT_SMALL,
@@ -97,7 +97,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                           )
                         ],
                       ),
-                      onTap: widget.onReply,
+                      onTap: widget.onReply == null ? null : () => widget.onReply!(),
                     )
                   ],
                 ),
@@ -105,7 +105,7 @@ class _CommentWidgetState extends State<CommentWidget> {
                     ? Container(
                         // margin: EdgeInsets.only(top: 21),
                         child: Column(
-                          children: widget.comment.children
+                          children: (widget.comment.children ?? [])
                               .map(
                                   (subcmt) => SubCommentWidget(comment: subcmt))
                               .toList(),

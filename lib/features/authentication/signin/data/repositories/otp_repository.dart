@@ -4,15 +4,15 @@ import 'package:citizen_app/features/authentication/signin/domain/repositories/o
 import 'package:citizen_app/injection_container.dart';
 
 class OtpRepositoryImpl implements OtpRepository {
-  OtpDataSource remoteDataSource;
+  late OtpDataSource remoteDataSource;
   OtpRepositoryImpl({this.phone, this.otpCode}) {
     remoteDataSource =
         OtpDataSourceImpl(client: singleton(), networkRequest: singleton());
   }
-  String otpCode;
+  String? otpCode;
 
   @override
-  String phone;
+  String? phone;
 
   @override
   Future<String> getOtpCode() async {
@@ -20,7 +20,7 @@ class OtpRepositoryImpl implements OtpRepository {
   }
 
   @override
-  Future<AuthEntity> signin([String param]) async {
+  Future<AuthEntity> signin([String? param]) async {
     return await remoteDataSource.auth(otpCode: otpCode, phone: phone);
   }
 }

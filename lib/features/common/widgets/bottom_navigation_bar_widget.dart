@@ -16,7 +16,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
   final List<String> listTitleTab;
   final Color color;
   final Color activeColor;
-  final Function onTap;
+  final ValueChanged<int> onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -31,10 +31,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
                 size: 25,
                 color: color,
               ),
-              title: Text(
-                listTitleTab[i],
-                style: TextStyle(color: color),
-              ),
+              label: listTitleTab[i],
               activeIcon: Icon(
                 listIconTab[i],
                 size: 25,

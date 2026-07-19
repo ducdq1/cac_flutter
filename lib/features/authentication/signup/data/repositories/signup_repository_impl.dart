@@ -5,14 +5,14 @@ import 'package:citizen_app/features/authentication/signup/domain/repositories/s
 import 'package:citizen_app/injection_container.dart';
 
 class SignUpRepositoryImpl extends SignUpRepository{
-  SignUpDataSource dataSource;
+  late SignUpDataSource dataSource;
 
   SignUpRepositoryImpl() {
     dataSource = SignUpDataSourceImpl(client: singleton(), networkRequest: singleton());
   }
 
   @override
-  Future<AuthEntity> signUp({SignUpEntity entity}) async {
+  Future<AuthEntity> signUp({SignUpEntity? entity}) async {
     return await dataSource.signUp(entity: entity);
   }
 }

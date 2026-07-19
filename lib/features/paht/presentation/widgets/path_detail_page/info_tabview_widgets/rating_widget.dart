@@ -8,7 +8,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RatingWidget extends StatefulWidget {
-  final int rating;
+  final int? rating;
   RatingWidget({this.rating});
 
   @override
@@ -64,7 +64,7 @@ class _RatingWidgetState extends State<RatingWidget> {
           SizedBox(height: 20),
           Center(
             child: RatingBar.builder(
-              initialRating: widget.rating ?? 0,
+              initialRating: widget.rating?.toDouble() ?? 0.0,
               minRating: 1,
               direction: Axis.horizontal,
               allowHalfRating: true,

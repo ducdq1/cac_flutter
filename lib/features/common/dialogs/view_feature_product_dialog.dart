@@ -5,10 +5,10 @@ import 'package:citizen_app/features/paht/data/models/paht_model.dart';
 
 import 'package:citizen_app/features/paht/data/models/product_model.dart';
 Future showViewFeatureProductDialog({
-  BuildContext context,
-  Icon icon,
-  Function onSubmit,
-  ProductModel model
+  required BuildContext context,
+  Icon? icon,
+  Function? onSubmit,
+  ProductModel? model
 }) async {
   return await showDialog(
     context: context,

@@ -19,12 +19,12 @@ class GetDetailedPaht implements UseCase<PahtEntity, SearchProductParam> {
 }
 
 class DetailedPahtParams extends Equatable {
-  final String pahtId;
+  final String? pahtId;
 
   DetailedPahtParams({
     required this.pahtId,
   });
 
   @override
-  List<Object> get props => [pahtId];
+  List<Object?> get props => [pahtId];
 }

@@ -4,10 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ToggleNotificationWidget extends StatefulWidget {
-  final String icon;
-  final String label;
-  final bool value;
-  final Function callback; //bool
+  final String? icon;
+  final String? label;
+  final bool? value;
+  final Function? callback; //bool
 
   ToggleNotificationWidget({this.icon, this.label, this.value, this.callback});
   @override
@@ -16,11 +16,11 @@ class ToggleNotificationWidget extends StatefulWidget {
 }
 
 class _ToggleNotificationWidgetState extends State<ToggleNotificationWidget> {
-  bool _isSwitched;
+  late bool _isSwitched;
 
   @override
   void initState() {
-    _isSwitched = widget.value;
+    _isSwitched = widget.value ?? false;
     super.initState();
   }
 
@@ -34,7 +34,7 @@ class _ToggleNotificationWidgetState extends State<ToggleNotificationWidget> {
       child: Row(
         children: [
           SvgPicture.asset(
-            SVG_ASSETS_PATH + widget.icon,
+            SVG_ASSETS_PATH + (widget.icon ?? ''),
             width: 24,
             height: 24,
             fit: BoxFit.fill,
@@ -42,7 +42,7 @@ class _ToggleNotificationWidgetState extends State<ToggleNotificationWidget> {
           SizedBox(width: 17),
           Expanded(
             child: Text(
-              widget.label,
+              widget.label ?? '',
               style: GoogleFonts.inter(
                 fontSize: FONT_MIDDLE,
                 fontWeight: FontWeight.normal,

@@ -11,9 +11,9 @@ abstract class OnSelecteAddressListItemListener {
 
 class AddressListItem extends StatelessWidget {
   final AddressPickerModel address;
-  final State ctx;
+  final State? ctx;
 
-  AddressListItem({this.address, this.ctx});
+  AddressListItem({required this.address, this.ctx});
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -41,7 +41,7 @@ class AddressListItem extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    address.addressEntity.name,
+                    address.addressEntity.name ?? '',
                     style: GoogleFonts.inter(
                       color: Colors.black,
                       fontSize: FONT_MIDDLE,

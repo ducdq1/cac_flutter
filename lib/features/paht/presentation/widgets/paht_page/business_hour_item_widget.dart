@@ -19,9 +19,9 @@ const SIZE_ICON = 24.0;
 class BusinessHourItemWidget extends StatelessWidget {
   final BusinessHourEntity entity;
   final int index;
-  final Function onEdit;
+  final Function? onEdit;
 
-  BusinessHourItemWidget({this.entity, this.index, this.onEdit});
+  BusinessHourItemWidget({required this.entity, required this.index, this.onEdit});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +63,7 @@ class BusinessHourItemWidget extends StatelessWidget {
                 ])),
             SizedBox(width: 20),
             InkWell(
-              onTap: onEdit,
+              onTap: onEdit == null ? null : () => onEdit!(),
               child: SvgPicture.asset(
                 SVG_ASSETS_PATH + 'icon_hour_edit.svg',
                 width: SIZE_ICON,
@@ -80,7 +80,7 @@ class BusinessHourItemWidget extends StatelessWidget {
 
   String getOperationTime() {
     if (entity != null) {
-      String result;
+      String? result;
       switch (entity.status) {
         case CLOSE_STATUS:
           return trans(LABEL_CLOSED);
@@ -88,7 +88,7 @@ class BusinessHourItemWidget extends StatelessWidget {
           return trans(LABEL_OPEN_24H);
         case OPEN_TIME_STATUS:
           return entity.openTime != null && entity.closeTime != null
-              ? entity.openTime + ' - ' + entity.closeTime
+              ? entity.openTime! + ' - ' + entity.closeTime!
               : '';
       }
     }

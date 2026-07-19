@@ -24,7 +24,7 @@ import 'package:citizen_app/features/paht/data/models/product_model.dart';
 
 class SearchArgument {
   final bool isSaled;
-  final bool isApproveAble;
+  final bool? isApproveAble;
   SearchArgument({this.isSaled = false,this.isApproveAble});
 }
 
@@ -42,7 +42,7 @@ class _PahtSearchState extends State<PahtSearch>
   bool isShowClearSearch = false;
   final searchController = TextEditingController();
   final FocusNode searchFocus = FocusNode();
-  var items = List<PahtModel>();
+  var items = <PahtModel>[];
   bool isSearch = false;
   bool isSaled = false;
   bool isApproveAble = false;
@@ -55,10 +55,10 @@ class _PahtSearchState extends State<PahtSearch>
   @override
   Widget build(BuildContext context) {
     SearchArgument args =
-        ModalRoute.of(context).settings.arguments as SearchArgument;
+        ModalRoute.of(context)!.settings.arguments as SearchArgument;
     if (args != null) {
       isSaled = args.isSaled;
-      isApproveAble = args.isApproveAble;
+      isApproveAble = args.isApproveAble ?? false;
     }
 
     return GestureDetector(
@@ -107,10 +107,10 @@ class _PahtSearchState extends State<PahtSearch>
                       ),
                       body: state is PublicPahtSuccess
                           ? ListViewPahtsWidget(
-                              hasReachedMax: state.hasReachedMax,
-                              pahts: state.paht,
+                              hasReachedMax: state.hasReachedMax ?? false,
+                              pahts: state.paht ?? [],
                               isPersonal: false,
-                              loadmore: state.hasReachedMax ? false : true,
+                              loadmore: (state.hasReachedMax ?? false) ? false : true,
                               paddingBottom: 00,
                               isApproveAble: isApproveAble,
                               // isSearchPage: true,
@@ -173,8 +173,8 @@ class _PahtSearchState extends State<PahtSearch>
                       ),
                       body: state is PersonalPahtLoadmore
                           ? ListViewPahtsWidget(
-                              hasReachedMax: state.hasReachedMax,
-                              pahts: state.paht,
+                              hasReachedMax: state.hasReachedMax ?? false,
+                              pahts: state.paht ?? [],
                               isPersonal: true,
                               loadmore: true,
                               paddingBottom: 00,
@@ -183,10 +183,10 @@ class _PahtSearchState extends State<PahtSearch>
                             )
                           : state is PersonalPahtSuccess
                               ? ListViewPahtsWidget(
-                                  hasReachedMax: state.hasReachedMax,
-                                  pahts: state.paht,
+                                  hasReachedMax: state.hasReachedMax ?? false,
+                                  pahts: state.paht ?? [],
                                   isPersonal: true,
-                                  loadmore: state.hasReachedMax ? false : true,
+                                  loadmore: (state.hasReachedMax ?? false) ? false : true,
                                   paddingBottom: 00,
                                   isSaled: isSaled,
 

@@ -8,17 +8,17 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class InputValidateWidget extends StatefulWidget {
-  final String label;
+  final String? label;
   final bool isRequired;
   final FocusNode focusNode;
-  final Function focusAction;
+  final Function? focusAction;
   final TextInputType textInputType;
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final bool obscureText;
-  final List<Validate> validates;
+  final List<Validate>? validates;
   final double scrollPadding;
   final TextInputAction textInputAction;
-  final int limitLength;
+  final int? limitLength;
   final bool readOnly;
   InputValidateWidget({
     this.label,
@@ -72,14 +72,14 @@ class _InputValidateWidgetState extends State<InputValidateWidget> {
           color: PRIMARY_TEXT_COLOR,
         ),
         inputFormatters: [
-          LengthLimitingTextInputFormatter(widget.limitLength),
+          LengthLimitingTextInputFormatter(widget.limitLength ?? 1000),
           widget.textInputType == TextInputType.number
               ? FilteringTextInputFormatter.digitsOnly
               : FilteringTextInputFormatter.singleLineFormatter
         ],
-        validator: (String value) {
+        validator: (String? value) {
           if (widget.validates != null) {
-            for (var validate in widget.validates) {
+            for (var validate in widget.validates!) {
               if (validate.validate(value) != null) {
                 return validate.validate(value);
               }
@@ -88,7 +88,7 @@ class _InputValidateWidgetState extends State<InputValidateWidget> {
           return null;
         },
         onFieldSubmitted: (String value) {
-          widget.focusAction();
+          widget.focusAction?.call();
         },
         keyboardType: widget.textInputType,
         cursorColor: PRIMARY_COLOR,
@@ -123,7 +123,7 @@ class _InputValidateWidgetState extends State<InputValidateWidget> {
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () {
-                          widget.controller.clear();
+                          widget.controller?.clear();
                           _isVisible = false;
                           setState(() {});
                         },

@@ -11,9 +11,9 @@ import 'package:dio/dio.dart';
 import 'package:http/http.dart' as http;
 
 abstract class SignUpDataSource {
-  Future<AuthEntity> signUp({SignUpEntity entity});
-  Future activeAccount({String username, String password, String otp});
-  Future<String> otp({String phone});
+  Future<AuthEntity> signUp({SignUpEntity? entity});
+  Future activeAccount({String? username, String? password, String? otp});
+  Future<String> otp({String? phone});
 }
 
 class SignUpDataSourceImpl extends SignUpDataSource {
@@ -21,18 +21,18 @@ class SignUpDataSourceImpl extends SignUpDataSource {
   final NetworkRequest networkRequest;
   final OtpDataSourceImpl otpDataSourceImpl;
 
-  SignUpDataSourceImpl({this.client, this.networkRequest})
+  SignUpDataSourceImpl({required this.client, required this.networkRequest})
       : otpDataSourceImpl =
             OtpDataSourceImpl(client: client, networkRequest: networkRequest);
 
   @override
-  Future<AuthEntity> signUp({SignUpEntity entity}) async {
+  Future<AuthEntity> signUp({SignUpEntity? entity}) async {
     try {
       print('vao day');
-      final body = jsonEncode(entity.toJson());
+      final body = jsonEncode(entity!.toJson());
       print(body);
       final response = await client.post(
-          '$baseUrl/uaa/v1/users/register',
+          Uri.parse('$baseUrl/uaa/v1/users/register'),
           body: body,
           headers: {
             Headers.contentTypeHeader: Headers.jsonContentType,
@@ -52,11 +52,11 @@ class SignUpDataSourceImpl extends SignUpDataSource {
   }
 
   @override
-  Future activeAccount({String username, String password, String otp}) async {
+  Future activeAccount({String? username, String? password, String? otp}) async {
     try {
       print('vao day');
       final response = await client.post(
-        '$baseUrl/uaa/v1/users/register-confirm-otp',
+        Uri.parse('$baseUrl/uaa/v1/users/register-confirm-otp'),
         body: jsonEncode({"username": username, "otp": otp}),
         headers: {
           Headers.contentTypeHeader: Headers.jsonContentType,
@@ -77,7 +77,7 @@ class SignUpDataSourceImpl extends SignUpDataSource {
   }
 
   @override
-  Future<String> otp({String phone}) async {
+  Future<String> otp({String? phone}) async {
     return await otpDataSourceImpl.otp(phone: phone);
   }
 }

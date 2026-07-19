@@ -14,9 +14,12 @@ class ButtonSubmitWidget extends StatelessWidget {
         child: Container(
           width: MediaQuery.of(context).size.width,
           height: 54.0,
-          child: RaisedButton(
-            onPressed: this.onPressed,
-            color: COLOR_BUTTON_SUBMIT,
+          child: ElevatedButton(
+            onPressed: () => this.onPressed(),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: COLOR_BUTTON_SUBMIT,
+              shape: StadiumBorder(),
+            ),
             child: Text(
               this.text,
               style: TextStyle(
@@ -24,7 +27,6 @@ class ButtonSubmitWidget extends StatelessWidget {
                   fontSize: 20,
                   fontWeight: FontWeight.w600),
             ),
-            shape: StadiumBorder(),
           ),
         ));
   }

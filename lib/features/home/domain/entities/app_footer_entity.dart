@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 
 class AppFooterEntity extends Equatable {
-  final int id;
-  final String name;
-  final String link;
-  final String image;
-  final String isActive;
+  final int? id;
+  final String? name;
+  final String? link;
+  final String? image;
+  final String? isActive;
 
   AppFooterEntity({
     this.id,
@@ -16,7 +16,7 @@ class AppFooterEntity extends Equatable {
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
         id,
         name,
         link,

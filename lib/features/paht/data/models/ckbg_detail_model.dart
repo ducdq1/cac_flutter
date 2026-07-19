@@ -7,20 +7,20 @@ import 'package:citizen_app/features/paht/domain/entities/quatation_detail_entit
 import 'package:intl/intl.dart';
 
 class CKBGDetailModel extends CKBGDetailEntity {
-  CKBGDetailModel({int ckbgId,
-    int ckbgDetailId,
-    int productId,
-    String productName,
-    String productCode,
-    int price,
-    double value,
-    double amount,
-    String unit,
-    int attachId,
-    ImageModel image,
-    String note,
-    DateTime pickDate,
-    int percent})
+  CKBGDetailModel({int? ckbgId,
+    int? ckbgDetailId,
+    int? productId,
+    String? productName,
+    String? productCode,
+    int? price,
+    double? value,
+    double? amount,
+    String? unit,
+    int? attachId,
+    ImageModel? image,
+    String? note,
+    DateTime? pickDate,
+    int? percent})
       : super(
       ckbgId: ckbgId,
       ckbgDetailId: ckbgDetailId,
@@ -72,7 +72,7 @@ class CKBGDetailModel extends CKBGDetailEntity {
       "unit": unit,
       "price": price,
       "percent": percent,
-      "pickDate": pickDate != null ? pickDate.toIso8601String() : null,
+      "pickDate": pickDate?.toIso8601String(),
     };
   }
 }

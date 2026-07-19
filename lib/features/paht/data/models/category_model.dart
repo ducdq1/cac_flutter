@@ -1,7 +1,7 @@
 import 'package:citizen_app/features/paht/domain/entities/entities.dart';
 
 class CategoryModel extends CategoryEntity {
-  CategoryModel({int type, String name, String nameEn})
+  CategoryModel({int? type, String? name, String? nameEn})
       : super(type: type, name: name, nameEn: nameEn);
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) {

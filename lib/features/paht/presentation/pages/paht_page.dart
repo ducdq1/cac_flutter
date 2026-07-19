@@ -37,7 +37,7 @@ class _PahtState extends State<Paht> {
     super.initState();
   }
 
-  void handleRefresh(context, {int indexTab}) {
+  void handleRefresh(context, {int? indexTab}) {
     if (indexTab == 0) {
       BlocProvider.of<PublicPahtBloc>(context).add(
         PublicPahtRefreshRequestedEvent(),
@@ -88,7 +88,7 @@ class _PahtState extends State<Paht> {
                     Navigator.of(context)
                         .pushNamed(ROUTER_CREATE_PAHT)
                         .then((value) {
-                      if (value !=null && value) {
+                      if (value == true) {
                         BlocProvider.of<PublicPahtBloc>(context).add(
                           ReloadListEvent(),
                         );

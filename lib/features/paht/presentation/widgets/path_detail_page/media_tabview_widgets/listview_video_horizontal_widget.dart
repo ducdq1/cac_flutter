@@ -9,7 +9,7 @@ import 'package:citizen_app/features/paht/data/models/media_model.dart';
 import 'listview_video_item_widget.dart';
 
 class ListViewVideoHorizontalWidget extends StatefulWidget {
-  final List<LocationUrlModel> videos;
+  final List<LocationUrlModel>? videos;
 
   ListViewVideoHorizontalWidget({this.videos});
 
@@ -62,7 +62,7 @@ class _ListViewVideoHorizontalWidgetState
                     itemBuilder: (_, index) {
                       return ListViewVideoItemWidget(
                         url: widget.videos != null
-                            ? widget.videos[index].relLocation
+                            ? widget.videos![index].relLocation
                             : null,
                       );
                     },

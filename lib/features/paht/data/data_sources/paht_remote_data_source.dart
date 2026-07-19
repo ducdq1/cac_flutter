@@ -18,7 +18,6 @@ import 'package:citizen_app/features/paht/domain/usecases/create_ckbg.dart';
 import 'package:citizen_app/features/paht/domain/usecases/usecases.dart';
 import 'package:citizen_app/features/paht/presentation/pages/paht_detail_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_absolute_path/flutter_absolute_path.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:meta/meta.dart';
@@ -51,7 +50,7 @@ abstract class PahtRemoteDataSource {
 
   Future<bool> updatePaht(UpdatedParams updatedParams);
 
-  Future<bool> deletePaht({String id});
+  Future<bool> deletePaht({required String id});
 
   Future<bool> updateProcessor(String workerId, String processor);
 
@@ -77,10 +76,10 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
       print('create or update QUOTATION ');
 
       String url = '$baseUrl_api/quotation';
-      if (issueParams.isInvalid ||
-          issueParams.updateNote ||
+      if ((issueParams.isInvalid ?? false) ||
+          (issueParams.updateNote ?? false) ||
           (issueParams.quotationDate != null &&
-              issueParams.quotationDate.isNotEmpty &&
+              issueParams.quotationDate!.isNotEmpty &&
               issueParams.lstQuotationDetail == null)) {
         url = '$baseUrl_api/quotation/update-saledate';
       } else {
@@ -213,7 +212,7 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
   }
 
   @override
-  Future<bool> deletePaht({String id}) async {
+  Future<bool> deletePaht({required String id}) async {
     try {
       print('$baseUrl_api/quotation/delete/$id');
       final response = await networkRequest.postRequest(
@@ -244,16 +243,16 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
       final token = sharedPreferences.getString('token');
       var uri = Uri.parse('$iocUrl/issues/${updatedParams.id}');
       var request = http.MultipartRequest('PUT', uri)
-        ..fields['description'] = updatedParams.description
-        ..fields['location'] = updatedParams.location
-        ..fields['address'] = updatedParams.address
-        ..fields['userId'] = updatedParams.userId;
+        ..fields['description'] = updatedParams.description ?? ''
+        ..fields['location'] = updatedParams.location ?? ''
+        ..fields['address'] = updatedParams.address ?? ''
+        ..fields['userId'] = updatedParams.userId ?? '';
       request.headers['Content-Type'] = 'multipart/form-data';
       request.headers['provinceId'] = '1';
       request.headers['districtId'] = '1';
       request.headers['wardId'] = '1';
       request.headers['Authorization'] = 'Bearer $token';
-      for (var file in updatedParams.files) {
+      for (var file in updatedParams.files ?? []) {
         if (file.runtimeType != MediaFromServer) {
           request.files
               .add(await http.MultipartFile.fromPath('files', file.path));
@@ -328,7 +327,7 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
       if (response.statusCode == 200) {
         SearchProductModel result = SearchProductModel.fromJson(data);
         print('-----------------Response with items size: ' +
-            result.lstProduct.length.toString());
+            (result.lstProduct?.length ?? 0).toString());
         return result;
       } else {
         throw Exception(data['message']);
@@ -349,7 +348,7 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
       print(body);
       final response = await client
           .post(
-            '$base_cus_url_api/workers/updateProcessor',
+            Uri.parse('$base_cus_url_api/workers/updateProcessor'),
             headers: {
               'Accept-Language': 'vi',
               'Content-Type': 'application/json'
@@ -365,6 +364,7 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
       if (response.statusCode == 200) {
         return true;
       }
+      return false;
     } catch (error) {
       return false;
     }
@@ -376,8 +376,8 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
       print('$base_cus_url_api/workers/updateLastLogin?workerId=' +
           (workerId ?? 'null'));
       final response = await client.get(
-        '$base_cus_url_api/workers/updateLastLogin?workerId=' +
-            (workerId ?? 'null'),
+        Uri.parse('$base_cus_url_api/workers/updateLastLogin?workerId=' +
+            (workerId ?? 'null')),
         headers: {'Accept-Language': 'vi', 'Content-Type': 'application/json'},
       ).timeout(Duration(seconds: 30),
           onTimeout: () =>
@@ -387,6 +387,7 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
         var data = jsonDecode(utf8.decode(response.bodyBytes));
         return data['isLoginRequired'];
       }
+      return false;
     } catch (error) {
       return false;
     }
@@ -537,7 +538,7 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
 
       print(body);
       final response = await client
-          .post('$baseUrl_api/login',
+          .post(Uri.parse('$baseUrl_api/login'),
         headers: {
           'Accept-Language': 'vi',
           'Content-Type': 'application/json'

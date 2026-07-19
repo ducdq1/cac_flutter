@@ -7,14 +7,15 @@ import 'change_password_state.dart';
 
 class ChangePasswordBloc
     extends Bloc<ChangePasswordEvent, ChangePasswordState> {
-  ChangePasswordBloc() : super(null);
+  ChangePasswordBloc() : super(ChangePasswordInitState()) {
+    on<ChangePasswordEvent>(_onEvent);
+  }
 
-  @override
-  Stream<ChangePasswordState> mapEventToState(
-      ChangePasswordEvent event) async* {
+  Future<void> _onEvent(
+      ChangePasswordEvent event, Emitter<ChangePasswordState> emit) async {
     if (event is StartChangingPasswordEvent) {
       try {
-        yield ChangePasswordProcessingState();
+        emit(ChangePasswordProcessingState());
         final repo = ChangePasswordRepositoryImpl();
         final changePasswordEntity = ChangePasswordModel();
         changePasswordEntity.newPassword = event.newPassword;
@@ -22,9 +23,9 @@ class ChangePasswordBloc
         changePasswordEntity.username = event.username;
         print(changePasswordEntity.toJson());
         await repo.changePassword(changePasswordEntity: changePasswordEntity);
-        yield ChangePasswordSucceedState();
+        emit(ChangePasswordSucceedState());
       } catch (e) {
-        yield ChangePasswordFaildState(message: e.message);
+        emit(ChangePasswordFaildState(message: (e as dynamic).message?.toString()));
       }
     }
   }

@@ -6,10 +6,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ResultWidget extends StatefulWidget {
-  final String updatedTime;
-  final String status;
-  final Color color;
-  final String description;
+  final String? updatedTime;
+  final String? status;
+  final Color? color;
+  final String? description;
 
   ResultWidget({this.description, this.status, this.color, this.updatedTime});
 

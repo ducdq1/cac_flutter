@@ -38,16 +38,16 @@ class HomePageBuilder extends StatefulWidget {
 class _HomePageBuilderState extends State<HomePageBuilder>
     with TickerProviderStateMixin, WidgetsBindingObserver
     implements OnButtonClickListener {
-  AnimationController _controller;
-  Animation<double> _animation;
-  int userType;
-  String userRole;
+  late AnimationController _controller;
+  late Animation<double> _animation;
+  late int userType;
+  late String userRole;
   final pref = singleton<SharedPreferences>();
   int badgeCount = 50;
-  AnimationController _RippleController;
+  late AnimationController _RippleController;
   final double rippleHeight = 20;
   final Color rippleColor = Colors.redAccent.withOpacity(0.7);
-  Stream<List<User>> streamUser;
+  late Stream<List<User>> streamUser;
 
   @override
   void initState() {

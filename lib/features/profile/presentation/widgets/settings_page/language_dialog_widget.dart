@@ -7,8 +7,8 @@ import 'package:google_fonts/google_fonts.dart';
 enum LanguageSetting { vi, en }
 
 class LanguageDialogWidget extends StatefulWidget {
-  final Function func;
-  final String languagePicked;
+  final Function? func;
+  final String? languagePicked;
 
   LanguageDialogWidget({Key? key, this.languagePicked, this.func})
       : super(key: key);
@@ -19,15 +19,15 @@ class LanguageDialogWidget extends StatefulWidget {
 
 class _LanguageDialogWidgetState extends State<LanguageDialogWidget>
     with TickerProviderStateMixin {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
-  String _character;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
+  late String _character;
 
   @override
   void initState() {
     super.initState();
     setState(() {
-      _character = widget.languagePicked;
+      _character = widget.languagePicked ?? '';
     });
     controller =
         AnimationController(vsync: this, duration: Duration(milliseconds: 450));
@@ -79,9 +79,9 @@ class _LanguageDialogWidgetState extends State<LanguageDialogWidget>
                         value: "vi",
                         activeColor: PRIMARY_COLOR,
                         groupValue: _character,
-                        onChanged: (String value) {
+                        onChanged: (String? value) {
                           setState(() {
-                            _character = value;
+                            _character = value ?? '';
                           });
                         },
                       ),
@@ -95,9 +95,9 @@ class _LanguageDialogWidgetState extends State<LanguageDialogWidget>
                         value: "en",
                         activeColor: PRIMARY_COLOR,
                         groupValue: _character,
-                        onChanged: (String value) {
+                        onChanged: (String? value) {
                           setState(() {
-                            _character = value;
+                            _character = value ?? '';
                           });
                         },
                       ),
@@ -109,16 +109,14 @@ class _LanguageDialogWidgetState extends State<LanguageDialogWidget>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    elevation: 0,
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
+                    style: ElevatedButton.styleFrom(elevation: 0, backgroundColor: Colors.white, shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0),
                       side: BorderSide(color: PRIMARY_COLOR),
-                    ),
+                    )),
                     child: Center(
                       child: Text(
                         trans(IGNORE),
@@ -129,16 +127,18 @@ class _LanguageDialogWidgetState extends State<LanguageDialogWidget>
                       ),
                     ),
                   ),
-                  RaisedButton(
+                  ElevatedButton(
                     onPressed: () async {
                       Navigator.of(context).pop();
-                      widget.func(_character);
+                      widget.func?.call(_character);
                     },
-                    elevation: 0,
-                    color: PRIMARY_COLOR,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
-                      side: BorderSide(color: PRIMARY_COLOR),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: PRIMARY_COLOR,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side: BorderSide(color: PRIMARY_COLOR),
+                      ),
                     ),
                     child: Center(
                       child: Text(

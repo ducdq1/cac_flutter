@@ -3,7 +3,7 @@ import 'package:citizen_app/features/authentication/forgot_password/domain/repos
 import 'package:citizen_app/injection_container.dart';
 
 class ForgotPasswordRepositoryImpl implements ForgotPasswordRepository {
-  ForgotPasswordRemoteDataSource dataSource;
+  late ForgotPasswordRemoteDataSource dataSource;
 
   ForgotPasswordRepositoryImpl() {
     dataSource = ForgotPasswordRemoteDataSourceImpl(client: singleton());
@@ -11,14 +11,14 @@ class ForgotPasswordRepositoryImpl implements ForgotPasswordRepository {
 
   @override
   Future getSecretCode(
-      {String phone, String captchaId, String captch}) async {
+      {String? phone, String? captchaId, String? captch}) async {
     return await dataSource.fetchSecretCode(
         phone: phone, captch: captch, captchaId: captchaId);
   }
 
   @override
   Future resetPassword(
-      {String phone, String secretCode, String newPassword}) async {
+      {String? phone, String? secretCode, String? newPassword}) async {
     return await dataSource.resetPassword(
         phone: phone, secretCode: secretCode, newPassword: newPassword);
   }

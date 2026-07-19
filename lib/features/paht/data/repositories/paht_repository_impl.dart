@@ -113,7 +113,7 @@ class PahtRepositoryImpl implements PahtRepository {
   }
 
   @override
-  Future<bool> deletePaht({String id}) async {
+  Future<bool> deletePaht({required String id}) async {
     try {
       final result = await remoteDataSource.deletePaht(id: id);
       return result;
@@ -169,6 +169,7 @@ class PahtRepositoryImpl implements PahtRepository {
     try {
       return await remoteDataSource.updateWorkerLastLogin(workerId);
     } catch (error) {
+      return false;
     }
   }
 

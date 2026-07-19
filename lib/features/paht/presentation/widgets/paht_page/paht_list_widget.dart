@@ -15,20 +15,20 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 
 class UpdatePahtArgument {
-  final String content;
-  final String address;
-  final String latitude;
-  final String longitude;
-  final int poiType;
-  final List<dynamic> listMedia;
-  final String pahtId;
-  final String hyperlink;
-  final String phone;
-  final List<BusinessHourEntity> BUSINESS_HOUR;
-  final PahtModel pahtModel;
-  final bool isUpdateAble;
-  final bool isApproveAble;
-  final bool isSaled;
+  final String? content;
+  final String? address;
+  final String? latitude;
+  final String? longitude;
+  final int? poiType;
+  final List<dynamic>? listMedia;
+  final String? pahtId;
+  final String? hyperlink;
+  final String? phone;
+  final List<BusinessHourEntity>? BUSINESS_HOUR;
+  final PahtModel? pahtModel;
+  final bool? isUpdateAble;
+  final bool? isApproveAble;
+  final bool? isSaled;
   UpdatePahtArgument(
       {this.content,
       this.address,
@@ -47,14 +47,14 @@ class UpdatePahtArgument {
 }
 
 class PahtDetailArgument {
-  final QuotationDetailModel quotationDetailModel;
-  final PahtModel poiDetail;
-  final String id;
-  final String title;
-  String productCode;
-  final bool isUpdateAble;
-  final bool isApproveAble;
-  final bool fromCategoryPage;
+  final QuotationDetailModel? quotationDetailModel;
+  final PahtModel? poiDetail;
+  final String? id;
+  final String? title;
+  String? productCode;
+  final bool? isUpdateAble;
+  final bool? isApproveAble;
+  final bool? fromCategoryPage;
   final productId;
    PahtDetailArgument(
       {
@@ -73,7 +73,7 @@ class ListViewPahtsWidget extends StatefulWidget {
   final List<PahtModel> pahts;
   final bool isPersonal;
   final bool hasReachedMax;
-  final ScrollController scrollController;
+  final ScrollController? scrollController;
   final bool loadmore;
   final double paddingBottom;
   final bool isApproveAble;

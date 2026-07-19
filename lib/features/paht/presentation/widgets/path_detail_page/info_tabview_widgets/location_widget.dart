@@ -6,10 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class LocationWidget extends StatefulWidget {
-  final String address;
-  final String lattitude;
-  final String longitude;
-  final String name;
+  final String? address;
+  final String? lattitude;
+  final String? longitude;
+  final String? name;
 
   LocationWidget({this.address, this.longitude, this.lattitude, this.name});
 

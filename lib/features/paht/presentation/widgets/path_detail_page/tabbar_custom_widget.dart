@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class TabBarCustomWidget extends StatefulWidget {
-  final TabController controller;
+  final TabController? controller;
 
   TabBarCustomWidget({this.controller});
   @override
@@ -19,11 +19,11 @@ class _TabBarCustomWidgetState extends State<TabBarCustomWidget> {
     trans(LABEL_MEDIA_PAHT),
     trans(LABEL_COMMENT)
   ];
-  int _index;
+  int? _index;
 
   @override
   void initState() {
-    _index = widget.controller.index;
+    _index = widget.controller?.index ?? 0;
     super.initState();
   }
 

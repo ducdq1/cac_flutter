@@ -30,18 +30,18 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
       {required this.getListPublicPaht,
       required this.deletePaht,
       required this.searchProduct})
-      : super(PublicPahtInitial());
+      : super(PublicPahtInitial()) {
+    on<PublicPahtEvent>(_onEvent);
+  }
 
   bool _hasReachedMax(PublicPahtState state) =>
-      state is PublicPahtSuccess && state.hasReachedMax;
+      state is PublicPahtSuccess && (state.hasReachedMax ?? false);
 
   bool _hasReachedMaxCKBG(PublicPahtState state) =>
-      state is ListCKBGSuccess && state.hasReachedMax;
+      state is ListCKBGSuccess && (state.hasReachedMax ?? false);
 
-  @override
-  Stream<PublicPahtState> mapEventToState(
-    PublicPahtEvent event,
-  ) async* {
+  Future<void> _onEvent(
+      PublicPahtEvent event, Emitter<PublicPahtState> emit) async {
     final currentState = state;
     final prefs = singleton<SharedPreferences>();
     final userName = prefs.get('token').toString();
@@ -51,7 +51,7 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
       try {
         if (event.offset == 0 || currentState is SearchProducttFailure ||
           currentState is PublicPahtInitial ) {
-          yield PublicPahtLoading();
+          emit(PublicPahtLoading());
         await Future.delayed(Duration(milliseconds: 1000));
         SearchProductModel listPublicPaht = await searchProduct(
             SearchProductParam(
@@ -59,25 +59,25 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
                 limit: event.limit,
                 offset: 0,
                 type: event.type,
-                isAgent: event.isAgent,
+                isAgent: event.isAgent ?? false,
                 code: event.code,
                 searchType: event.selectType,
                 isGetPromotionProduct: event.isGetPromotionProduct));
-        yield SearchProductSuccess(
+        emit(SearchProductSuccess(
           lstProduct: listPublicPaht.lstProduct,
           offset: 0,
-          hasReachedMax: listPublicPaht.lstProduct.length  < event.limit ? true : false,
-        );
+          hasReachedMax: (listPublicPaht.lstProduct ?? []).length  < (event.limit ?? 0) ? true : false,
+        ));
         return;
       } else if (currentState is SearchProductSuccess &&
-            !currentState.hasReachedMax) {
+            !(currentState.hasReachedMax ?? false)) {
         //load more
-          yield SearchProductLoadMore(
+          emit(SearchProductLoadMore(
             lstProduct: currentState.lstProduct,
             offset: currentState.offset,
             hasReachedMax: false,
-          );
-        int nextOffset = currentState.offset + 1;
+          ));
+        int nextOffset = (currentState.offset ?? 0) + 1;
         await Future.delayed(Duration(milliseconds: 1000));
         SearchProductModel listPublicPaht = await searchProduct(
             SearchProductParam(
@@ -85,76 +85,76 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
                 limit: event.limit,
                 offset: nextOffset,
                 type: event.type,
-                isAgent: event.isAgent,
+                isAgent: event.isAgent ?? false,
                 code: event.code,
                 searchType: event.selectType,
                 isGetPromotionProduct: event.isGetPromotionProduct));
 
-          yield listPublicPaht.lstProduct.isEmpty
+          emit((listPublicPaht.lstProduct ?? []).isEmpty
               ? currentState.copyWith(
                   hasReachedMax: true, offset: currentState.offset)
               : SearchProductSuccess(
-            lstProduct: currentState.lstProduct + listPublicPaht.lstProduct ,
+            lstProduct: (currentState.lstProduct ?? []) + (listPublicPaht.lstProduct ?? []),
                   offset: nextOffset,
-                  hasReachedMax: listPublicPaht.lstProduct.length  < event.limit ? true : false,
-              );
+                  hasReachedMax: (listPublicPaht.lstProduct ?? []).length  < (event.limit ?? 0) ? true : false,
+              ));
         } else if (currentState is SearchProductSuccess &&
-              currentState.hasReachedMax) {
-            yield SearchProductSuccess(
+              (currentState.hasReachedMax ?? false)) {
+            emit(SearchProductSuccess(
               lstProduct: currentState.lstProduct,
               offset: currentState.offset,
               hasReachedMax:true,
-            );
+            ));
           return;
         }
       } catch (error) {
         if(currentState is SearchProductSuccess){
-          yield SearchProductSuccess(
+          emit(SearchProductSuccess(
             lstProduct: currentState.lstProduct,
             offset: currentState.offset,
             hasReachedMax: false,
-          );
+          ));
 
         }else {
-          yield SearchProducttFailure(error: error.message);
+          emit(SearchProducttFailure(error: (error as dynamic).message?.toString()));
         }
       }
       return;
     }
 
     if (event is SearchPublicButtonPressedEvent) {
-      yield PublicPahtLoading();
+      emit(PublicPahtLoading());
 
-      List<PahtModel> listPublicPaht = await getListPublicPaht(PahtParams(
+      List<PahtModel> listPublicPaht = (await getListPublicPaht(PahtParams(
           limit: 10,
           offset: 0,
           status: 0,
           userName: userName,
           search: event.search,
-          isApproveAble: event.isApproveAble));
-      yield PublicPahtSuccess(
-          paht: listPublicPaht, offset: 0, hasReachedMax: true);
+          isApproveAble: event.isApproveAble))).cast<PahtModel>();
+      emit(PublicPahtSuccess(
+          paht: listPublicPaht, offset: 0, hasReachedMax: true));
       return;
     }
 
     if (event is ListPublicPahtFetchedEvent) {
       if (event.error != null) {
-        yield PublicPahtFailure(error: event.error);
+        emit(PublicPahtFailure(error: event.error));
         return;
       }
 
-      yield PublicPahtSuccess(
+      emit(PublicPahtSuccess(
           paht: event.paht,
           offset: event.offset,
-          hasReachedMax: event.paht.length < 10 ? true : false,
-          error: event.error);
+          hasReachedMax: (event.paht ?? []).length < 10 ? true : false,
+          error: event.error));
       return;
     }
 
     if (event is ListPublicPahtFetchingEvent) {
       if (currentState is PublicPahtFailure ||
           currentState is PublicPahtSuccess && (currentState.paht == null)) {
-        yield PublicPahtLoading();
+        emit(PublicPahtLoading());
       }
 
       try {
@@ -171,162 +171,161 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
                   isApproveAble: event.isApproveAble,
                   isSaled: event.isSaled))
               .then((value) {
-            add(ListPublicPahtFetchedEvent(offset: 0, paht: value));
+            add(ListPublicPahtFetchedEvent(offset: 0, paht: value.cast<PahtModel>()));
           }).catchError((err) {
             add(ListPublicPahtFetchedEvent(
-                offset: 0, paht: [], error: err.message));
+                offset: 0, paht: [], error: (err as dynamic).message?.toString()));
           });
         } else if (currentState is PublicPahtSuccess &&
             !_hasReachedMax(currentState)) {
-          int nextOffset = currentState.offset + 1;
-          List<PahtModel> listPublicPaht = await getListPublicPaht(PahtParams(
+          int nextOffset = (currentState.offset ?? 0) + 1;
+          List<PahtModel> listPublicPaht = (await getListPublicPaht(PahtParams(
               limit: 10,
               offset: nextOffset,
               status: 0,
               userName: userName,
               isApproveAble: event.isApproveAble,
-              isSaled: event.isSaled));
+              isSaled: event.isSaled))).cast<PahtModel>();
 
-          yield listPublicPaht.isEmpty
+          emit(listPublicPaht.isEmpty
               ? currentState.copyWith(
                   hasReachedMax: true, offset: currentState.offset)
               : PublicPahtSuccess(
-                  paht: currentState.paht + listPublicPaht,
+                  paht: (currentState.paht ?? []) + listPublicPaht,
                   offset: nextOffset,
                   hasReachedMax:
                       listPublicPaht.isNotEmpty && listPublicPaht.length == 10
                           ? false
                           : true,
-                );
+                ));
         } else {
           if (currentState is PublicPahtSuccess &&
               _hasReachedMax(currentState)) {
-            yield PublicPahtSuccess(
+            emit(PublicPahtSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-            );
+            ));
             return;
           }
         }
       } catch (error) {
         if (currentState is PublicPahtSuccess) {
-          yield PublicPahtSuccess(
+          emit(PublicPahtSuccess(
             paht: currentState.paht,
             offset: currentState.offset,
             hasReachedMax: true,
-          );
+          ));
         } else if (currentState is PublicPahtRefreshSuccess) {
-          yield PublicPahtSuccess(
+          emit(PublicPahtSuccess(
             paht: currentState.paht,
             offset: currentState.offset,
             hasReachedMax: true,
-          );
+          ));
         } else
-          yield PublicPahtFailure(error: error.message);
+          emit(PublicPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
 
 
     if (event is PublicPahtRefreshRequestedEvent) {
       if (event.type == 1) {
-        yield PublicPahtLoading();
+        emit(PublicPahtLoading());
       }
 
       try {
-        List<PahtModel> listPublicPaht = await getListPublicPaht(PahtParams(
+        List<PahtModel> listPublicPaht = (await getListPublicPaht(PahtParams(
             limit: 10,
             offset: 0,
             status: 0,
             userName: userName,
             isApproveAble: event.isApproveAble,
-            isSaled: event.isSaled));
+            isSaled: event.isSaled))).cast<PahtModel>();
 
-        yield PublicPahtRefreshSuccess(
+        emit(PublicPahtRefreshSuccess(
             paht: listPublicPaht,
             offset: 0,
-            hasReachedMax: listPublicPaht.length < 10 ? true : false);
+            hasReachedMax: listPublicPaht.length < 10 ? true : false));
 
-        yield PublicPahtSuccess(
+        emit(PublicPahtSuccess(
             paht: listPublicPaht,
             offset: 0,
-            hasReachedMax: listPublicPaht.length < 10 ? true : false);
+            hasReachedMax: listPublicPaht.length < 10 ? true : false));
         return;
       } catch (error) {
         if (currentState is PublicPahtSuccess) {
-          yield PublicPahtSuccess(
+          emit(PublicPahtSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-              error: error.message);
+              error: (error as dynamic).message?.toString()));
         } else if (currentState is PublicPahtRefreshSuccess) {
-          yield PublicPahtSuccess(
+          emit(PublicPahtSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-              error: error.message);
+              error: (error as dynamic).message?.toString()));
         } else {
           print(error);
-          yield PublicPahtFailure(error: error.message);
+          emit(PublicPahtFailure(error: (error as dynamic).message?.toString()));
         }
       }
     }
 
     if (event is DeleteButtonEvent) {
       try {
-        await deletePaht(event.id);
-        yield DeletePersonalPahtSuccess();
-        List<PahtModel> results = await getListPublicPaht(
-            PahtParams(offset: 0, limit: 10, status: 0, userName: userName));
+        await deletePaht(event.id ?? "");
+        emit(DeletePersonalPahtSuccess());
+        List<PahtModel> results = (await getListPublicPaht(PahtParams(offset: 0, limit: 10, status: 0, userName: userName))).cast<PahtModel>();
 
-        yield PublicPahtSuccess(
+        emit(PublicPahtSuccess(
             offset: 0,
             paht: results,
-            hasReachedMax: results.length < 10 ? true : false);
+            hasReachedMax: results.length < 10 ? true : false));
       } catch (error) {
-        yield DeletePersonalPahtFailure(error: error.message);
+        emit(DeletePersonalPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
 
     if (event is ReloadListEvent) {
       try {
-        yield DeletePersonalPahtSuccess();
-        List<PahtModel> results = await getListPublicPaht(PahtParams(
+        emit(DeletePersonalPahtSuccess());
+        List<PahtModel> results = (await getListPublicPaht(PahtParams(
             offset: 0,
             limit: 10,
             status: 0,
             userName: userName,
             isApproveAble: event.isApproveAble,
-            isSaled: event.isSaled));
+            isSaled: event.isSaled))).cast<PahtModel>();
 
-        yield PublicPahtSuccess(
+        emit(PublicPahtSuccess(
             offset: 0,
             paht: results,
-            hasReachedMax: results.length < 10 ? true : false);
+            hasReachedMax: results.length < 10 ? true : false));
       } catch (error) {
-        yield DeletePersonalPahtFailure(error: error);
+        emit(DeletePersonalPahtFailure(error: error));
       }
     }
 
 
     if (event is ListCKBGFetchedEvent) {
       if (event.error != null) {
-        yield PublicPahtFailure(error: event.error);
+        emit(PublicPahtFailure(error: event.error));
         return;
       }
 
-      yield ListCKBGSuccess(
+      emit(ListCKBGSuccess(
           paht: event.paht,
           offset: event.offset,
-          hasReachedMax: event.paht.length < 100 ? true : false,
-          error: event.error);
+          hasReachedMax: (event.paht ?? []).length < 100 ? true : false,
+          error: event.error));
       return;
     }
 
     if (event is ListCKBGFetchingEvent) {
       if (currentState is PublicPahtFailure ||
           currentState is ListCKBGSuccess && (currentState.paht == null)) {
-        yield PublicPahtLoading();
+        emit(PublicPahtLoading());
       }
 
       try {
@@ -345,63 +344,63 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
               status: 0,
               userName: userName, ))
               .then((value) {
-            add(ListCKBGFetchedEvent(offset: 0, paht: value));
+            add(ListCKBGFetchedEvent(offset: 0, paht: value.cast<CKBGModel>()));
           }).catchError((err) {
             add(ListCKBGFetchedEvent(
-                offset: 0, paht: [], error: err.message));
+                offset: 0, paht: [], error: (err as dynamic).message?.toString()));
           });
         } else if (currentState is ListCKBGSuccess  &&
             !_hasReachedMaxCKBG(currentState)) {
-          int nextOffset = currentState.offset + 1;
-          List<CKBGModel> listPublicPaht = await repo.getListCKBG(PahtParams(
+          int nextOffset = (currentState.offset ?? 0) + 1;
+          List<CKBGModel> listPublicPaht = (await repo.getListCKBG(PahtParams(
               limit: 100,
               offset: nextOffset,
               status: 0,
-              userName: userName));
+              userName: userName))).cast<CKBGModel>();
 
-          yield listPublicPaht.isEmpty
+          emit(listPublicPaht.isEmpty
               ? currentState.copyWith(
               hasReachedMax: true, offset: currentState.offset)
               : ListCKBGSuccess(
-            paht: currentState.paht + listPublicPaht,
+            paht: (currentState.paht ?? []) + listPublicPaht,
             offset: nextOffset,
             hasReachedMax:
             listPublicPaht.isNotEmpty && listPublicPaht.length == 100
                 ? false
                 : true,
-          );
+          ));
         } else {
           if (currentState is ListCKBGSuccess &&
               _hasReachedMaxCKBG(currentState)) {
-            yield ListCKBGSuccess(
+            emit(ListCKBGSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-            );
+            ));
             return;
           }
         }
       } catch (error) {
         if (currentState is ListCKBGSuccess) {
-          yield ListCKBGSuccess(
+          emit(ListCKBGSuccess(
             paht: currentState.paht,
             offset: currentState.offset,
             hasReachedMax: true,
-          );
+          ));
         } else if (currentState is CKBGRefreshSuccess) {
-          yield ListCKBGSuccess(
+          emit(ListCKBGSuccess(
             paht: currentState.paht,
             offset: currentState.offset,
             hasReachedMax: true,
-          );
+          ));
         } else
-          yield PublicPahtFailure(error: error.message);
+          emit(PublicPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
 
     if (event is CKBGRefreshRequestedEvent) {
       if (event.type == 1) {
-        yield PublicPahtLoading();
+        emit(PublicPahtLoading());
       }
 
       PahtRepositoryImpl repo = PahtRepositoryImpl(localDataSource: singleton(),
@@ -409,38 +408,38 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
         remoteDataSource: singleton(),);
 
       try {
-        List<CKBGModel> listPublicPaht = await repo.getListCKBG(PahtParams(
+        List<CKBGModel> listPublicPaht = (await repo.getListCKBG(PahtParams(
             limit: 100,
             offset: 0,
             status: 0,
-            userName: userName));
+            userName: userName))).cast<CKBGModel>();
 
-        yield CKBGRefreshSuccess(
+        emit(CKBGRefreshSuccess(
             paht: listPublicPaht,
             offset: 0,
-            hasReachedMax: listPublicPaht.length < 100 ? true : false);
+            hasReachedMax: listPublicPaht.length < 100 ? true : false));
 
-        yield ListCKBGSuccess(
+        emit(ListCKBGSuccess(
             paht: listPublicPaht,
             offset: 0,
-            hasReachedMax: listPublicPaht.length < 100 ? true : false);
+            hasReachedMax: listPublicPaht.length < 100 ? true : false));
         return;
       } catch (error) {
         if (currentState is ListCKBGSuccess) {
-          yield ListCKBGSuccess(
+          emit(ListCKBGSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-              error: error.message);
+              error: (error as dynamic).message?.toString()));
         } else if (currentState is CKBGRefreshSuccess) {
-          yield ListCKBGSuccess(
+          emit(ListCKBGSuccess(
               paht: currentState.paht,
               offset: currentState.offset,
               hasReachedMax: true,
-              error: error.message);
+              error: (error as dynamic).message?.toString()));
         } else {
           print(error);
-          yield PublicPahtFailure(error: error.message);
+          emit(PublicPahtFailure(error: (error as dynamic).message?.toString()));
         }
       }
     }
@@ -450,17 +449,16 @@ class PublicPahtBloc extends Bloc<PublicPahtEvent, PublicPahtState> {
         PahtRepositoryImpl repo = PahtRepositoryImpl(localDataSource: singleton(),
           networkInfo: singleton(),
           remoteDataSource: singleton(),);
-        await repo.deleteCKBG(event.id);
-        yield DeletePersonalPahtSuccess();
-        List<CKBGModel> results = await repo.getListCKBG(
-            PahtParams(offset: 0, limit: 100, status: 0, userName: userName));
+        await repo.deleteCKBG(event.id ?? 0);
+        emit(DeletePersonalPahtSuccess());
+        List<CKBGModel> results = (await repo.getListCKBG(PahtParams(offset: 0, limit: 100, status: 0, userName: userName))).cast<CKBGModel>();
 
-        yield ListCKBGSuccess(
+        emit(ListCKBGSuccess(
             offset: 0,
             paht: results,
-            hasReachedMax: results.length < 100 ? true : false);
+            hasReachedMax: results.length < 100 ? true : false));
       } catch (error) {
-        yield DeletePersonalPahtFailure(error: error.message);
+        emit(DeletePersonalPahtFailure(error: (error as dynamic).message?.toString()));
       }
     }
 

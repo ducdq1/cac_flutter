@@ -15,12 +15,12 @@ class UpdatePaht implements UseCase<StatusEntity, UpdatedParams> {
 }
 
 class UpdatedParams extends Equatable {
-  final String userId;
-  final String id;
-  final String address;
-  final String location;
-  final String description;
-  final List<dynamic> files;
+  final String? userId;
+  final String? id;
+  final String? address;
+  final String? location;
+  final String? description;
+  final List<dynamic>? files;
 
   UpdatedParams(
       {this.userId,
@@ -31,5 +31,5 @@ class UpdatedParams extends Equatable {
       this.id});
 
   @override
-  List<Object> get props => [userId, address, location, description, files, id];
+  List<Object?> get props => [userId, address, location, description, files, id];
 }

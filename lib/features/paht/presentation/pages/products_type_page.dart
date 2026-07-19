@@ -20,7 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:citizen_app/features/paht/presentation/pages/product_search.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../injection_container.dart';
@@ -31,7 +31,7 @@ class ProductsTypePage extends StatefulWidget {
 }
 
 class _ProductsTypePageState extends State<ProductsTypePage> {
-  Completer<void> _refreshCompleter;
+  late Completer<void> _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
   final scrollThreshold = 200.0;
@@ -45,8 +45,8 @@ class _ProductsTypePageState extends State<ProductsTypePage> {
   }
 
   void checkUser() async{
-    String userName = pref.get('userName');
-    String pw = pref.get('pw');
+    String userName = pref.get('userName').toString();
+    String pw = pref.get('pw').toString();
     PahtRepositoryImpl repo = PahtRepositoryImpl(localDataSource: singleton(),
       networkInfo: singleton(),
       remoteDataSource: singleton(),);
@@ -167,7 +167,7 @@ class _ProductsTypePageState extends State<ProductsTypePage> {
                 ])));
   }
 
-  Widget getItem({String label, Function onPress, String icon}) {
+  Widget getItem({String? label, Function? onPress, String? icon}) {
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(17.0),
@@ -175,7 +175,7 @@ class _ProductsTypePageState extends State<ProductsTypePage> {
       elevation: 20,
       child: InkWell(
         onTap: () {
-          onPress();
+          onPress?.call();
         },
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -207,7 +207,7 @@ class _ProductsTypePageState extends State<ProductsTypePage> {
                   SizedBox(height: 15),
                   SizedBox(
                     child: Text(
-                      label.replaceAll("\n", "\n").replaceAll("/n", "\n"),
+                      (label ?? "").replaceAll("\n", "\n").replaceAll("/n", "\n"),
                       style: TextStyle(
                         fontSize: 19,
                         color: Colors.indigo,

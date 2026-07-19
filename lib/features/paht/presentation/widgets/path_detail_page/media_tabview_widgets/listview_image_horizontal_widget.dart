@@ -7,7 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ListViewImageHorizontalWidget extends StatefulWidget {
-  final List<PlaceImagesModel> photos;
+  final List<PlaceImagesModel>? photos;
 
   ListViewImageHorizontalWidget({this.photos});
 
@@ -43,8 +43,8 @@ class _ListViewImageHorizontalWidgetState
               scrollDirection: Axis.horizontal,
               itemBuilder: (_, index) {
                 return ListViewImageItemWidget(
-                  url: widget.photos != null ? widget.photos[index] : null,
-                  urls: widget.photos,
+                  url: widget.photos![index],
+                  urls: widget.photos ?? [],
                 );
               },
               itemCount: widget.photos?.length ?? 3,

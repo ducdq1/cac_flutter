@@ -4,10 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ToggleFingerPrintWidget extends StatefulWidget {
-  final String icon;
-  final String label;
-  final bool value;
-  final Function callback; //bool
+  final String? icon;
+  final String? label;
+  final bool? value;
+  final Function? callback; //bool
 
   ToggleFingerPrintWidget({this.icon, this.label, this.value, this.callback});
   @override
@@ -16,11 +16,11 @@ class ToggleFingerPrintWidget extends StatefulWidget {
 }
 
 class _ToggleFingerPrintWidgetState extends State<ToggleFingerPrintWidget> {
-  bool _isSwitched;
+  late bool _isSwitched;
 
   @override
   void initState() {
-    _isSwitched = widget.value;
+    _isSwitched = widget.value ?? false;
     super.initState();
   }
 
@@ -34,7 +34,7 @@ class _ToggleFingerPrintWidgetState extends State<ToggleFingerPrintWidget> {
       child: Row(
         children: [
           SvgPicture.asset(
-            SVG_ASSETS_PATH + widget.icon,
+            SVG_ASSETS_PATH + (widget.icon ?? ''),
             width: 24,
             height: 24,
             fit: BoxFit.fill,
@@ -42,7 +42,7 @@ class _ToggleFingerPrintWidgetState extends State<ToggleFingerPrintWidget> {
           SizedBox(width: 17),
           Expanded(
             child: Text(
-              widget.label,
+              widget.label ?? '',
               style: GoogleFonts.inter(
                 fontSize: FONT_MIDDLE,
                 fontWeight: FontWeight.normal,
@@ -56,7 +56,7 @@ class _ToggleFingerPrintWidgetState extends State<ToggleFingerPrintWidget> {
             activeColor: Colors.white,
             activeTrackColor: PRIMARY_COLOR,
             onChanged: (bool value) async {
-              bool valueTemp = await widget.callback();
+              bool valueTemp = await widget.callback?.call();
               setState(() {
                 _isSwitched = valueTemp;
               });

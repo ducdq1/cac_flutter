@@ -18,7 +18,7 @@ class PahtPublic extends StatefulWidget {
 }
 
 class _PahtPublicState extends State<PahtPublic> {
-  Completer<void> _refreshCompleter;
+  Completer<void>? _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
   final scrollThreshold = 200.0;
@@ -73,11 +73,11 @@ class _PahtPublicState extends State<PahtPublic> {
             }
             if (state is PublicPahtSuccess) {
               return ListViewPahtsWidget(
-                hasReachedMax: state.hasReachedMax,
-                pahts: state.paht,
+                hasReachedMax: state.hasReachedMax ?? false,
+                pahts: state.paht ?? [],
                 isPersonal: false,
                 scrollController: scrollController,
-                loadmore: state.hasReachedMax ? false : true,
+                loadmore: (state.hasReachedMax ?? false) ? false : true,
               );
             }
 

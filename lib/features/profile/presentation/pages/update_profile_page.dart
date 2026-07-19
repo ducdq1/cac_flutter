@@ -27,44 +27,44 @@ class UpdateProfilePage extends StatefulWidget {
 }
 
 class _UpdateProfilePageState extends State<UpdateProfilePage> {
-  GlobalKey _formKey;
-  ScrollController _scrollController;
-  TextEditingController _usernameController;
-  TextEditingController _identityNoController;
-  TextEditingController _emailController;
-  TextEditingController _phoneController;
-  TextEditingController _genderController;
-  TextEditingController _dobController;
+  late GlobalKey<FormState> _formKey;
+  late ScrollController _scrollController;
+  late TextEditingController _usernameController;
+  late TextEditingController _identityNoController;
+  late TextEditingController _emailController;
+  late TextEditingController _phoneController;
+  late TextEditingController _genderController;
+  late TextEditingController _dobController;
 
   // address form
-  TextEditingController _permanentWardController;
-  TextEditingController _permanentDistrictController;
-  TextEditingController _permanentProvinceController;
-  TextEditingController _permanentDetailController;
-  TextEditingController _currentWardController;
-  TextEditingController _currentDistrictController;
-  TextEditingController _currentProvinceController;
-  TextEditingController _currentDetailController;
+  late TextEditingController _permanentWardController;
+  late TextEditingController _permanentDistrictController;
+  late TextEditingController _permanentProvinceController;
+  late TextEditingController _permanentDetailController;
+  late TextEditingController _currentWardController;
+  late TextEditingController _currentDistrictController;
+  late TextEditingController _currentProvinceController;
+  late TextEditingController _currentDetailController;
 
-  FocusNode _permanentWardFocusNode;
-  FocusNode _permanentDistrictFocusNode;
-  FocusNode _permanentProvinceFocusNode;
-  FocusNode _permanentDetailFocusNode;
-  FocusNode _currentWardFocusNode;
-  FocusNode _currentDistrictFocusNode;
-  FocusNode _currentProvinceFocusNode;
-  FocusNode _currentDetailFocusNode;
-  State _formAddressState;
-  FocusNode _focusNodeError;
+  late FocusNode _permanentWardFocusNode;
+  late FocusNode _permanentDistrictFocusNode;
+  late FocusNode _permanentProvinceFocusNode;
+  late FocusNode _permanentDetailFocusNode;
+  late FocusNode _currentWardFocusNode;
+  late FocusNode _currentDistrictFocusNode;
+  late FocusNode _currentProvinceFocusNode;
+  late FocusNode _currentDetailFocusNode;
+  late State _formAddressState;
+  FocusNode? _focusNodeError;
 
-  UpdateProfileModel profile;
+  UpdateProfileModel? profile;
 
-  WardModel _permanentWardObserver;
-  DistrictModel _permanentDistrictObserver;
-  ProvinceModel _permanentProvinceObserver;
-  WardModel _currentWardObserver;
-  DistrictModel _currentDistrictObserver;
-  ProvinceModel _currentProvinceObserver;
+  late WardModel _permanentWardObserver;
+  late DistrictModel _permanentDistrictObserver;
+  late ProvinceModel _permanentProvinceObserver;
+  late WardModel _currentWardObserver;
+  late DistrictModel _currentDistrictObserver;
+  late ProvinceModel _currentProvinceObserver;
 
   /// Get first error field in form
   /// [focusNode] should be attach to the field
@@ -178,7 +178,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
               } else if (state is UpdateProfileFaildState) {
                 Navigator.pop(context);
                 Fluttertoast.showToast(
-                  msg: state.message,
+                  msg: state.message ?? '',
                   toastLength: Toast.LENGTH_LONG,
                   gravity: ToastGravity.BOTTOM,
                   timeInSecForIosWeb: 1,
@@ -213,7 +213,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                         size: 40,
                       ),
                       Text(
-                        state.message,
+                        state.message ?? '',
                         style: GoogleFonts.inter(
                           fontSize: FONT_SMALL,
                           color: Colors.grey[200],
@@ -224,15 +224,15 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                 );
               } else {
                 if (profile == null && state is FetchProfileSucceedState) {
-                  profile = state.profile;
-                  _usernameController.text = profile.customerName;
-                  _dobController.text = profile.dob;
-                  _genderController.text = profile.gender?.toString() ?? '1';
-                  _identityNoController.text = profile.identityNo;
-                  _phoneController.text = profile.phone;
-                  _emailController.text = profile.email;
-                  _permanentDetailController.text = profile.permanentAddress;
-                  _currentDetailController.text = profile.currentAddress;
+                  profile = state.profile as UpdateProfileModel?;
+                  _usernameController.text = profile?.customerName ?? '';
+                  _dobController.text = profile?.dob ?? '';
+                  _genderController.text = profile?.gender?.toString() ?? "1";
+                  _identityNoController.text = profile?.identityNo ?? '';
+                  _phoneController.text = profile?.phone ?? '';
+                  _emailController.text = profile?.email ?? '';
+                  _permanentDetailController.text = profile?.permanentAddress ?? '';
+                  _currentDetailController.text = profile?.currentAddress ?? '';
                 }
                 return profile != null
                     ? Stack(
@@ -252,7 +252,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                                 OverscrollIndicatorNotification>(
                               onNotification:
                                   (OverscrollIndicatorNotification overscroll) {
-                                overscroll.disallowGlow();
+                                overscroll.disallowIndicator();
                                 return false;
                               },
                               child: SingleChildScrollView(
@@ -329,17 +329,17 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                                       permanentWardFocusNode:
                                           _permanentWardFocusNode,
                                       permanentProvinceValueDefault:
-                                          profile?.permanentProvince,
+                                          profile?.permanentProvince ?? "",
                                       permanentDistrictValueDefault:
-                                          profile?.permanentDistrict,
+                                          profile?.permanentDistrict ?? "",
                                       permanentWardValueDefault:
-                                          profile?.permanentWard,
+                                          profile?.permanentWard ?? "",
                                       currentProvinceValueDefault:
-                                          profile?.currentProvince,
+                                          profile?.currentProvince ?? "",
                                       currentDistrictValueDefault:
-                                          profile?.currentDistrict,
+                                          profile?.currentDistrict ?? "",
                                       currentWardValueDefault:
-                                          profile?.currentWard,
+                                          profile?.currentWard ?? "",
                                       permanentProvinceObserver:
                                           _permanentProvinceObserver,
                                       permanentDistrictObserver:
@@ -386,7 +386,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
                                             .validate();
                                         final updateProfile =
                                             (state as FetchProfileSucceedState)
-                                                .profile;
+                                                .profile!;
                                         updateProfile.customerName =
                                             _usernameController.text.trim();
                                         updateProfile.dob =

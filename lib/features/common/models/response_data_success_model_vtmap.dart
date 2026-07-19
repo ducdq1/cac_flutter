@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 
 class ResponseDataSuccessModelVTMap extends Equatable {
-  final int statusCode;
-  final String message;
-  final List data;
+  final int? statusCode;
+  final String? message;
+  final List? data;
 
   ResponseDataSuccessModelVTMap({
     this.statusCode,
@@ -21,7 +21,7 @@ class ResponseDataSuccessModelVTMap extends Equatable {
               }).toList());
   }
   @override
-  List<Object> get props => [statusCode, message, data];
+  List<Object?> get props => [statusCode, message, data];
   @override
   String toString() =>
       'Response { code: ${statusCode.toString()}, message: $message}';

@@ -20,16 +20,16 @@ class FormPersonalInfoWidget extends StatefulWidget {
   final TextEditingController emailController;
   final TextEditingController genderController;
   final TextEditingController dobController;
-  final Function focusNodeError;
+  final Function? focusNodeError;
   final double scrollPadding;
 
   FormPersonalInfoWidget({
     this.scrollPadding = 200,
-    this.dobController,
-    this.emailController,
-    this.genderController,
-    this.identityNoController,
-    this.usernameController,
+    required this.dobController,
+    required this.emailController,
+    required this.genderController,
+    required this.identityNoController,
+    required this.usernameController,
     this.focusNodeError,
   });
   @override
@@ -37,23 +37,23 @@ class FormPersonalInfoWidget extends StatefulWidget {
 }
 
 class _FormPersonalInfoWidgetState extends State<FormPersonalInfoWidget> {
-  FocusNode _usernameFocusNode;
-  FocusNode _idNumberFocusNode;
-  FocusNode _emailFocusNode;
+  late FocusNode _usernameFocusNode;
+  late FocusNode _idNumberFocusNode;
+  late FocusNode _emailFocusNode;
 
   @override
   void initState() {
     final state = BlocProvider.of<SignUpBloc>(context).state;
     if (state is SignUpUpdatedFieldsState) {
-      widget.usernameController.text = state.entity.name ?? '';
-      widget.identityNoController.text = state.entity.identityNo ?? '';
-      widget.emailController.text = state.entity.email ?? '';
-      widget.dobController.text = state.entity.dob ?? '';
+      widget.usernameController?.text = state.entity?.name ?? '';
+      widget.identityNoController?.text = state.entity?.identityNo ?? '';
+      widget.emailController?.text = state.entity?.email ?? '';
+      widget.dobController?.text = state.entity?.dob ?? '';
     }
     _usernameFocusNode = FocusNode();
     _idNumberFocusNode = FocusNode();
     _emailFocusNode = FocusNode();
-    widget.genderController.text = '1';
+    widget.genderController?.text = '1';
     super.initState();
   }
 
@@ -80,7 +80,7 @@ class _FormPersonalInfoWidgetState extends State<FormPersonalInfoWidget> {
               EmptyValidate(),
             ],
             focusError: (FocusNode focusNode) {
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
           ),
           SizedBox(height: 5),
@@ -105,13 +105,13 @@ class _FormPersonalInfoWidgetState extends State<FormPersonalInfoWidget> {
             onChoice: (Gender radio) {
               switch (radio) {
                 case Gender.female:
-                  widget.genderController.text = '2';
+                  widget.genderController?.text = '2';
                   break;
                 case Gender.male:
-                  widget.genderController.text = '1';
+                  widget.genderController?.text = '1';
                   break;
                 default:
-                  widget.genderController.text = '3';
+                  widget.genderController?.text = '3';
               }
             },
           ),
@@ -130,7 +130,7 @@ class _FormPersonalInfoWidgetState extends State<FormPersonalInfoWidget> {
                 context: context),
             validates: [IDCodeValidate()],
             focusError: (FocusNode focusNode) {
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
           ),
           SizedBox(height: 5),
@@ -147,7 +147,7 @@ class _FormPersonalInfoWidgetState extends State<FormPersonalInfoWidget> {
               EmailValidate(),
             ],
             focusError: (FocusNode focusNode) {
-              widget.focusNodeError(focusNode);
+              widget.focusNodeError?.call(focusNode);
             },
             scrollPadding: MediaQuery.of(context).size.height / 2,
           ),

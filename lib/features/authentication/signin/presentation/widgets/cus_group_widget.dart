@@ -19,10 +19,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 const SIZE_ICON = 20.0;
 
 class CusGroupWidget extends StatefulWidget {
-  final ScrollController scrollController;
-  final StopScrollController stopScrollController;
-  final Function(int) onChange;
-  final String initialValue;
+  final ScrollController? scrollController;
+  final StopScrollController? stopScrollController;
+  final Function(int)? onChange;
+  final String? initialValue;
 
   CusGroupWidget(
       {Key? key,
@@ -38,12 +38,13 @@ class CusGroupWidget extends StatefulWidget {
 
 class _CusGroupWidgetState extends State<CusGroupWidget>
     implements OnButtonClickListener {
-  TextEditingController textEditingController;
-  FocusNode _focusNode;
+  late TextEditingController textEditingController;
+  late FocusNode _focusNode;
 
   List<CategoryModel> listCategories =[];
   @override
   void initState() {
+    super.initState();
     listCategories.add(CategoryModel(type:0,name:"Công ty Xây Dựng"));
     listCategories.add(CategoryModel(type:1,name:"Công ty TK và Thi Công"));
     listCategories.add(CategoryModel(type:2,name:"Nhà thầu Xây Dựng"));
@@ -87,13 +88,14 @@ class _CusGroupWidgetState extends State<CusGroupWidget>
                                 (val) {
                                   return DropdownMenuItem<CategoryModel>(
                                       value: val,
-                                      child: Text(val.name),
+                                      child: Text(val.name ?? ''),
                                       key: Key(val.type.toString()));
                                 },
                               ).toList(),
                               onChanged: (val) {
-                                 widget.onChange(val.type);
-                                textEditingController.text = val.name;
+                                if (val == null) return;
+                                widget.onChange?.call(val.type ?? 0);
+                                textEditingController.text = val.name ?? '';
                               },
                             ),
                           ]),

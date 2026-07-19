@@ -14,9 +14,9 @@ import 'dart:ui' as ui;
 abstract class NetworkRequest {
   Future<dynamic> getRequest({required String url, String? service});
   Future<dynamic> putRequest(
-      {required String url, required String body, String? service});
+      {required String url, String body = '', String? service});
   Future<dynamic> postRequest(
-      {required String url, required String body, String? service});
+      {required String url, String body = '', String? service});
   Future<dynamic> deleteRequest({required String url, String? service});
   void closeRequest();
 }
@@ -55,7 +55,7 @@ class NetworkRequestImpl implements NetworkRequest {
 
   @override
   Future<http.Response> putRequest(
-      {required String url, required String body, String? service}) async {
+      {required String url, String body = '', String? service}) async {
     return await _requestUrl((token) {
       return client.put(Uri.parse(url),
           headers: {
@@ -78,7 +78,7 @@ class NetworkRequestImpl implements NetworkRequest {
 
   @override
   Future<http.Response> postRequest(
-      {required String url, required String body, String? service}) async {
+      {required String url, String body = '', String? service}) async {
     return await _requestUrl((token) {
       return client
           .post(Uri.parse(url),

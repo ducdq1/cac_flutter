@@ -12,31 +12,31 @@ class AppBarBaseWidget extends StatelessWidget implements PreferredSizeWidget {
   AppBarBaseWidget(
       {this.actions,
       this.leading,
-      this.title,
-      this.toolBarHeight,
-      this.isTitleHeaderWidget,
+      this.title = '',
+      this.toolBarHeight = 70,
+      this.isTitleHeaderWidget = false,
       this.titleHeaderWidget,
-      this.centerTitle,
+      this.centerTitle = false,
       this.bottom,
       this.onPop,
-      this.isShowLeading})
+      this.isShowLeading = true})
       : preferredSize = Size.fromHeight(toolBarHeight);
-  final List<Widget> actions;
+  final List<Widget>? actions;
   final String title;
   final Size preferredSize;
   final double toolBarHeight;
   final bool isTitleHeaderWidget;
-  final Widget titleHeaderWidget;
+  final Widget? titleHeaderWidget;
   final bool centerTitle;
-  final Widget bottom;
-  final Function onPop;
-  final Widget leading;
+  final Widget? bottom;
+  final Function? onPop;
+  final Widget? leading;
   final bool isShowLeading;
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      bottom: bottom,
-      actions: actions ?? actions,
+      bottom: bottom as PreferredSizeWidget?,
+      actions: actions,
       backgroundColor: Colors.transparent,
       leading: isShowLeading
           ? leading != null
@@ -51,7 +51,7 @@ class AppBarBaseWidget extends StatelessWidget implements PreferredSizeWidget {
                     if (onPop == null) {
                       Navigator.pop(context);
                     } else {
-                      onPop();
+                      onPop!();
                     }
                   },
                 )

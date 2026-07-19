@@ -3,14 +3,14 @@ import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/common/widgets/buttons/outline_custom_button.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:flutter/material.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 
 class GroupSignUpButtonWidget extends StatefulWidget {
-  final GlobalKey<FormState> formKey;
-  final Widget router;
+  final GlobalKey<FormState>? formKey;
+  final Widget? router;
   final EdgeInsets margin;
-  final Function onInValidate;
-  final Function onValidate;
+  final Function? onInValidate;
+  final Function? onValidate;
 
   GroupSignUpButtonWidget({
     this.formKey,
@@ -57,20 +57,20 @@ class _GroupSignUpButtonWidgetState extends State<GroupSignUpButtonWidget>
       return;
     }
 
-    if (widget.formKey.currentState.validate()) {
-      widget.onValidate();
+    if (widget.formKey?.currentState?.validate() ?? false) {
+      widget.onValidate?.call();
       FocusScope.of(context).unfocus();
       if (widget.router != null) {
         await Future.delayed(Duration(milliseconds: 200));
         Navigator.of(context).push(
           PageRouteTransition(
             animationType: AnimationType.slide_right,
-            builder: (context) => widget.router,
+            builder: (context) => widget.router!,
           ),
         );
       }
     } else {
-      widget.onInValidate();
+      widget.onInValidate?.call();
     }
   }
 }

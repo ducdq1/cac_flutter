@@ -24,7 +24,7 @@ class SearchArgument {
   final int type;
   SearchArgument(
       {this.isSaled = false,
-      this.isApproveAble,
+      this.isApproveAble = false,
       this.fromCategoryPage = false,
       this.type = -1,
       this.fromCreateQuotationPage = false });
@@ -46,7 +46,7 @@ class _ProductSearchState extends State<ProductSearch>
   bool isSaled = false;
   bool isApproveAble = false;
   bool fromCategory = false;
-  int type = null;
+  int type = -1;
   bool isAgent = false;
   @override
   void initState() {
@@ -56,14 +56,14 @@ class _ProductSearchState extends State<ProductSearch>
   @override
   Widget build(BuildContext context) {
     SearchArgument args =
-        ModalRoute.of(context).settings.arguments as SearchArgument;
+        ModalRoute.of(context)?.settings.arguments as SearchArgument;
     if (args != null) {
       isSaled = args.isSaled;
       isApproveAble = args.isApproveAble;
       fromCategory = args.fromCategoryPage;
       type = args.type;
     }
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
     isAgent = userType == 4 ? true : false ;
     return GestureDetector(
         onTap: () {
@@ -115,8 +115,9 @@ class _ProductSearchState extends State<ProductSearch>
                   ),
                   body: state is SearchProductSuccess
                       ? ListViewProductsWidget(
-                          hasReachedMax: state.hasReachedMax,
-                          pahts: state.lstProduct,
+                          isPersonal: false,
+                          hasReachedMax: state.hasReachedMax ?? false,
+                          pahts: state.lstProduct ?? [],
                           paddingBottom: 00,
                           textSearch: searchController.text.trim(),
                           onTap: (value) {

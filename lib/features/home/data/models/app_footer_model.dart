@@ -2,15 +2,15 @@ import 'package:citizen_app/features/home/domain/entities/entities.dart';
 
 class AppFooterModel extends AppFooterEntity {
   AppFooterModel({
-    int id,
-    String name,
-    String link,
-    String image,
-    String isActive,
+    int? id,
+    String? name,
+    String? link,
+    String? image,
+    String? isActive,
   }) : super(id: id, name: name, link: link, image: image, isActive: isActive);
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
         id,
         name,
         link,

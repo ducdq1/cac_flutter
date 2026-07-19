@@ -9,21 +9,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc() : super(UnAuthenticateState());
-  @override
-  Stream<AuthState> mapEventToState(event) async* {
+  AuthBloc() : super(UnAuthenticateState()) {
+    on<AuthEvent>(_onEvent);
+  }
+
+  Future<void> _onEvent(AuthEvent event, Emitter<AuthState> emit) async {
     if (event is UnknownAuthenticateEvent) {
       final SharedPreferences prefs = singleton<SharedPreferences>();
       final authStr = prefs.get('auth');
       if (authStr != null) {
-        final auth = AuthModel.fromJson(jsonDecode(authStr));
+        final auth = AuthModel.fromJson(jsonDecode(authStr.toString()));
         add(AuthenticatedEvent(auth: auth));
       }
     }
     if (event is AuthenticatedEvent) {
       final SharedPreferences prefs = singleton<SharedPreferences>();
       await prefs.setString('auth', event.auth.toString());
-      yield AuthenticatedState(auth: event.auth);
+      emit(AuthenticatedState(auth: event.auth));
     }
     if (event is UnAuthenticatedEvent) {
       final SharedPreferences prefs = singleton<SharedPreferences>();
@@ -40,7 +42,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       } catch (e) {
         print(e);
       }
-      yield UnAuthenticateState();
+      emit(UnAuthenticateState());
     }
   }
 }

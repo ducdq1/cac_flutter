@@ -7,9 +7,9 @@ import 'package:meta/meta.dart';
 import '../../../../core/network/network_info.dart';
 
 class AppModuleRepositoryImpl implements AppModuleRepository {
-  final AppModuleRemoteDataSource remoteDataSource;
-  final AppModuleLocalDataSource localDataSource;
-  final NetworkInfo networkInfo;
+  final AppModuleRemoteDataSource? remoteDataSource;
+  final AppModuleLocalDataSource? localDataSource;
+  final NetworkInfo? networkInfo;
 
   AppModuleRepositoryImpl({
     required this.remoteDataSource,

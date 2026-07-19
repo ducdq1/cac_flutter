@@ -7,19 +7,19 @@ import 'package:http/http.dart' as http;
 
 abstract class ForgotPasswordRemoteDataSource {
   Future fetchSecretCode(
-      {String phone, String captchaId, String captch});
-  Future resetPassword({String phone, String secretCode, String newPassword});
+      {String? phone, String? captchaId, String? captch});
+  Future resetPassword({String? phone, String? secretCode, String? newPassword});
 }
 
 class ForgotPasswordRemoteDataSourceImpl
     implements ForgotPasswordRemoteDataSource {
   final http.Client client;
 
-  ForgotPasswordRemoteDataSourceImpl({this.client});
+  ForgotPasswordRemoteDataSourceImpl({required this.client});
 
   @override
   Future fetchSecretCode(
-      {String phone, String captchaId, String captch}) async {
+      {String? phone, String? captchaId, String? captch}) async {
     try {
       print('vao day');
       final body = jsonEncode({
@@ -30,7 +30,7 @@ class ForgotPasswordRemoteDataSourceImpl
       });
       print(body);
       final response = await client
-          .post('$baseUrl/uaa/v1/users/passwords', body: body, headers: {
+          .post(Uri.parse('$baseUrl/uaa/v1/users/passwords'), body: body, headers: {
         Headers.contentTypeHeader: Headers.jsonContentType,
         HttpHeaders.acceptLanguageHeader: 'en',
       });
@@ -49,7 +49,7 @@ class ForgotPasswordRemoteDataSourceImpl
 
   @override
   Future resetPassword(
-      {String phone, String secretCode, String newPassword}) async {
+      {String? phone, String? secretCode, String? newPassword}) async {
     try {
       print('vao day');
       final body = jsonEncode({
@@ -59,7 +59,7 @@ class ForgotPasswordRemoteDataSourceImpl
       });
       print(body);
       final response = await client.put (
-          '$baseUrl/uaa/v1/users/passwords/recovery',
+          Uri.parse('$baseUrl/uaa/v1/users/passwords/recovery'),
           body: body,
           headers: {
             Headers.contentTypeHeader: Headers.jsonContentType,

@@ -4,23 +4,23 @@ import 'package:citizen_app/features/common/widgets/layouts/appbar_base_widget.d
 import 'package:flutter/material.dart';
 
 class BaseLayoutWidget extends StatefulWidget {
-  final Widget bottomNavigationBar;
-  final FloatingActionButtonLocation floatingActionButtonLocation;
-  final Widget floatingActionButton;
+  final Widget? bottomNavigationBar;
+  final FloatingActionButtonLocation? floatingActionButtonLocation;
+  final Widget? floatingActionButton;
   final double borderRadiusContent;
-  final Widget body;
+  final Widget? body;
   final String title;
   final bool isShowLeading;
-  final Function onPop;
-  final Widget leading;
-  final List<Widget> actions;
-  final Widget tabBar;
+  final Function? onPop;
+  final Widget? leading;
+  final List<Widget>? actions;
+  final Widget? tabBar;
   final bool centerTitle;
   final bool isTitleHeaderWidget;
-  final Widget titleHeaderWidget;
+  final Widget? titleHeaderWidget;
   final double appBarHeight;
   final bool resizeToAvoidBottomInset;
-  final bool resizeToAvoidBottomPadding;
+  final bool? resizeToAvoidBottomPadding;
   final double marginBottom;
 
   BaseLayoutWidget({
@@ -28,18 +28,18 @@ class BaseLayoutWidget extends StatefulWidget {
     this.floatingActionButton,
     this.floatingActionButtonLocation,
     this.body,
-    this.borderRadiusContent: 20,
-    this.title: '',
-    this.isShowLeading: true,
+    this.borderRadiusContent = 20,
+    this.title = '',
+    this.isShowLeading = true,
     this.onPop,
     this.actions,
     this.leading,
     this.tabBar,
-    this.centerTitle,
-    this.isTitleHeaderWidget: false,
+    this.centerTitle = false,
+    this.isTitleHeaderWidget = false,
     this.titleHeaderWidget,
-    this.appBarHeight: 70,
-    this.resizeToAvoidBottomInset: true,
+    this.appBarHeight = 70,
+    this.resizeToAvoidBottomInset = true,
     this.resizeToAvoidBottomPadding,
     this.marginBottom = 0.0,
   });

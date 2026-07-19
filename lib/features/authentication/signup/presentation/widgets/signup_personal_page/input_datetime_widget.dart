@@ -1,14 +1,14 @@
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/validate.dart';
-import 'package:citizen_app/features/common/widgets/inputs/input_decorator_custom.dart';
+import 'package:citizen_app/features/common/widgets/inputs/c_input_decoration.dart';
 import 'package:citizen_app/features/common/widgets/inputs/text_form_field_custom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class InputDatetimeWidget extends StatefulWidget {
-  final String hintText;
-  final List<Validate> validates;
+  final String? hintText;
+  final List<Validate>? validates;
   final double scrollPadding;
   final TextEditingController controller;
 
@@ -16,7 +16,7 @@ class InputDatetimeWidget extends StatefulWidget {
       {this.hintText,
       this.validates,
       this.scrollPadding = 200.0,
-      this.controller});
+      required this.controller});
   @override
   _InputDatetimeWidgetState createState() => _InputDatetimeWidgetState();
 }
@@ -28,7 +28,7 @@ class _InputDatetimeWidgetState extends State<InputDatetimeWidget> {
   bool _isFocus = false;
 
   Future _selectDate(BuildContext context) async {
-    final DateTime picked = await showDatePicker(
+    final DateTime? picked = await showDatePicker(
       context: context,
       initialDate: _selectedDate,
       firstDate: DateTime(_selectedDate.year - 150),
@@ -71,9 +71,9 @@ class _InputDatetimeWidgetState extends State<InputDatetimeWidget> {
         controller: widget.controller,
         readOnly: true,
         focusNode: _focusNode,
-        validator: (String value) {
+        validator: (String? value) {
           if (widget.validates != null) {
-            for (var validate in widget.validates) {
+            for (var validate in widget.validates!) {
               if (validate.validate(value) != null) {
                 return validate.validate(value);
               }

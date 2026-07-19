@@ -10,7 +10,7 @@ abstract class OnInputSearchSubmitListener {
 }
 
 class InputSearchWidget extends StatefulWidget {
-  final State ctx;
+  final State? ctx;
 
   InputSearchWidget({this.ctx});
 
@@ -19,8 +19,8 @@ class InputSearchWidget extends StatefulWidget {
 }
 
 class _InputSearchWidgetState extends State<InputSearchWidget> {
-  TextEditingController _controller;
-  bool _isVisible;
+  late TextEditingController _controller;
+  bool _isVisible = false;
 
   @override
   void initState() {

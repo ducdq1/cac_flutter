@@ -6,8 +6,8 @@ import 'package:flutter/cupertino.dart';
 import 'failure_widget.dart';
 
 class NoDataFailureWidget extends StatelessWidget {
-  final String message;
-  final String text;
+  final String? message;
+  final String? text;
 
   const NoDataFailureWidget({Key? key, this.message, this.text})
       : super(key: key);

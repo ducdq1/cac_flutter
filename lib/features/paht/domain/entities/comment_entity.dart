@@ -1,12 +1,12 @@
 abstract class CommentEntity {
-  int parentId;
-  String issueReportId;
-  String updatedAt;
-  int userId;
-  String createdAt;
-  String phoneNumber;
-  int id;
-  String content;
+  int? parentId;
+  String? issueReportId;
+  String? updatedAt;
+  int? userId;
+  String? createdAt;
+  String? phoneNumber;
+  int? id;
+  String? content;
   List<CommentEntity> children = [];
 
   CommentEntity.fromJson(Map json) {

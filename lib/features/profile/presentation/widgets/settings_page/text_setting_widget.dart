@@ -4,9 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class TextSettingWidget extends StatefulWidget {
-  final String icon;
-  final String label;
-  final String value;
+  final String? icon;
+  final String? label;
+  final String? value;
 
   TextSettingWidget({this.icon, this.label, this.value});
   @override
@@ -24,12 +24,12 @@ class _TextSettingWidgetState extends State<TextSettingWidget> {
       child: Row(
         children: [
           SvgPicture.asset(
-            SVG_ASSETS_PATH + widget.icon,
+            SVG_ASSETS_PATH + (widget.icon ?? ''),
           ),
           SizedBox(width: 17),
           Expanded(
             child: Text(
-              widget.label,
+              widget.label ?? '',
               style: GoogleFonts.inter(
                 fontSize: FONT_MIDDLE,
                 fontWeight: FontWeight.normal,
@@ -38,7 +38,7 @@ class _TextSettingWidgetState extends State<TextSettingWidget> {
             ),
           ),
           Text(
-            widget.value,
+            widget.value ?? '',
             style: GoogleFonts.inter(
               fontSize: FONT_MIDDLE,
               fontWeight: FontWeight.bold,

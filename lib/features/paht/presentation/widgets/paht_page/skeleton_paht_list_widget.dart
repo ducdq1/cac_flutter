@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class SkeletonPahtWidget extends StatelessWidget {
-  final int itemCount;
+  final int? itemCount;
 
   const SkeletonPahtWidget({Key? key, this.itemCount=7}) : super(key: key);
 

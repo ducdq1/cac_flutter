@@ -19,10 +19,10 @@ const DESCRIPTION_COLOR = Color(0xff353739);
 
 class QuotationDetailItemWidget extends StatelessWidget {
   final QuotationDetailModel quotationDetailModel;
-  final Function onTap;
-  final bool isPersonal;
-  final Function onEdit;
-  final Function onDelete;
+  final Function? onTap;
+  final bool? isPersonal;
+  final Function? onEdit;
+  final Function? onDelete;
 
   QuotationDetailItemWidget(
       {required this.quotationDetailModel,
@@ -33,36 +33,33 @@ class QuotationDetailItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return !isPersonal
-        ? Slidable.builder(
-            actionPane: SlidableDrawerActionPane(),
-            actionExtentRatio: 0.25,
-            secondaryActionDelegate: SlideActionBuilderDelegate(
-                actionCount: 2,
-                builder: (context, index, animation, renderingMode) {
-                  if (index == 0) {
-                    return IconSlideAction(
-                      color: Color.fromRGBO(97, 120, 130, 0.2),
-                      iconWidget: SvgPicture.asset(
-                        SVG_ASSETS_PATH + 'icon_edit.svg',
-                        color: Color.fromRGBO(53, 55, 57, 0.8),
-                        height: 24,
-                        width: 24,
-                      ),
-                      onTap: onEdit,
-                    );
-                  } else {
-                    return IconSlideAction(
-                      color: Color.fromRGBO(221, 48, 48, 0.9),
-                      onTap: onDelete,
-                      iconWidget: SvgPicture.asset(
-                        SVG_ASSETS_PATH + 'icon_recycle_bin.svg',
-                        height: 28,
-                        width: 23,
-                      ),
-                    );
-                  }
-                }),
+    return !(isPersonal ?? false)
+        ? Slidable(
+            endActionPane: ActionPane(
+              motion: const DrawerMotion(),
+              extentRatio: 0.5,
+              children: [
+                CustomSlidableAction(
+                  backgroundColor: Color.fromRGBO(97, 120, 130, 0.2),
+                  onPressed: (_) => onEdit?.call(),
+                  child: SvgPicture.asset(
+                    SVG_ASSETS_PATH + 'icon_edit.svg',
+                    color: Color.fromRGBO(53, 55, 57, 0.8),
+                    height: 24,
+                    width: 24,
+                  ),
+                ),
+                CustomSlidableAction(
+                  backgroundColor: Color.fromRGBO(221, 48, 48, 0.9),
+                  onPressed: (_) => onDelete?.call(),
+                  child: SvgPicture.asset(
+                    SVG_ASSETS_PATH + 'icon_recycle_bin.svg',
+                    height: 28,
+                    width: 23,
+                  ),
+                ),
+              ],
+            ),
             child: _itemWidget(context),
           )
         : _itemWidget(context);
@@ -72,7 +69,7 @@ class QuotationDetailItemWidget extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => onTap(),
+        onTap: () => onTap?.call(),
         child: Column(
           children: [
             Container(
@@ -116,9 +113,7 @@ class QuotationDetailItemWidget extends StatelessWidget {
                             ),
                             Expanded(
                               child: Text(
-                                quotationDetailModel.productName == null
-                                    ? ''
-                                    : quotationDetailModel.productName,
+                                quotationDetailModel.productName ?? '',
                                 style: GoogleFonts.inter(
                                     color: DESCRIPTION_COLOR,
                                     fontSize: FONT_SMALL,
@@ -146,9 +141,7 @@ class QuotationDetailItemWidget extends StatelessWidget {
                               ),
                               Expanded(
                                   child: Text(
-                                quotationDetailModel.productCode == null
-                                    ? ''
-                                    : quotationDetailModel.productCode,
+                                quotationDetailModel.productCode ?? '',
                                 style: GoogleFonts.inter(
                                     color: DESCRIPTION_COLOR,
                                     fontSize: FONT_SMALL,
@@ -232,8 +225,8 @@ class QuotationDetailItemWidget extends StatelessWidget {
                             child: CachedNetworkImage(
                               fit: BoxFit.cover,
                               imageUrl: '$baseUrl' +
-                                  quotationDetailModel.image.path +
-                                  quotationDetailModel.image.name,
+                                  (quotationDetailModel.image?.path ?? '') +
+                                  (quotationDetailModel.image?.name ?? ''),
                               placeholder: (context, url) =>
                                   new CircularProgressIndicator(
                                       strokeWidth: 2.0),

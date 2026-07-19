@@ -19,13 +19,13 @@ class SignUpPersonalPage extends StatefulWidget {
 }
 
 class _SignUpPersonalPageState extends State<SignUpPersonalPage> {
-  static GlobalKey _formKey;
-  TextEditingController _usernameController;
-  TextEditingController _identityNoController;
-  TextEditingController _emailController;
-  TextEditingController _genderController;
-  TextEditingController _dobController;
-  FocusNode _focusNodeError;
+  static GlobalKey<FormState>? _formKey;
+  late TextEditingController _usernameController;
+  late TextEditingController _identityNoController;
+  late TextEditingController _emailController;
+  late TextEditingController _genderController;
+  late TextEditingController _dobController;
+  FocusNode? _focusNodeError;
 
   void _focusError(FocusNode focusNode) {
     if (_focusNodeError == null) _focusNodeError = focusNode;

@@ -17,7 +17,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/gestures.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 
 import 'bloc/active_account_bloc.dart';
 import 'bloc/active_account_event.dart';
@@ -30,9 +30,9 @@ class ActiveAccountOtpPage extends StatefulWidget {
 
 class _ActiveAccountOtpPageState extends State<ActiveAccountOtpPage>
     implements OnButtonClickListener {
-  FocusNode _focusNode;
-  GlobalKey<FormState> _formKey;
-  TextEditingController _controller;
+  late FocusNode _focusNode;
+  late GlobalKey<FormState> _formKey;
+  late TextEditingController _controller;
 
   @override
   void initState() {
@@ -64,7 +64,7 @@ class _ActiveAccountOtpPageState extends State<ActiveAccountOtpPage>
             print(state.message);
             Navigator.pop(context);
             Fluttertoast.showToast(
-              msg: state.message,
+              msg: state.message ?? '',
               toastLength: Toast.LENGTH_SHORT,
               gravity: ToastGravity.BOTTOM,
               timeInSecForIosWeb: 1,
@@ -198,7 +198,7 @@ class _ActiveAccountOtpPageState extends State<ActiveAccountOtpPage>
       Navigator.of(context)
           .pushNamedAndRemoveUntil(ROUTER_SIGNIN, (route) => false);
     } else {
-      if (_formKey.currentState.validate()) {
+      if (_formKey.currentState?.validate() ?? false) {
         final auth =
             (BlocProvider.of<AuthBloc>(context).state as AuthenticatedState)
                 .auth;

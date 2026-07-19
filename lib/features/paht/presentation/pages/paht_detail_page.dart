@@ -28,24 +28,24 @@ class PahtDetailPage extends StatefulWidget {
 }
 
 class SearchProductParam extends Equatable {
-  final int productId;
-  final String productCode;
-  final String productName;
-  final String userName;
-  final int userType;
-  final int limit;
-  final int offset;
-  final int type;
+  final int? productId;
+  final String? productCode;
+  final String? productName;
+  final String? userName;
+  final int? userType;
+  final int? limit;
+  final int? offset;
+  final int? type;
   final bool isAgent;
-  final String code;
-  final int searchType;
-  final bool isGetPromotionProduct;
+  final String? code;
+  final int? searchType;
+  final bool? isGetPromotionProduct;
   final bool isViewTonKho;
   SearchProductParam({this.productCode, this.productName, this.userName,this.limit, this.offset, this.type = null,this.isAgent = false,this.code,this.searchType,this.productId,this.isGetPromotionProduct,this.userType,this.isViewTonKho = false});
 
   @override
   // TODO: implement props
-  List<Object> get props => throw UnimplementedError();
+  List<Object?> get props => throw UnimplementedError();
 
   Map<String, dynamic> toJson() {
     return {
@@ -68,14 +68,14 @@ class SearchProductParam extends Equatable {
 
 class _PahtDetailPageState extends State<PahtDetailPage>
     with TickerProviderStateMixin {
-  TabController _controller;
+  late TabController _controller;
   final tabs = [trans(TITLE_INFORMATION_SCREEN), trans(LABEL_MEDIA_PAHT)];
-  int _index;
-  PahtDetailArgument arg;
-  String productCode;
-  int productId;
-  ProductModel productModel;
-  TonKhoModel tonKhoModel;
+  late int _index;
+  late PahtDetailArgument arg;
+  late String productCode;
+  late int productId;
+  late ProductModel productModel;
+  late TonKhoModel tonKhoModel;
   bool firstLoad = true;
 
   @override
@@ -96,9 +96,9 @@ class _PahtDetailPageState extends State<PahtDetailPage>
   Widget build(BuildContext context) {
     if(firstLoad){
       firstLoad = false;
-      arg = ModalRoute.of(context).settings.arguments as PahtDetailArgument;
-      productCode = arg.productCode;
-      productId = arg.productId;
+      arg = ModalRoute.of(context)!.settings.arguments as PahtDetailArgument;
+      productCode = arg.productCode ?? '';
+      productId = arg.productId ?? 0;
       BlocProvider.of<DetailedPahtBloc>(context).add(
         DetailedPahtFetching(pahtId: productCode,productId: arg.productId),
       );
@@ -118,10 +118,10 @@ class _PahtDetailPageState extends State<PahtDetailPage>
           }, builder: (context, state) {
             child:
             if (state is DetailedPahtSuccess) {
-              if (state.searchProductModel.lstProduct != null &&
-                  state.searchProductModel.lstProduct.isNotEmpty) {
-                productModel = state.searchProductModel.lstProduct[0];
-                tonKhoModel = state.searchProductModel.tonKhoModel;
+              if (state.searchProductModel!.lstProduct != null &&
+                  state.searchProductModel!.lstProduct!.isNotEmpty) {
+                productModel = state.searchProductModel!.lstProduct![0];
+                tonKhoModel = state.searchProductModel!.tonKhoModel!;
 
                 return GestureDetector(
                   onTap: () {

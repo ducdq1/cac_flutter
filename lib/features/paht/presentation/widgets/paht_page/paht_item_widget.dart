@@ -14,11 +14,11 @@ const DESCRIPTION_COLOR = Color(0xff353739);
 
 class PAHTITemWidget extends StatelessWidget {
   final PahtModel pahtModel;
-  final Function onTap;
-  final bool isPersonal;
-  final Function onEdit;
-  final Function onDelete;
-  final bool isSaled;
+  final Function? onTap;
+  final bool? isPersonal;
+  final Function? onEdit;
+  final Function? onDelete;
+  final bool? isSaled;
 
   PAHTITemWidget(
       {required this.pahtModel,
@@ -30,36 +30,33 @@ class PAHTITemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return !isPersonal
-        ? Slidable.builder(
-            actionPane: SlidableDrawerActionPane(),
-            actionExtentRatio: 0.25,
-            secondaryActionDelegate: SlideActionBuilderDelegate(
-                actionCount: 2,
-                builder: (context, index, animation, renderingMode) {
-                  if (index == 0) {
-                    return IconSlideAction(
-                      color: Color.fromRGBO(97, 120, 130, 0.2),
-                      iconWidget: SvgPicture.asset(
-                        SVG_ASSETS_PATH + 'icon_edit.svg',
-                        color: Color.fromRGBO(53, 55, 57, 0.8),
-                        height: 24,
-                        width: 24,
-                      ),
-                      onTap: onEdit,
-                    );
-                  } else {
-                    return IconSlideAction(
-                      color: Color.fromRGBO(221, 48, 48, 0.9),
-                      onTap: onDelete,
-                      iconWidget: SvgPicture.asset(
-                        SVG_ASSETS_PATH + 'icon_recycle_bin.svg',
-                        height: 28,
-                        width: 23,
-                      ),
-                    );
-                  }
-                }),
+    return !(isPersonal ?? false)
+        ? Slidable(
+            endActionPane: ActionPane(
+              motion: const DrawerMotion(),
+              extentRatio: 0.5,
+              children: [
+                CustomSlidableAction(
+                  backgroundColor: Color.fromRGBO(97, 120, 130, 0.2),
+                  onPressed: (_) => onEdit?.call(),
+                  child: SvgPicture.asset(
+                    SVG_ASSETS_PATH + 'icon_edit.svg',
+                    color: Color.fromRGBO(53, 55, 57, 0.8),
+                    height: 24,
+                    width: 24,
+                  ),
+                ),
+                CustomSlidableAction(
+                  backgroundColor: Color.fromRGBO(221, 48, 48, 0.9),
+                  onPressed: (_) => onDelete?.call(),
+                  child: SvgPicture.asset(
+                    SVG_ASSETS_PATH + 'icon_recycle_bin.svg',
+                    height: 28,
+                    width: 23,
+                  ),
+                ),
+              ],
+            ),
             child: _itemWidget(context),
           )
         : _itemWidget(context);
@@ -73,7 +70,7 @@ class PAHTITemWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
       ),
       child: InkWell(
-        onTap: () => onTap(),
+        onTap: () => onTap?.call(),
         child: Column(
           children: [
             Container(
@@ -125,8 +122,7 @@ class PAHTITemWidget extends StatelessWidget {
                                             ),
                                             Text(
                                               'Đã bán: ' +
-                                                  handleTime(
-                                                      pahtModel.saledDate),
+                                                  handleTime(pahtModel.saledDate!),
                                               overflow: TextOverflow.ellipsis,
                                               style: GoogleFonts.inter(
                                                   fontSize: FONT_SMALL,
@@ -146,9 +142,7 @@ class PAHTITemWidget extends StatelessWidget {
                                       width: 5,
                                     ),
                                     Text(
-                                      pahtModel.quotationNumber == null
-                                          ? ''
-                                          : pahtModel.quotationNumber,
+                                      pahtModel.quotationNumber ?? '',
                                       style: GoogleFonts.inter(
                                         fontSize: FONT_SMALL,
                                         color: Color(0xff0F8E70),
@@ -175,9 +169,7 @@ class PAHTITemWidget extends StatelessWidget {
                             ),
                             Expanded(
                               child: Text(
-                                pahtModel.cusName == null
-                                    ? ''
-                                    : pahtModel.cusName,
+                                pahtModel.cusName ?? '',
                                 style: GoogleFonts.inter(
                                   fontSize: FONT_MIDDLE,
                                   color: PRIMARY_TEXT_COLOR,
@@ -204,9 +196,7 @@ class PAHTITemWidget extends StatelessWidget {
                               ),
                               Expanded(
                                 child: Text(
-                                  pahtModel.cusAddress == null
-                                      ? ''
-                                      : pahtModel.cusAddress,
+                                  pahtModel.cusAddress ?? '',
                                   style: GoogleFonts.inter(
                                       color: DESCRIPTION_COLOR,
                                       fontSize: FONT_MIDDLE,
@@ -219,7 +209,7 @@ class PAHTITemWidget extends StatelessWidget {
                             ],
                           ),
                         ),
-                        pahtModel.cusPhone == null || pahtModel.cusPhone.isEmpty
+                        (pahtModel.cusPhone ?? "").isEmpty
                             ? SizedBox()
                             : Padding(
                                 padding: const EdgeInsets.only(bottom: 10),
@@ -234,9 +224,7 @@ class PAHTITemWidget extends StatelessWidget {
                                       width: 5,
                                     ),
                                     Text(
-                                        pahtModel.cusPhone == null
-                                            ? ''
-                                            : pahtModel.cusPhone,
+                                        pahtModel.cusPhone ?? '',
                                         style: GoogleFonts.inter(
                                           color: DESCRIPTION_COLOR,
                                           fontSize: FONT_MIDDLE,
@@ -260,13 +248,13 @@ class PAHTITemWidget extends StatelessWidget {
                                   text: TextSpan(
                                 children: <TextSpan>[
                                   TextSpan(
-                                      text: handleTime(pahtModel.modifyDate),
+                                      text: handleTime(pahtModel.modifyDate!),
                                       style: GoogleFonts.inter(
                                         color: DESCRIPTION_COLOR,
                                         fontSize: FONT_MIDDLE,
                                       )),
                                   TextSpan(
-                                      text: '  -  '+ pahtModel.createUserCode.toUpperCase(),
+                                      text: '  -  '+ (pahtModel.createUserCode ?? '').toUpperCase(),
                                       style: GoogleFonts.inter(
                                         color: Colors.blue,
                                         fontSize: FONT_MIDDLE,
@@ -280,24 +268,24 @@ class PAHTITemWidget extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 pahtModel.isInvalid != null &&
-                                        pahtModel.isInvalid
+                                        (pahtModel.isInvalid ?? false)
                                     ? SvgPicture.asset(
                                         SVG_ASSETS_PATH + 'icon_denied.svg')
                                     : SvgPicture.asset(
-                                        getIcon(pahtModel.status)),
+                                        getIcon(pahtModel.status ?? 0)),
                                 SizedBox(width: 5),
                                 Text(
                                   pahtModel.isInvalid != null &&
-                                          pahtModel.isInvalid
+                                          (pahtModel.isInvalid ?? false)
                                       ? 'Hủy báo giá'
-                                      : getStatus(pahtModel.status),
+                                      : getStatus(pahtModel.status ?? 0),
                                   overflow: TextOverflow.ellipsis,
                                   style: GoogleFonts.inter(
                                       fontSize: FONT_SMALL,
                                       color: pahtModel.isInvalid != null &&
-                                              pahtModel.isInvalid
+                                              (pahtModel.isInvalid ?? false)
                                           ? Colors.red
-                                          : getColor(pahtModel.status)),
+                                          : getColor(pahtModel.status ?? 0)),
                                 )
                               ],
                             )
@@ -312,13 +300,13 @@ class PAHTITemWidget extends StatelessWidget {
                             children: [
                               Text('NV BG: ',
                                   style: GoogleFonts.inter(
-                                      color:  getColor(pahtModel.status),
+                                      color:  getColor(pahtModel.status ?? 0),
                                       fontSize: FONT_SMALL,
                                       fontWeight: FontWeight.bold)),
                                 Text(
-                                    pahtModel.quotationUserName != null ? pahtModel.quotationUserName.toUpperCase() : "" ,
+                                    pahtModel.quotationUserName != null ? pahtModel.quotationUserName!.toUpperCase() : "" ,
                                     style: GoogleFonts.inter(
-                                      color:  getColor(pahtModel.status),
+                                      color:  getColor(pahtModel.status ?? 0),
                                       fontSize: FONT_SMALL,
                                     )),
                             ],
@@ -350,9 +338,7 @@ class PAHTITemWidget extends StatelessWidget {
                                                   fontWeight: FontWeight.bold)),
                                           Expanded(
                                             child: Text(
-                                                pahtModel.note == null
-                                                    ? ''
-                                                    : pahtModel.note,
+                                                pahtModel.note ?? '',
                                                 style: GoogleFonts.inter(
                                                   color: Colors.red,
                                                   fontSize: FONT_MIDDLE,

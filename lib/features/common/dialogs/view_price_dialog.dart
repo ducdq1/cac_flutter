@@ -5,13 +5,13 @@ import 'package:citizen_app/features/paht/data/models/paht_model.dart';
 
 import 'package:citizen_app/features/paht/data/models/product_model.dart';
 Future showViewPriceDialog({
-  BuildContext context,
-  String giaBan,
-  String ngayCapNhat,
-  String giaNhap,
-  Icon icon,
-  Function onSubmit,
-  ProductModel model
+  required BuildContext context,
+  String? giaBan,
+  String? ngayCapNhat,
+  String? giaNhap,
+  Icon? icon,
+  Function? onSubmit,
+  ProductModel? model
 }) async {
   return await showDialog(
     context: context,

@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 abstract class OtpDataSource {
-  Future<AuthEntity> auth({String otpCode, String phone});
-  Future<String> otp({String phone});
+  Future<AuthEntity> auth({String? otpCode, String? phone});
+  Future<String> otp({String? phone});
 }
 
 class OtpDataSourceImpl implements OtpDataSource {
@@ -18,12 +18,12 @@ class OtpDataSourceImpl implements OtpDataSource {
   OtpDataSourceImpl({required this.client, required this.networkRequest});
 
   @override
-  Future<String> otp({String phone}) async {
+  Future<String> otp({String? phone}) async {
     final body = jsonEncode({"osType": "MB", "phone": phone});
 
     try {
       final response = await client.post(
-        '$baseUrl/uaa/v1/users/login-phone',
+        Uri.parse('$baseUrl/uaa/v1/users/login-phone'),
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'Accept-Language': 'en',
@@ -46,26 +46,26 @@ class OtpDataSourceImpl implements OtpDataSource {
 
   @override
   Future<AuthEntity> auth(
-      {required String otpCode, required String phone}) async {
-    Map data;
+      {String? otpCode, String? phone}) async {
+    Map? data;
     try {
       final response = await client.post(
-        '$baseUrl/uaa/v1/users/login-phone-otp',
+        Uri.parse('$baseUrl/uaa/v1/users/login-phone-otp'),
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'Accept-Language': 'en',
         },
         body: jsonEncode(
-          <String, String>{"phone": phone, "otp": otpCode, "osType": "MB"},
+          <String, String?>{"phone": phone, "otp": otpCode, "osType": "MB"},
         ),
       );
       print('$baseUrl/uaa/v1/users/login-phone-otp');
       print(jsonEncode(
-        <String, String>{"phone": phone, "otp": otpCode, "osType": "MB"},
+        <String, String?>{"phone": phone, "otp": otpCode, "osType": "MB"},
       ));
       data = jsonDecode(utf8.decode(response.bodyBytes));
       print(data);
-      print(data['data']['accessToken']);
+      print(data!['data']['accessToken']);
       if (response.statusCode == 200) {
         final json = data['data'];
         return AuthModel.fromJson(json);
@@ -73,7 +73,7 @@ class OtpDataSourceImpl implements OtpDataSource {
         throw Exception(data['message']);
       }
     } catch (error) {
-      throw Exception(data['message']);
+      throw Exception(data?['message']);
     }
   }
 }

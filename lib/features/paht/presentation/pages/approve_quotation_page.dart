@@ -45,35 +45,35 @@ class ApproveQuotationPage extends StatefulWidget {
 class _ApproveQuotationPageState extends State<ApproveQuotationPage>
     with SingleTickerProviderStateMixin
     implements OnButtonClickListener {
-  int currentAlbumIndex;
+  late int currentAlbumIndex;
   dynamic listMediaFromIOS;
   List<BusinessHourEntity> BUSINESS_HOUR = [];
   bool isAddedBusinessHour = false;
-  TextEditingController _poiNameController;
-  TextEditingController _phoneNumberController;
-  TextEditingController _addressController;
-  TextEditingController expireDateController;
-  TextEditingController saledDateController;
-  FocusNode _contentFocusNode;
-  FocusNode _focusNodeError;
-  GlobalKey<FormState> _formKey;
-  ScrollController scrollController;
-  FocusNode _poiNameFocusNode;
-  FocusNode _addressFocusNode;
-  FocusNode _phoneNumberFocusNode;
-  FocusNode _webFocusNode;
-  ScrollController parentScrollController;
-  PahtModel pahtModel;
+  late TextEditingController _poiNameController;
+  late TextEditingController _phoneNumberController;
+  late TextEditingController _addressController;
+  late TextEditingController expireDateController;
+  late TextEditingController saledDateController;
+  late FocusNode _contentFocusNode;
+  late FocusNode _focusNodeError;
+  late GlobalKey<FormState> _formKey;
+  late ScrollController scrollController;
+  late FocusNode _poiNameFocusNode;
+  late FocusNode _addressFocusNode;
+  late FocusNode _phoneNumberFocusNode;
+  late FocusNode _webFocusNode;
+  late ScrollController parentScrollController;
+  late PahtModel pahtModel;
   bool isSubmited = false;
 
   //List<Asset> images = List<Asset>();
   String _error = 'No Error Dectected';
   List<QuotationDetailModel> listQuotationDetailModel = [];
   final prefs = singleton<SharedPreferences>();
-  int imageIdSelected;
+  late int imageIdSelected;
   bool isPreview = false;
-  AnimationController _controller;
-  Animation<double> _animation;
+  late AnimationController _controller;
+  late Animation<double> _animation;
 
   bool _isKhachHangLe = true;
   bool _isUpdateAble = true;
@@ -86,7 +86,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
     'longitude': null
   };
 
-  UpdatePahtArgument args;
+  late UpdatePahtArgument args;
 
   initValue(args) async {
     if (args != null && args.pahtModel != null) {
@@ -94,15 +94,15 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
       isSaled = args.isSaled;
       _isUpdateAble = args.isUpdateAble;
       if (pahtModel.cusName != null) {
-        _poiNameController.text = pahtModel.cusName;
+        _poiNameController.text = pahtModel.cusName ?? '';
       }
 
       if (pahtModel.cusAddress != null) {
-        _addressController.text = pahtModel.cusAddress;
+        _addressController.text = pahtModel.cusAddress ?? '';
       }
 
       if (pahtModel.cusPhone != null) {
-        _phoneNumberController.text = pahtModel.cusPhone;
+        _phoneNumberController.text = pahtModel.cusPhone ?? '';
       }
 
       if (pahtModel.type != null) {
@@ -110,7 +110,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
       }
 
       if(pahtModel.saledDate !=null){
-        String saledDate =  DateFormat("dd/MM/yyyy").format(DateTime.parse(pahtModel.saledDate));
+        String saledDate =  DateFormat("dd/MM/yyyy").format(DateTime.parse(pahtModel.saledDate!));
         saledDateController.text =  saledDate;
 
       }
@@ -127,7 +127,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
       duration: const Duration(milliseconds: 700),
       vsync: this,
     );
-    final Animation curve = CurvedAnimation(
+    final Animation<double> curve = CurvedAnimation(
       parent: _controller,
       curve: Curves.fastOutSlowIn,
     );
@@ -147,7 +147,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
     scrollController = new ScrollController();
     Future.delayed(Duration.zero, () {
       setState(() {
-        args = ModalRoute.of(context).settings.arguments as UpdatePahtArgument;
+        args = ModalRoute.of(context)!.settings.arguments as UpdatePahtArgument;
       });
       initValue(args);
     });
@@ -170,13 +170,13 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
             ? 'Báo giá'
             : _isUpdateAble
                 ? 'Báo giá'
-                : 'Chi tiết báo giá ' + (pahtModel !=null && pahtModel.quotationNumber!=null ? pahtModel.quotationNumber : ''),
+                : 'Chi tiết báo giá ' + (pahtModel.quotationNumber ?? ''),
         centerTitle: true,
         body: BlocConsumer<CreateIssueBloc, CreateIssueState>(
           listener: (_, state) {
             if (state is GetListQuotationDetailSuccess) {
               setState(() {
-                listQuotationDetailModel = state.listQuotationDetailModel;
+                listQuotationDetailModel = state.listQuotationDetailModel ?? [];
               });
             }
 
@@ -185,8 +185,8 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
               Navigator.of(context, rootNavigator: true).pop('dialog');
 
               if (state.fileName != null &&
-                  state.fileName.isNotEmpty &&
-                  state.fileName.contains(".pdf")) {
+                  (state.fileName ?? "").isNotEmpty &&
+                  (state.fileName ?? "").contains(".pdf")) {
                 if (!isPreview) {
                   isSubmited = true;
                   setState(() {
@@ -204,7 +204,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
                   MaterialPageRoute(
                       builder: (context) => WebViewPage(
                           title: 'Chi tiết báo giá',
-                          link: '$baseUrl' + 'bao_gia/' + state.fileName,model: pahtModel,)),
+                          link: '$baseUrl' + 'bao_gia/' + (state.fileName ?? ''),model: pahtModel,)),
                 );
               }
             }
@@ -331,7 +331,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
             ),
             Expanded(
               child: Text(
-                pahtModel == null ? "" : pahtModel.cusName,
+                pahtModel.cusName ?? "",
                 style: GoogleFonts.inter(
                   color: DESCRIPTION_COLOR,
                   fontSize: FONT_MIDDLE,
@@ -365,7 +365,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
             ),
             Expanded(
               child: Text(
-                pahtModel == null ? "" : pahtModel.cusAddress,
+                pahtModel.cusAddress ?? "",
                 style: GoogleFonts.inter(
                   color: DESCRIPTION_COLOR,
                   fontSize: FONT_MIDDLE,
@@ -399,9 +399,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
             ),
             Expanded(
               child: Text(
-                pahtModel == null || pahtModel.cusPhone == null
-                    ? ""
-                    : pahtModel.cusPhone,
+                pahtModel.cusPhone ?? "",
                 style: GoogleFonts.inter(
                   color: DESCRIPTION_COLOR,
                   fontSize: FONT_MIDDLE,
@@ -491,7 +489,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
                 },
                 onEdit: () {
                   gotoDetailProductPage(
-                      listQuotationDetailModel[index].productCode,
+                      (listQuotationDetailModel[index].productCode ?? ''),
                       listQuotationDetailModel[index]);
                 },
                 isPersonal: false,
@@ -545,7 +543,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
       padding: const EdgeInsets.all(0),
       child: Column(
         children: [
-          pahtModel.saledDate !=null && pahtModel.saledDate.isNotEmpty ? InputDatetimeWidget(
+          pahtModel.saledDate != null && pahtModel.saledDate!.isNotEmpty ? InputDatetimeWidget(
             scrollPadding: 200,
             hintText: 'Ngày bán hàng',
             controller: saledDateController,
@@ -581,7 +579,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
           children: [
             Expanded(
               child: Container(
-                child: FlatButton(
+                child: TextButton(
                     // here toggle the bool value so that when you click
                     // on the whole item, it will reflect changes in Checkbox
                     onPressed: () => setState(() {}),
@@ -604,7 +602,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
             ),
             Expanded(
               child: Container(
-                child: FlatButton(
+                child: TextButton(
                     // here toggle the bool value so that when you click
                     // on the whole item, it will reflect changes in Checkbox
                     onPressed: () => setState(() {}),
@@ -664,7 +662,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
         if (listQuotationDetailModel[i].price == null) {
           Fluttertoast.showToast(
               msg: "Bạn chưa nhập giá cho sản phẩm: " +
-                  listQuotationDetailModel[i].productCode);
+                  (listQuotationDetailModel[i].productCode ?? ''));
           return;
         }
       }
@@ -676,7 +674,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
 
       String expiredDate = expireDateController.text;
 
-      if (_formKey.currentState.validate()) {
+      if (_formKey.currentState?.validate() ?? false) {
         if (!isPreview) {
           showDialog(
             context: context,
@@ -714,7 +712,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
     }
 
     if (id == 'view_pdf_btn') {
-      if (pahtModel.fileName == null || pahtModel.fileName.isEmpty) {
+      if ((pahtModel.fileName ?? '').isEmpty) {
         Fluttertoast.showToast(msg: 'Không có file báo giá để xem');
         return;
       }
@@ -723,7 +721,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
         MaterialPageRoute(
             builder: (context) => WebViewPage(
                 title: 'Bảng báo giá',
-                link: '$baseUrl' + 'bao_gia/' + pahtModel.fileName,model:  pahtModel,)),
+                link: '$baseUrl' + 'bao_gia/' + (pahtModel.fileName ?? ''),model:  pahtModel,)),
       );
     }
   }
@@ -744,7 +742,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
                 {
                   setState(() {
                     if (value is QuotationDetailModel) {
-                      QuotationDetailModel exist = null;
+                      QuotationDetailModel? exist;
                       int indexExist = -1;
                       for (int i = 0;
                           i < listQuotationDetailModel.length;
@@ -767,11 +765,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
 }
 
 Future<bool> _checkPermission() async {
-  final permissionStorageGroup =
-      Platform.isIOS ? PermissionGroup.photos : PermissionGroup.storage;
-  Map<PermissionGroup, PermissionStatus> res =
-      await PermissionHandler().requestPermissions([
-    permissionStorageGroup,
-  ]);
-  return res[permissionStorageGroup] == PermissionStatus.granted;
+  final permission = Platform.isIOS ? Permission.photos : Permission.storage;
+  final status = await permission.request();
+  return status.isGranted;
 }

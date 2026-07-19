@@ -44,15 +44,15 @@ import '../../../../../../injection_container.dart';
 
 class ReportWidget extends StatelessWidget {
   final ProductModel productModel;
-  final TonKhoModel tonKhoModel;
+  final TonKhoModel? tonKhoModel;
   final pref = singleton<SharedPreferences>();
-  final bool isViewTonKho;
+  final bool? isViewTonKho;
 
-  ReportWidget({this.productModel, this.tonKhoModel, this.isViewTonKho = true});
+  ReportWidget({required this.productModel, this.tonKhoModel, this.isViewTonKho = true});
 
   @override
   Widget build(BuildContext context) {
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
     return Container(
       height: MediaQuery.of(context).size.height,
       decoration: BoxDecoration(
@@ -104,7 +104,7 @@ class ReportWidget extends StatelessWidget {
                       )),
                   SizedBox(height: 10),
                   Text(
-                    productModel == null ? "" : productModel.productName,
+                    productModel.productName ?? "",
                     style: GoogleFonts.inter(
                       fontSize: FONT_MIDDLE,
                       color: Colors.amber.shade900,
@@ -136,7 +136,7 @@ class ReportWidget extends StatelessWidget {
                         )),
                     SizedBox(height: 10),
                     Text(
-                      productModel == null ? "" : productModel.productCode,
+                      productModel.productCode ?? "",
                       style: GoogleFonts.inter(
                         fontSize: FONT_MIDDLE,
                         color: Colors.amber.shade900,
@@ -171,21 +171,21 @@ class ReportWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 10),
                     productModel.salePrice != null &&
-                            productModel.salePrice.isNotEmpty
+                            productModel.salePrice!.isNotEmpty
                         ? Text(
                             productModel.salePrice ?? 'Chưa có giá bán',
                             style: GoogleFonts.inter(
                               fontSize: productModel.priceBLKM != null &&
-                                      productModel.priceBLKM.isNotEmpty
+                                      productModel.priceBLKM!.isNotEmpty
                                   ? FONT_SMALL
                                   : FONT_MIDDLE,
                               color: productModel.priceBLKM != null &&
-                                      productModel.priceBLKM.isNotEmpty
+                                      productModel.priceBLKM!.isNotEmpty
                                   ? Colors.grey
                                   : Colors.amber.shade900,
                               fontWeight: FontWeight.w600,
                               textStyle: productModel.priceBLKM != null &&
-                                      productModel.priceBLKM.isNotEmpty
+                                      productModel.priceBLKM!.isNotEmpty
                                   ? TextStyle(
                                       decoration: TextDecoration.lineThrough)
                                   : null,
@@ -193,7 +193,7 @@ class ReportWidget extends StatelessWidget {
                           )
                         : SizedBox(),
                     productModel.priceBLKM != null &&
-                            productModel.priceBLKM.isNotEmpty
+                            productModel.priceBLKM!.isNotEmpty
                         ? Text(
                             productModel.priceBLKM ?? 'Chưa có giá bán',
                             style: GoogleFonts.inter(
@@ -206,7 +206,7 @@ class ReportWidget extends StatelessWidget {
                   ]))),
             ],
           ),
-          isViewTonKho
+          (isViewTonKho ?? false)
               ? Padding(
                   padding: const EdgeInsets.only(top: 18),
                   child: Row(
@@ -234,9 +234,9 @@ class ReportWidget extends StatelessWidget {
                                 SizedBox(height: 10),
                                 Text(
                                   tonKhoModel == null ||
-                                          tonKhoModel.so_luong == null
+                                          tonKhoModel?.so_luong == null
                                       ? "Không có thông tin"
-                                      : tonKhoModel.so_luong.toString(),
+                                      : (tonKhoModel?.so_luong?.toString() ?? ""),
                                   style: GoogleFonts.inter(
                                     color: Colors.amber.shade900,
                                     fontSize: FONT_MIDDLE,
@@ -256,10 +256,12 @@ class ReportWidget extends StatelessWidget {
                 child: Container(
                     width: 150,
                     padding: const EdgeInsets.only(bottom: 5.0),
-                    child: RaisedButton(
-                        color: PRIMARY_COLOR,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(36),
+                    child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: PRIMARY_COLOR,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(36),
+                          ),
                         ),
                         onPressed: () {
                           showViewFeatureProductDialog(
@@ -283,10 +285,12 @@ class ReportWidget extends StatelessWidget {
                       child: Container(
                           width: 150,
                           padding: const EdgeInsets.only(bottom: 5.0, left: 7),
-                          child: RaisedButton(
-                              color: PRIMARY_COLOR,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(36),
+                          child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: PRIMARY_COLOR,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(36),
+                                ),
                               ),
                               onPressed: () {
                                 showViewPriceDialog(
@@ -347,7 +351,7 @@ class ReportWidget extends StatelessWidget {
                 padding: EdgeInsets.all(5),
                 //width: ,
                 width: MediaQuery.of(context).size.width,
-                child: productModel.images.isNotEmpty
+                child: (productModel.images ?? []).isNotEmpty
                     ? GridView.count(
                         // shrinkWrap: true,
                         // physics: NeverScrollableScrollPhysics(),
@@ -356,7 +360,7 @@ class ReportWidget extends StatelessWidget {
                         padding: const EdgeInsets.all(4.0),
                         mainAxisSpacing: 4.0,
                         crossAxisSpacing: 4.0,
-                        children: _getTiles(productModel.images, context))
+                        children: _getTiles((productModel.images ?? <ImageEntity>[]).cast<ImageModel>(), context))
                     : Text("Không có hình ảnh",
                         style: GoogleFonts.inter(
                           fontSize: FONT_EX_MIDDLE,
@@ -387,12 +391,12 @@ class ReportWidget extends StatelessWidget {
                   //FadeInImage.memoryNetwork(placeholder: AssetImage('sdsadas'), image: '$baseUrl' + url),
                   InkWell(
                 onTap: () async {
-                  if (isVideoFile(imageModel.name)) {
+                  if (isVideoFile(imageModel.name ?? '')) {
                     await Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (_) => VideoPlayerPage(
-                          url: Uri.encodeFull('$baseUrl' + imageModel.path + imageModel.name)
+                          url: Uri.encodeFull('$baseUrl' + (imageModel.path ?? '') + (imageModel.name ?? ''))
                           
                           //'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'
                         ),
@@ -403,7 +407,7 @@ class ReportWidget extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (_) => MediaPresenterPage(
-                          urls: productModel.images,
+                          urls: (productModel.images ?? <ImageEntity>[]).cast<ImageModel>(),
                           initialIndex: i,
                         ),
                       ),
@@ -415,7 +419,7 @@ class ReportWidget extends StatelessWidget {
                     );
                   }
                 },
-                child: isVideoFile(imageModel.name)
+                child: isVideoFile(imageModel.name ?? '')
                     ? FutureBuilder<io.File>(
                     future: getThumnail(imageModel),
                     // a previously-obtained Future<String> or null
@@ -432,7 +436,7 @@ class ReportWidget extends StatelessWidget {
                           return Stack(children: [
                             Center(
                                 child: Image.file(
-                                  snapshot.data,
+                                  snapshot.data!,
                                   fit: BoxFit.cover,
                                 )),
                             Center(
@@ -448,7 +452,7 @@ class ReportWidget extends StatelessWidget {
                     : CachedNetworkImage(
                   fit: BoxFit.cover,
                   imageUrl:
-                  '$baseUrl' + imageModel.path + imageModel.name,
+                  '$baseUrl' + (imageModel.path ?? '') + (imageModel.name ?? ''),
                   height: 15,
                   width: 15,
                   errorWidget: (context, url, error) =>
@@ -463,13 +467,13 @@ class ReportWidget extends StatelessWidget {
 
   Future<io.File> getThumnail(ImageModel imageModel) async {
     final thumbnail = await VideoThumbnail.thumbnailFile(
-      video: Uri.encodeFull('$baseUrl' + imageModel.path + imageModel.name),
+      video: Uri.encodeFull('$baseUrl' + (imageModel.path ?? '') + (imageModel.name ?? '')),
       thumbnailPath: (await getTemporaryDirectory()).path,
       imageFormat: ImageFormat.WEBP,
       //maxHeight: 64, // specify the height of the thumbnail, let the width auto-scaled to keep the source aspect ratio
       quality: 100,
     );
-    final file = io.File(Uri.encodeFull(thumbnail));
+    final file = io.File(Uri.encodeFull(thumbnail ?? ''));
     String filePath = file.path;
     print('---------------------- thumn path: ' + filePath);
     return file;

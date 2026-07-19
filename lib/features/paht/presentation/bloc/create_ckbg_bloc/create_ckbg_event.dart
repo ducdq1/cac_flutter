@@ -4,11 +4,11 @@ abstract class CreateCKBGEvent extends Equatable {
   const CreateCKBGEvent();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class GetListCKBGDetailEvent extends CreateCKBGEvent {
-  final int id;
+  final int? id;
   GetListCKBGDetailEvent(
       {this.id  });
   @override
@@ -17,9 +17,9 @@ class GetListCKBGDetailEvent extends CreateCKBGEvent {
 }
 
 class CreateCKBGButtonPresseEvent extends CreateCKBGEvent {
-  final IssueParams params;
-  final int type;
-  final CreateCKBGParams createCKBGParams;
+  final IssueParams? params;
+  final int? type;
+  final CreateCKBGParams? createCKBGParams;
   CreateCKBGButtonPresseEvent(
       {this.params,this.type,this.createCKBGParams});
   @override

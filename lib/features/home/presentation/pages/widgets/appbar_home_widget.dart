@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../injection_container.dart';
@@ -32,7 +32,7 @@ class AppBarHomeWidget extends StatefulWidget implements PreferredSizeWidget {
 class _AppBarHomeWidgetState extends State<AppBarHomeWidget> {
   // var auth = BlocProvider.of<AuthBloc>(context).state;
   // AuthBloc _authBloc;
-  String avartarPath;
+  late String avartarPath;
 
   @override
   void initState() {

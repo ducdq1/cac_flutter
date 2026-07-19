@@ -10,9 +10,9 @@ import 'package:citizen_app/features/paht/data/models/product_model.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ViewFeatureProductDialog extends StatefulWidget {
-  final Function onSubmit;
-  final Icon icon;
-  final ProductModel model;
+  final Function? onSubmit;
+  final Icon? icon;
+  final ProductModel? model;
 
   ViewFeatureProductDialog({this.onSubmit, this.icon, this.model});
 
@@ -23,14 +23,14 @@ class ViewFeatureProductDialog extends StatefulWidget {
 
 class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
     with SingleTickerProviderStateMixin {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
-  TabController _controller;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
+  late TabController _controller;
 
   @override
   void initState() {
     super.initState();
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
     _controller = new TabController(length: userType == 3 ? 2 : 1, vsync: this);
     // controller =
     //     AnimationController(vsync: this, duration: Duration(milliseconds: 450));
@@ -42,7 +42,7 @@ class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
 
   @override
   Widget build(BuildContext context) {
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
     return Center(
       child: Material(
         color: Colors.transparent,
@@ -88,21 +88,23 @@ class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
               Divider(
                 height: 1,
               ),
-              (widget.model.productType == 0 || widget.model.productType == 1) ? viewThongTinSPThietBi()
+              (widget.model?.productType == 0 || widget.model?.productType == 1) ? viewThongTinSPThietBi()
               : viewThongTinSPGach(),
               Center(
                 child: Container(
                   padding: EdgeInsets.only(top: 20),
                   width: 160,
-                  child: RaisedButton(
+                  child: ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    elevation: 0,
-                    color: PRIMARY_COLOR,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18.0),
-                      side: BorderSide(color: PRIMARY_COLOR),
+                    style: ElevatedButton.styleFrom(
+                      elevation: 0,
+                      backgroundColor: PRIMARY_COLOR,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18.0),
+                        side: BorderSide(color: PRIMARY_COLOR),
+                      ),
                     ),
                     child: Center(
                       child: Text(
@@ -128,11 +130,11 @@ class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
       padding: EdgeInsets.all(15),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         customTitle("Tính năng:"),
-        customText(widget.model.feature),
+        customText(widget.model?.feature),
         customTitle("Đóng gói:"),
-        customText(widget.model.dongGoi),
+        customText(widget.model?.dongGoi),
         customTitle("Nơi sản xuất:"),
-        customText(widget.model.noiSanXuat),
+        customText(widget.model?.noiSanXuat),
       ]),
     );
   }
@@ -142,18 +144,18 @@ class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
       padding: EdgeInsets.all(15),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         customTitle("Tính năng:"),
-        customText(widget.model.feature),
+        customText(widget.model?.feature),
         customTitle("Thông số kỹ thuật:"),
-        customText(widget.model.thongSoKT),
+        customText(widget.model?.thongSoKT),
         customTitle("Nơi sản xuất:"),
-        customText(widget.model.noiSanXuat),
+        customText(widget.model?.noiSanXuat),
         customTitle("Bảo hành:"),
-        customText(widget.model.warranty)
+        customText(widget.model?.warranty)
       ]),
     );
   }
 
-  Widget customText(String value){
+  Widget customText(String? value){
     return  Padding(
       padding: EdgeInsets.only(top: 5),
       child: Text("  "+ (value ?? "--"),

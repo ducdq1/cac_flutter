@@ -36,10 +36,10 @@ class _SettingsPageState extends State<SettingsPage>   implements OnButtonClickL
   String locale = ui.window.locale.languageCode;
   bool valueFP = false;
   bool useProxy = false;
-  bool _canCheckBiometric;
+  late bool _canCheckBiometric;
   String autherized = "Not autherized";
-  TextEditingController controller;
-  TextEditingController applicationController;
+  late TextEditingController controller;
+  late TextEditingController applicationController;
   @override
   void setState(fn) {
     if (mounted) {
@@ -65,10 +65,10 @@ class _SettingsPageState extends State<SettingsPage>   implements OnButtonClickL
       language = handleLanguage();
       useProxy = pref.getBool('useProxy') ?? false;
 
-      String appName = pref.getString('APPLICATION_NAME');
+      String appName = pref.getString('APPLICATION_NAME') ?? '';
       applicationController.text =appName == null || appName.isEmpty ? "ketoan" : appName;
 
-      String IP_SERVER = pref.getString('IP_SERVER');
+      String IP_SERVER = pref.getString('IP_SERVER') ?? '';
       controller.text = IP_SERVER == null || IP_SERVER.isEmpty
           ? "http://117.2.164.156/"
           : IP_SERVER;

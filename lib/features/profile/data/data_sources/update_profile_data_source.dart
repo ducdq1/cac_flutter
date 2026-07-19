@@ -9,17 +9,17 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class UpdateProfileDataSource {
-  Future update(UpdateProfileEntity entity);
-  Future<UpdateProfileEntity> fetchUser({int userId});
+  Future update(UpdateProfileEntity? entity);
+  Future<UpdateProfileEntity> fetchUser({int? userId});
 }
 
 class UpdateProfileDataSourceImpl implements UpdateProfileDataSource {
   final http.Client client;
 
-  UpdateProfileDataSourceImpl({this.client});
+  UpdateProfileDataSourceImpl({required this.client});
 
   @override
-  Future update(UpdateProfileEntity entity) async {
+  Future update(UpdateProfileEntity? entity) async {
     final prefrs = singleton<SharedPreferences>();
     final token = prefrs.get('token').toString();
     print('token: $token');
@@ -30,11 +30,11 @@ class UpdateProfileDataSourceImpl implements UpdateProfileDataSource {
         HttpHeaders.authorizationHeader: 'bearer $token',
         HttpHeaders.contentTypeHeader: ContentType.json.value,
       };
-      final msg = jsonEncode(entity.toJson());
+      final msg = jsonEncode(entity!.toJson());
       print(msg);
 
       var response = await http.put(
-        url,
+        Uri.parse(url),
         headers: headers,
         body: msg,
       );
@@ -64,7 +64,7 @@ class UpdateProfileDataSourceImpl implements UpdateProfileDataSource {
   }
 
   @override
-  Future<UpdateProfileEntity> fetchUser({int userId}) async {
+  Future<UpdateProfileEntity> fetchUser({int? userId}) async {
     print('vao day r: $userId');
     final prefrs = singleton<SharedPreferences>();
     final token = prefrs.get('token').toString();
@@ -78,7 +78,7 @@ class UpdateProfileDataSourceImpl implements UpdateProfileDataSource {
       };
       print(headers);
       final response = await client.get(
-        url,
+        Uri.parse(url),
         headers: headers,
       );
 

@@ -5,27 +5,29 @@ import 'update_profile_event.dart';
 import 'update_profile_state.dart';
 
 class UpdateProfileBloc extends Bloc<UpdateProfileEvent, UpdateProfileState> {
-  UpdateProfileBloc() : super(null);
+  UpdateProfileBloc() : super(UpdateProfileInitState()) {
+    on<UpdateProfileEvent>(_onEvent);
+  }
 
-  @override
-  Stream<UpdateProfileState> mapEventToState(UpdateProfileEvent event) async* {
+  Future<void> _onEvent(
+      UpdateProfileEvent event, Emitter<UpdateProfileState> emit) async {
     if (event is FetchingProfileEvent) {
-      yield FetchProfileProcessingState();
+      emit(FetchProfileProcessingState());
       try {
         final repo = UpdateProfileRepositoryImpl();
         final profile = await repo.getProfile(userId: event.userId);
-        yield FetchProfileSucceedState(profile: profile);
+        emit(FetchProfileSucceedState(profile: profile));
       } catch (e) {
-        yield FetchProfileFaildState(message: e.message);
+        emit(FetchProfileFaildState(message: (e as dynamic).message?.toString()));
       }
     } else if (event is UpdatingProfileEvent) {
-      yield UpdateProfileProcessingState();
+      emit(UpdateProfileProcessingState());
       try {
         final repo = UpdateProfileRepositoryImpl();
         await repo.updateProfile(profile: event.profile);
-        yield UpdateProfileSucceedState();
+        emit(UpdateProfileSucceedState());
       } catch (e) {
-        yield UpdateProfileFaildState(message: e.message);
+        emit(UpdateProfileFaildState(message: (e as dynamic).message?.toString()));
       }
     }
   }

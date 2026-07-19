@@ -12,15 +12,15 @@ import 'package:citizen_app/features/common/widgets/inputs/input_validate_custom
 import 'package:citizen_app/core/utils/form_tools/form_tools.dart';
 
 class FormAccountWidget extends StatefulWidget {
-  final GlobalKey<FormState> formKey;
+  final GlobalKey<FormState>? formKey;
   final TextEditingController phoneController;
   final TextEditingController passController;
-  final Function focusNodeError;
-  final Function onNext;
+  final Function? focusNodeError;
+  final Function? onNext;
   FormAccountWidget(
       {this.formKey,
-      this.passController,
-      this.phoneController,
+      required this.passController,
+      required this.phoneController,
       this.focusNodeError,
       this.onNext});
   @override
@@ -28,8 +28,8 @@ class FormAccountWidget extends StatefulWidget {
 }
 
 class _FormAccountWidgetState extends State<FormAccountWidget> {
-  FocusNode _phoneFocusNode;
-  FocusNode _passFocusNode;
+  late FocusNode _phoneFocusNode;
+  late FocusNode _passFocusNode;
 
   @override
   void initState() {
@@ -74,12 +74,12 @@ class _FormAccountWidgetState extends State<FormAccountWidget> {
                 PhoneValidate(),
               ],
               focusError: (FocusNode focusNode) {
-                widget.focusNodeError(focusNode);
+                widget.focusNodeError?.call(focusNode);
               },
             ),
             InputValidateCustomWidget(
               limitLength: 30,
-              onEditingComplete: widget.onNext,
+              onEditingComplete: widget.onNext ?? () {},
               focusNode: _passFocusNode,
               controller: widget.passController,
               label: trans(LABEL_LOGIN_PASSWORD),
@@ -89,7 +89,7 @@ class _FormAccountWidgetState extends State<FormAccountWidget> {
               ),
               textInputType: TextInputType.text,
               focusError: (FocusNode focusNode) {
-                widget.focusNodeError(focusNode);
+                widget.focusNodeError?.call(focusNode);
               },
               obscureText: true,
               textInputAction: TextInputAction.done,

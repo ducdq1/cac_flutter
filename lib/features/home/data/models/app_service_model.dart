@@ -2,13 +2,13 @@ import 'package:citizen_app/features/home/domain/entities/entities.dart';
 
 class AppServiceModel extends AppServiceEntity {
   AppServiceModel({
-    int id,
-    String name,
-    String icon,
-    String serviceType,
-    String isActive,
-    String needRedirect,
-    String redirectLink,
+    int? id,
+    String? name,
+    String? icon,
+    String? serviceType,
+    String? isActive,
+    String? needRedirect,
+    String? redirectLink,
   }) : super(
             icon: icon,
             id: id,
@@ -19,7 +19,7 @@ class AppServiceModel extends AppServiceEntity {
             serviceType: serviceType);
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
         id,
         name,
         icon,

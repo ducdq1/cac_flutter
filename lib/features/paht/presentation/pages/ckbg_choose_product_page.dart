@@ -44,9 +44,9 @@ class CKBGChooseProductPage extends StatefulWidget {
 }
 
 class SearchProductParam extends Equatable {
-  final String productCode;
-  final String productName;
-  final String userName;
+  final String? productCode;
+  final String? productName;
+  final String? userName;
   final bool isApproveAble;
 
   SearchProductParam(
@@ -71,28 +71,28 @@ class SearchProductParam extends Equatable {
 class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
     with TickerProviderStateMixin
     implements OnButtonClickListener {
-  TabController _controller;
+  late TabController _controller;
   final tabs = [trans(TITLE_INFORMATION_SCREEN), trans(LABEL_MEDIA_PAHT)];
-  int _index;
-  CKBGDetailArgument arg;
-  String productCode;
-  int productId;
-  ProductModel productModel;
-  TonKhoModel tonKhoModel;
+  late int _index;
+  late CKBGDetailArgument arg;
+  late String productCode;
+  late int productId;
+  late ProductModel productModel;
+  late TonKhoModel tonKhoModel;
   bool firstLoad = true;
-  FocusNode _passFocusNode;
-  TextEditingController _passController;
-  TextEditingController _notController;
-  TextEditingController _amountController;
-  TextEditingController _percentController;
-  TextEditingController _pickDateController;
-  FocusNode _priceFocusNode;
-  FocusNode _noteFocusNode;
+  late FocusNode _passFocusNode;
+  late TextEditingController _passController;
+  late TextEditingController _notController;
+  late TextEditingController _amountController;
+  late TextEditingController _percentController;
+  late TextEditingController _pickDateController;
+  late FocusNode _priceFocusNode;
+  late FocusNode _noteFocusNode;
   int selectedImageId = -1;
-  ImageModel image;
-  CKBGDetailModel quotationDetailModel;
+  ImageModel? image;
+  CKBGDetailModel? quotationDetailModel;
   bool isApproveAble = false;
-  TextEditingController expireDateController;
+  late TextEditingController expireDateController;
   int userType = 0;
 
   final pref = singleton<SharedPreferences>();
@@ -121,28 +121,28 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
 
   @override
   Widget build(BuildContext context) {
-    int userType = pref.getInt('userType');
+    int userType = pref.getInt('userType') ?? 0;
 
     if (firstLoad) {
       firstLoad = false;
-      arg = ModalRoute.of(context).settings.arguments as CKBGDetailArgument;
-      productCode = arg.productCode;
-      productId = arg.productId;
+      arg = ModalRoute.of(context)!.settings.arguments as CKBGDetailArgument;
+      productCode = arg.productCode ?? '';
+      productId = arg.productId ?? 0;
       quotationDetailModel = arg.ckbgDetailModel;
       if (quotationDetailModel != null) {
-        _passController.text = quotationDetailModel.amount
+        _passController.text = quotationDetailModel!.amount
             .toString()
             .replaceAll(RegExp(r"([.]*0)(?!.*\d)"), "");
-        _notController.text = quotationDetailModel.note;
-        selectedImageId = quotationDetailModel.attachId;
-        isApproveAble = arg.isApproveAble;
-        if (quotationDetailModel.pickDate != null) {
+        _notController.text = quotationDetailModel!.note ?? '';
+        selectedImageId = quotationDetailModel!.attachId ?? -1;
+        isApproveAble = arg.isApproveAble ?? false;
+        if (quotationDetailModel!.pickDate != null) {
           String pickDate = DateFormat("dd/MM/yyyy")
-              .format(quotationDetailModel.pickDate);
+              .format(quotationDetailModel!.pickDate!);
           _pickDateController.text = pickDate;
         }
-        _amountController.text = quotationDetailModel.amount.toString().replaceAll(RegExp(r"([.]*0)(?!.*\d)"), "");;
-        _percentController.text = quotationDetailModel.percent == null ? '' : quotationDetailModel.percent.toString();
+        _amountController.text = quotationDetailModel!.amount.toString().replaceAll(RegExp(r"([.]*0)(?!.*\d)"), "");;
+        _percentController.text = (quotationDetailModel!.percent?.toString() ?? '');
       }
       BlocProvider.of<DetailedPahtBloc>(context).add(
         DetailedPahtFetching(pahtId: productCode, productId: productId),
@@ -162,10 +162,10 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
           }, builder: (context, state) {
             child:
             if (state is DetailedPahtSuccess) {
-              if (state.searchProductModel.lstProduct != null &&
-                  state.searchProductModel.lstProduct.isNotEmpty) {
-                productModel = state.searchProductModel.lstProduct[0];
-                tonKhoModel = state.searchProductModel.tonKhoModel;
+              if (state.searchProductModel!.lstProduct != null &&
+                  state.searchProductModel!.lstProduct!.isNotEmpty) {
+                productModel = state.searchProductModel!.lstProduct![0];
+                tonKhoModel = state.searchProductModel!.tonKhoModel!;
 
                 return GestureDetector(
                   onTap: () {
@@ -245,10 +245,7 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
                                                     )),
                                                 SizedBox(height: 10),
                                                 Text(
-                                                  productModel == null
-                                                      ? ""
-                                                      : productModel
-                                                          .productName,
+                                                  productModel.productName ?? "",
                                                   style: GoogleFonts.inter(
                                                     fontSize: FONT_MIDDLE,
                                                     color:
@@ -285,10 +282,7 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
                                                       )),
                                                   SizedBox(height: 10),
                                                   Text(
-                                                    productModel == null
-                                                        ? ""
-                                                        : productModel
-                                                            .productCode,
+                                                    productModel.productCode ?? "",
                                                     style: GoogleFonts.inter(
                                                       fontSize: FONT_MIDDLE,
                                                       color:
@@ -359,14 +353,15 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
                                                     padding:
                                                         const EdgeInsets.only(
                                                             bottom: 0.0),
-                                                    child: RaisedButton(
-                                                        color: PRIMARY_COLOR,
+                                                    child: ElevatedButton(
+                                                        style: ElevatedButton.styleFrom(
+                                                        backgroundColor: PRIMARY_COLOR,
                                                         shape:
                                                             RoundedRectangleBorder(
                                                           borderRadius:
                                                               BorderRadius
                                                                   .circular(36),
-                                                        ),
+                                                        )),
                                                         onPressed: () {
                                                           showViewPriceDialog(
                                                               context: context,
@@ -444,8 +439,7 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
                                             width: MediaQuery.of(context)
                                                 .size
                                                 .width,
-                                            child: productModel
-                                                    .images.isNotEmpty
+                                            child: (productModel.images ?? []).isNotEmpty
                                                 ? GridView.count(
                                                     shrinkWrap: true,
                                                     physics:
@@ -457,8 +451,7 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
                                                             4.0),
                                                     mainAxisSpacing: 4.0,
                                                     crossAxisSpacing: 4.0,
-                                                    children: _getTiles(
-                                                        productModel.images,
+                                                    children: _getTiles((productModel.images ?? []).cast<ImageModel>(),
                                                         context))
                                                 : Text("Không có hình ảnh",
                                                     style: GoogleFonts.inter(
@@ -682,7 +675,7 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
                           selectedImageId = -1;
                           image = null;
                         } else {
-                          selectedImageId = imageModel.attachId;
+                          selectedImageId = imageModel.attachId ?? -1;
                           image = imageModel;
                         }
                       });
@@ -690,7 +683,7 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
                   },
                   child: CachedNetworkImage(
                     fit: BoxFit.cover,
-                    imageUrl: '$baseUrl' + imageModel.path + imageModel.name,
+                    imageUrl: '$baseUrl' + (imageModel.path ?? '') + (imageModel.name ?? ''),
                     placeholder: (context, url) =>
                         new CircularProgressIndicator(strokeWidth: 2.0),
                     height: 15,
@@ -754,7 +747,7 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
         return;
       }
 
-      DateTime pickDate = null;
+      DateTime? pickDate = null;
       try {
         String datefm = _pickDateController.text;
         pickDate = new DateFormat('dd/MM/yyyy').parse(datefm);
@@ -766,9 +759,9 @@ class _CKBGChooseProductPageState extends State<CKBGChooseProductPage>
       }
 
 
-      quotationDetailModel.percent = percent;
-      quotationDetailModel.amount = amount;
-      quotationDetailModel.pickDate = pickDate;
+      quotationDetailModel!.percent = percent;
+      quotationDetailModel!.amount = amount;
+      quotationDetailModel!.pickDate = pickDate;
 
       Navigator.pop(context, quotationDetailModel);
     }

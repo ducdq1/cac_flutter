@@ -2,38 +2,32 @@ import 'package:citizen_app/features/authentication/signin/domain/entities/auth_
 import 'package:citizen_app/features/authentication/signup/domain/entities/signup_entity.dart';
 
 abstract class SignUpState {
-  final SignUpEntity entity;
+  final SignUpEntity? entity;
 
   SignUpState({this.entity});
 }
 
 class SignUpInitState extends SignUpState {
-  final SignUpEntity entity;
-
-  SignUpInitState({this.entity});
+  SignUpInitState({SignUpEntity? entity}) : super(entity: entity);
 }
 
 class SignUpUpdatedFieldsState extends SignUpState {
-  final SignUpEntity entity;
-
-  SignUpUpdatedFieldsState({this.entity});
+  SignUpUpdatedFieldsState({SignUpEntity? entity}) : super(entity: entity);
 }
 
 class RegisteringAccountState extends SignUpState {
-  final SignUpEntity entity;
-
-  RegisteringAccountState({this.entity});
+  RegisteringAccountState({SignUpEntity? entity}) : super(entity: entity);
 }
 
 class RegisterAccountSucceedState extends SignUpState {
-  final AuthEntity auth;
+  final AuthEntity? auth;
 
   RegisterAccountSucceedState({this.auth});
 }
 
 class RegisterAccountFaildState extends SignUpState {
-  final String message;
-  final SignUpEntity entity;
+  final String? message;
 
-  RegisterAccountFaildState({this.message, this.entity});
+  RegisterAccountFaildState({this.message, SignUpEntity? entity})
+      : super(entity: entity);
 }

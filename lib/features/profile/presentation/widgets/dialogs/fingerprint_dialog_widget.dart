@@ -15,8 +15,8 @@ class FingerPrintDialogWidget extends StatefulWidget {
 class _FingerPrintDialogWidgetState extends State<FingerPrintDialogWidget>
     with SingleTickerProviderStateMixin
     implements OnButtonClickListener {
-  AnimationController controller;
-  Animation<double> scaleAnimation;
+  late AnimationController controller;
+  late Animation<double> scaleAnimation;
 
   @override
   void initState() {

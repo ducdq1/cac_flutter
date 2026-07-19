@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class FromCategoryModel extends FromCategoryEntity {
-  FromCategoryModel({String name, String nameEn})
+  FromCategoryModel({String? name, String? nameEn})
       : super(name: name,nameEn: nameEn);
 
   factory FromCategoryModel.fromJson(Map json) {
@@ -16,13 +16,13 @@ class FromCategoryModel extends FromCategoryEntity {
 }
 
 class FromCategoryEntity extends Equatable {
-  String name;
-  String nameEn;
+  String? name;
+  String? nameEn;
 
   FromCategoryEntity({this.name, this.nameEn});
 
   @override
-  List<Object> get props => [name, nameEn];
+  List<Object?> get props => [name, nameEn];
 
   Map<String, dynamic> toJson() {
     return {

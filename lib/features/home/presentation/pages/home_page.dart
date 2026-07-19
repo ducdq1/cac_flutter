@@ -20,7 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:route_transitions/route_transitions.dart';
+import 'package:citizen_app/core/routes/route_transitions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../main.dart';
@@ -37,13 +37,13 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   final StopScrollController _stopScrollController = StopScrollController();
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
-  AndroidInitializationSettings initializationSettingsAndroid;
+  late AndroidInitializationSettings initializationSettingsAndroid;
   final pref = singleton<SharedPreferences>();
   var _firebaseMessaging;
   // bool closeTopContainer = false;
   // double scale = 1;
   // int reload = 0;
-  int userId;
+  late int userId;
 
   // void reloadPage() {
   //   setState(() {
@@ -51,8 +51,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   //   });
   // }
 
-  AnimationController _controller;
-  Animation<double> _animation;
+  late AnimationController _controller;
+  late Animation<double> _animation;
 
   @override
   void initState(){
@@ -350,5 +350,5 @@ void onScanClick(BuildContext context) async{
 }
 
 class StopScrollController {
-  void Function() stopScroll;
+  late void Function() stopScroll;
 }

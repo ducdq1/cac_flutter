@@ -4,7 +4,7 @@ abstract class StatusPahtState extends Equatable {
   const StatusPahtState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class StatusPahtInitial extends StatusPahtState {}
@@ -12,7 +12,7 @@ class StatusPahtInitial extends StatusPahtState {}
 class StatusPahtLoading extends StatusPahtState {}
 
 class StatusPahtFailure extends StatusPahtState {
-  final dynamic error;
+  final dynamic? error;
 
   StatusPahtFailure({required this.error});
   @override
@@ -20,9 +20,9 @@ class StatusPahtFailure extends StatusPahtState {
 }
 
 class StatusPahtSuccess extends StatusPahtState {
-  final List<StatusModel> listStatus;
+  final List<StatusModel>? listStatus;
 
   StatusPahtSuccess({required this.listStatus});
   @override
-  String toString() => 'StatusPahtSuccess ${listStatus.length}';
+  String toString() => 'StatusPahtSuccess ${listStatus?.length}';
 }

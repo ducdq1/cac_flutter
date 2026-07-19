@@ -2,7 +2,7 @@ import 'package:citizen_app/features/profile/presentation/widgets/settings_page/
 import 'package:flutter/material.dart';
 
 Future showLanguageSettingDialog(
-    {BuildContext context, String languagePicked, Function func}) async {
+    {required BuildContext context, String? languagePicked, Function? func}) async {
   return await showDialog(
     context: context,
     builder: (_) =>

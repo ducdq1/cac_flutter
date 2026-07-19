@@ -5,9 +5,9 @@ import 'package:citizen_app/features/address_picker/domain/entities/address_enti
 import 'interface_address_command.dart';
 
 class WardCommand implements InterfaceAddressCommand {
-  AddressRemoteDataSource provider;
+  late AddressRemoteDataSource provider;
 
-  WardCommand({this.provider});
+  WardCommand({required this.provider});
 
   @override
   Future<List<AddressEntity>> execute(int parentId) async {

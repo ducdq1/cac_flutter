@@ -5,14 +5,14 @@ import 'package:citizen_app/injection_container.dart';
 
 class ChangePasswordRepositoryImpl implements ChangePasswordRepository {
 
-  ChangePasswordDataSource dataSource;
+  ChangePasswordDataSource? dataSource;
 
   ChangePasswordRepositoryImpl() {
     dataSource = ChangePasswordDataSourceImpl(client: singleton());
   }
 
   @override
-  Future changePassword({ChangePasswordEntity changePasswordEntity}) async {
-    return await this.dataSource.change(changePasswordEntity);
+  Future changePassword({ChangePasswordEntity? changePasswordEntity}) async {
+    return await this.dataSource!.change(changePasswordEntity);
   }
 }

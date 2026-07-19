@@ -15,7 +15,7 @@ class AddressPickerModel {
   AddressEntity addressEntity;
   bool isChecked;
 
-  AddressPickerModel({this.addressEntity, this.isChecked = false});
+  AddressPickerModel({required this.addressEntity, this.isChecked = false});
 }
 
 class AddressPickerPage extends StatefulWidget {
@@ -23,13 +23,13 @@ class AddressPickerPage extends StatefulWidget {
 
   /// [parentId] is id of parrent's address
   /// Ex: [Province] has many [District]
-  final int parentId;
+  final int? parentId;
 
   /// [addressCommand] using for fetch data from server
   /// [InterfaceAddressCommand] using like base for both types
   /// of address [Province, District, Ward]
   final InterfaceAddressCommand addressCommand;
-  AddressPickerPage({this.title, this.addressCommand, this.parentId});
+  AddressPickerPage({this.title = '', required this.addressCommand, this.parentId});
 
   @override
   _AddressPickerPageState createState() => _AddressPickerPageState();
@@ -45,7 +45,7 @@ class _AddressPickerPageState extends State<AddressPickerPage>
   List<AddressPickerModel> _addrRender = [];
 
   /// Delay time type keyboard, and search
-  Timer _debounce;
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -90,11 +90,11 @@ class _AddressPickerPageState extends State<AddressPickerPage>
               InputSearchWidget(ctx: this),
               SizedBox(height: 20),
               FutureBuilder<List<AddressEntity>>(
-                future: widget.addressCommand.execute(widget.parentId),
+                future: widget.addressCommand.execute(widget.parentId ?? 0),
                 builder: (_, snap) {
                   if (snap.hasData) {
                     if (_addresses.isEmpty) {
-                      _addresses = snap.data
+                      _addresses = snap.data!
                           .map((e) => AddressPickerModel(addressEntity: e))
                           .toList();
                       _addrRender = _addresses;
@@ -160,7 +160,7 @@ class _AddressPickerPageState extends State<AddressPickerPage>
 
   @override
   onChange(String keyword) {
-    if (_debounce?.isActive ?? false) _debounce.cancel();
+    if (_debounce?.isActive ?? false) _debounce?.cancel();
     _debounce = Timer(
       const Duration(milliseconds: 500),
       () {
@@ -168,8 +168,9 @@ class _AddressPickerPageState extends State<AddressPickerPage>
           print(keyword);
           final pattern = r'' + keyword;
           _addrRender = _addresses
-              .where((element) => element.addressEntity.name.contains(
-                  RegExp(pattern, caseSensitive: false, unicode: true)))
+              .where((element) => element.addressEntity.name?.contains(
+                      RegExp(pattern, caseSensitive: false, unicode: true)) ??
+                  false)
               .toList();
           setState(() {});
         } else {

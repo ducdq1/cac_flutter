@@ -22,17 +22,17 @@ class CreateIssuePaht implements UseCase<StatusEntity, QuotationParams> {
 
 class QuotationParams extends Equatable {
   final bool updateNote;//cap nhat tien do
-  final bool isApproveAble;
-  final bool isPreViewApprove;
-  final PahtModel quotation;
-  final List<QuotationDetailModel> lstQuotationDetail;
-  final String expiredDate;
-  final String quotationDate;
-  final bool isInvalid;
-  final String userName;
+  final bool? isApproveAble;
+  final bool? isPreViewApprove;
+  final PahtModel? quotation;
+  final List<QuotationDetailModel>? lstQuotationDetail;
+  final String? expiredDate;
+  final String? quotationDate;
+  final bool? isInvalid;
+  final String? userName;
   QuotationParams({this.quotation,this.lstQuotationDetail,this.isApproveAble = false,this.expiredDate,this.isPreViewApprove= false,this.quotationDate,this.updateNote = false,this.isInvalid=false,this.userName});
   @override
-  List<Object> get props => throw UnimplementedError();
+  List<Object?> get props => throw UnimplementedError();
 
   toJson() {
     return {
@@ -40,8 +40,8 @@ class QuotationParams extends Equatable {
       "isApproveAble" : isApproveAble,
       "expiredDate" : expiredDate,
       "quotationDate" : quotationDate,
-      "quotation": quotation.toJson(),
-      "lstQuotationDetail": lstQuotationDetail == null ? null : this.lstQuotationDetail.map((e) => e.toJson()).toList(),
+      "quotation": quotation?.toJson(),
+      "lstQuotationDetail": lstQuotationDetail == null ? null : this.lstQuotationDetail!.map((e) => e.toJson()).toList(),
       "isInvalid" : isInvalid,
       "userName" : userName
     };
@@ -49,28 +49,28 @@ class QuotationParams extends Equatable {
 }
 
 class IssueParams extends Equatable {
-  final int id;
-  final String userId;
-  final String address;
-  final String lat;
-  final String lng;
-  final String description;
-  final String phone;
-  final String hyperlink;
-  final String name;
-  final int poiId;
-  final int fromPoiType;
-  final List<BusinessHourEntity> businessHour;
-  List<int> deletePlaceImageIds;
+  final int? id;
+  final String? userId;
+  final String? address;
+  final String? lat;
+  final String? lng;
+  final String? description;
+  final String? phone;
+  final String? hyperlink;
+  final String? name;
+  final int? poiId;
+  final int? fromPoiType;
+  final List<BusinessHourEntity>? businessHour;
+  List<int>? deletePlaceImageIds;
 
-  final List<dynamic> files;
+  final List<dynamic>? files;
 
 
   IssueParams(
       {this.userId, this.address, this.lat,this.lng,this.phone,this.hyperlink,this.name,this.poiId,this.id,this.businessHour, this.description, this.fromPoiType,this.files,this.deletePlaceImageIds});
 
   @override
-  List<Object> get props => [userId, address, lat, description, files];
+  List<Object?> get props => [userId, address, lat, description, files];
   toJson() {
     return {
       "id": id,

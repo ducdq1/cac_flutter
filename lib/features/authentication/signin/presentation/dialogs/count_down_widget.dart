@@ -19,7 +19,7 @@ class CountDownWidget extends StatefulWidget {
 class _CountDownWidgetState extends State<CountDownWidget> {
   int _seconds = 59;
   bool _shouldResend = false;
-  Timer _timer;
+  Timer? _timer;
 
   Future _countDown() async {
     _seconds = 59;
@@ -89,7 +89,7 @@ class _CountDownWidgetState extends State<CountDownWidget> {
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     super.dispose();
   }
 }
