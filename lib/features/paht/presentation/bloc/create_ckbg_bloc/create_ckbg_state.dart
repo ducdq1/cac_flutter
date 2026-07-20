@@ -14,7 +14,7 @@ class CreateCKBGLoading extends CreateCKBGState {
 }
 
 class CreateCKBGFailure extends CreateCKBGState {
-  final dynamic? error;
+  final dynamic error;
 
   CreateCKBGFailure({required this.error});
 }

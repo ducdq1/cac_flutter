@@ -1,22 +1,14 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_event.dart';
-import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_bloc.dart';
-import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_event.dart';
 import 'package:citizen_app/features/chat/api/firebase_api.dart';
 import 'package:citizen_app/features/profile/presentation/widgets/loader_dialog.dart';
 import 'package:citizen_app/injection_container.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SignOutConfirmDialog extends StatefulWidget {
@@ -155,9 +147,6 @@ class _SignOutConfirmDialogState extends State<SignOutConfirmDialog>
   }
   Future unsubscribe(String value) async {
     try{
-      if(value== null){
-        return null;
-      }
       await FirebaseMessaging.instance.unsubscribeFromTopic(value);
     }catch(e){
       print('-------------------- Loi day');

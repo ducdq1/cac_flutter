@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_bloc.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_event.dart';

@@ -2,14 +2,13 @@ import 'package:citizen_app/features/home/data/datasources/datasources.dart';
 import 'package:citizen_app/features/home/data/models/models.dart';
 import 'package:citizen_app/features/home/domain/repositories/repositories.dart';
 
-import 'package:meta/meta.dart';
 
 import '../../../../core/network/network_info.dart';
 
 class AppModuleRepositoryImpl implements AppModuleRepository {
-  final AppModuleRemoteDataSource? remoteDataSource;
-  final AppModuleLocalDataSource? localDataSource;
-  final NetworkInfo? networkInfo;
+  final AppModuleRemoteDataSource remoteDataSource;
+  final AppModuleLocalDataSource localDataSource;
+  final NetworkInfo networkInfo;
 
   AppModuleRepositoryImpl({
     required this.remoteDataSource,
@@ -18,7 +17,7 @@ class AppModuleRepositoryImpl implements AppModuleRepository {
   });
 
   @override
-  Future<AppModuleModel> getAppModules({int provinceId, int userId}) async {
+  Future<AppModuleModel> getAppModules({int? provinceId, int? userId}) async {
     // if (await networkInfo.isConnected) {
     //   print('network is connect');
     //   try {

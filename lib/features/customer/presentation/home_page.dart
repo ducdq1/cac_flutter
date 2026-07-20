@@ -1,6 +1,5 @@
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/core/resources/strings.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
 import 'package:citizen_app/features/common/blocs/blocs.dart';
@@ -14,7 +13,6 @@ import 'package:citizen_app/features/paht/presentation/pages/pages.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/filter_category_status_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
 import 'package:citizen_app/injection_container.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -37,7 +35,7 @@ class _HomepageState extends State<Homepage> {
     super.initState();
   }
 
-  void handleRefresh(context, {int indexTab}) {
+  void handleRefresh(context, {int? indexTab}) {
     if (indexTab == 0) {
       BlocProvider.of<PublicPahtBloc>(context).add(
         PublicPahtRefreshRequestedEvent(),
@@ -136,7 +134,7 @@ class _HomepageState extends State<Homepage> {
               InkWell(
                 child: SvgPicture.asset(
                   SVG_ASSETS_PATH + 'icon_search.svg',
-                  color: Colors.white,
+                  colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
                   width: SIZE_ICON_ACTIONS,
                   height: SIZE_ICON_ACTIONS,
                 ),

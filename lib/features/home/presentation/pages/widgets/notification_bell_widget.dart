@@ -1,4 +1,3 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
@@ -8,7 +7,6 @@ import 'package:citizen_app/features/home/presentation/bloc/bloc/home_page_bloc.
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:citizen_app/core/routes/route_transitions.dart';
 
 class NotificationBellWidget extends StatefulWidget {
   @override
@@ -68,7 +66,7 @@ class _NotificationBellWidgetState extends State<NotificationBellWidget> {
           ),
           BlocBuilder<HomePageBloc, HomePageState>(builder: (context, state) {
             if (state is HomePageSuccess &&
-                state.appModules.hasNotification == true) {
+                state.appModules?.hasNotification == true) {
               return Positioned(
                 top: 18,
                 right: 18,

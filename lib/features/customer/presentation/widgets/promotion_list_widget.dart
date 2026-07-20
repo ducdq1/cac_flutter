@@ -1,17 +1,7 @@
-import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/common/dialogs/delete_confirm_dialog.dart';
 import 'package:citizen_app/features/common/widgets/failure_widget/failure_widget.dart';
 import 'package:citizen_app/features/customer/data/models/promotion_model.dart';
 import 'package:citizen_app/features/customer/presentation/bloc/promotion/promotion_bloc.dart';
 import 'package:citizen_app/features/customer/presentation/widgets/promotion_item_widget.dart';
-import 'package:citizen_app/features/paht/data/models/models.dart';
-import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dart';
-import 'package:citizen_app/features/paht/domain/entities/business_hour_entity.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/personal_paht_bloc/personal_paht_bloc.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/paht_page/bottom_loader_widget.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/widgets.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';

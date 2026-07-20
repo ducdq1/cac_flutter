@@ -4,7 +4,7 @@ abstract class PromotionEvent extends Equatable {
   const PromotionEvent();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class ListPromotionFetching extends PromotionEvent {}

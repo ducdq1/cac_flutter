@@ -6,7 +6,6 @@ import 'package:citizen_app/features/paht/data/models/models.dart';
 import 'package:citizen_app/features/paht/domain/usecases/usecases.dart';
 
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 
 part 'status_paht_event.dart';
 part 'status_paht_state.dart';

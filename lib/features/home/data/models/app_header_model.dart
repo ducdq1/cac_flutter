@@ -20,7 +20,7 @@ class AppHeaderModel extends AppHeaderEntity {
 
   factory AppHeaderModel.fromJson(Map<String, dynamic> json) {
     return AppHeaderModel(
-      id: json['id'] as num,
+      id: json['id'] as int?,
       name: json['name'].toString(),
       link: json['link'].toString(),
       image: json['image'].toString(),

@@ -1,6 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/common/widgets/skeleton_widget.dart';
 import 'package:citizen_app/features/home/presentation/bloc/bloc/home_page_bloc.dart';
@@ -12,8 +10,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class BannerWidget extends StatefulWidget {
   // final double scale;
-  final ScrollController scrollController;
-  final StopScrollController stopScrollController;
+  final ScrollController? scrollController;
+  final StopScrollController? stopScrollController;
 
   BannerWidget({
     this.scrollController,
@@ -25,19 +23,20 @@ class BannerWidget extends StatefulWidget {
 }
 
 class _BannerWidgetState extends State<BannerWidget> {
-  _BannerWidgetState(StopScrollController _stopScrollController) {
-    _stopScrollController.stopScroll = stopScroll;
+  // ignore: unused_field
+  int _currentImage = 0;
+  _BannerWidgetState(StopScrollController? _stopScrollController) {
+    _stopScrollController?.stopScroll = stopScroll;
   }
 
   double widthCustom = 500;
-  int _currentImage = 0;
   double opacity = 1;
   void stopScroll() {
     if (opacity > 0.7 && opacity < 1) {
       opacity = 1.0;
       // scale = 1.0;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        widget.scrollController.animateTo(
+        widget.scrollController?.animateTo(
           0.0,
           curve: Curves.easeOut,
           duration: const Duration(milliseconds: 200),
@@ -48,7 +47,7 @@ class _BannerWidgetState extends State<BannerWidget> {
       opacity = 0.0;
       // scale = 0.0;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        widget.scrollController.animateTo(
+        widget.scrollController?.animateTo(
           ((widthCustom + 16) / 3) + 20,
           curve: Curves.easeOut,
           duration: const Duration(milliseconds: 200),
@@ -62,19 +61,19 @@ class _BannerWidgetState extends State<BannerWidget> {
     // setState(() {
     //   reload += 1;
     // });
-    widget.scrollController.addListener(_onScroll);
+    widget.scrollController?.addListener(_onScroll);
 
     super.initState();
   }
 
   @override
   void dispose() {
-    widget.scrollController.dispose();
+    widget.scrollController?.dispose();
     super.dispose();
   }
 
   void _onScroll() {
-    double percent = 1 - (widget.scrollController.offset / (1200));
+    double percent = 1 - ((widget.scrollController?.offset ?? 0) / (1200));
     setState(() {
       opacity = percent;
     });
@@ -96,7 +95,7 @@ class _BannerWidgetState extends State<BannerWidget> {
   @override
   Widget build(BuildContext context) {
     final pref = singleton<SharedPreferences>();
-    String fullName = pref.get('fullName');
+    String fullName = pref.get('fullName').toString();
     widthCustom = MediaQuery.of(context).size.width - 32;
     DateTime dateTime = DateTime.now();
     String hello = '';
@@ -112,7 +111,7 @@ class _BannerWidgetState extends State<BannerWidget> {
       opacity: opacity,
       child: Transform(
         alignment: Alignment.center,
-        transform: Matrix4.identity()..scale(opacity, opacity),
+        transform: Matrix4.identity()..scaleByDouble(opacity, opacity, 1.0, 1.0),
         child:
             BlocBuilder<HomePageBloc, HomePageState>(builder: (context, state) {
           if (state is HomePageFailure) {
@@ -124,7 +123,7 @@ class _BannerWidgetState extends State<BannerWidget> {
                   color: PRIMARY_COLOR,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                      width: 0.3, color: Colors.black.withOpacity(0.3)),
+                      width: 0.3, color: Colors.black.withValues(alpha: 0.3)),
                 ),
                 child: Center(
                   child: Image.asset(
@@ -160,7 +159,7 @@ class _BannerWidgetState extends State<BannerWidget> {
                           _currentImage = index;
                         });
                       }),
-                  items: state.appModules.headers
+                  items: (state.appModules?.headers ?? [])
                       .where((element) => element.isActive == '1')
                       .toList()
                       .map((value) {
@@ -226,9 +225,7 @@ class _BannerWidgetState extends State<BannerWidget> {
                                                 height: 15,
                                               ),
                                               Text(
-                                                fullName != null
-                                                    ? fullName.toUpperCase()
-                                                    : '',
+                                                fullName.toUpperCase(),
                                                 style: TextStyle(
                                                   fontSize: FONT_LARGE,
                                                   fontWeight: FontWeight.w600,

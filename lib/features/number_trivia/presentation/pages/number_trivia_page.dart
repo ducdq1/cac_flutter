@@ -1,5 +1,4 @@
 import 'package:citizen_app/features/number_trivia/presentation/bloc/bloc.dart';
-import 'package:citizen_app/features/number_trivia/presentation/bloc/number_trivia_bloc.dart';
 import 'package:citizen_app/features/number_trivia/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

@@ -1,10 +1,6 @@
-import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/paht/data/models/place_images_model.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/path_detail_page/media_tabview_widgets/listview_image_item_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class ListViewImageHorizontalWidget extends StatefulWidget {
   final List<PlaceImagesModel>? photos;

@@ -54,21 +54,23 @@ class _AddressPickerPageState extends State<AddressPickerPage>
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, dynamic popResult) {
+        if (didPop) return;
+
         /// Filter a value which choiced and return to previous page
         /// [result] should be [null] or [String]
         var result;
         try {
           result = _addrRender
               .firstWhere((element) => element.isChecked)
-              ?.addressEntity;
+              .addressEntity;
         } catch (e) {
           print(e);
         } finally {
           Navigator.pop(context, result);
         }
-        return true;
       },
       child: BaseLayoutWidget(
         title: widget.title,
@@ -78,7 +80,7 @@ class _AddressPickerPageState extends State<AddressPickerPage>
           try {
             result = _addrRender
                 .firstWhere((element) => element.isChecked)
-                ?.addressEntity;
+                .addressEntity;
           } finally {
             Navigator.pop(context, result);
           }

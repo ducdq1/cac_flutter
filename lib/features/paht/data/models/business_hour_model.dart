@@ -1,5 +1,6 @@
 import 'package:citizen_app/features/paht/domain/entities/business_hour_entity.dart';
 
+// ignore: must_be_immutable
 class BusinessHourModel extends BusinessHourEntity {
   BusinessHourModel({String? openTime, String? closeTime, int? day, int? status})
       : super(openTime: closeTime,closeTime: closeTime, day: day,status:  status);

@@ -1,4 +1,3 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
@@ -69,41 +68,37 @@ class _LanguageDialogWidgetState extends State<LanguageDialogWidget>
                 ),
               ),
               SizedBox(height: 5),
-              Column(
-                children: <Widget>[
-                  Container(
-                    height: 40,
-                    child: ListTile(
-                      title: Text(trans(VIETNAMESE)),
-                      leading: Radio(
-                        value: "vi",
-                        activeColor: PRIMARY_COLOR,
-                        groupValue: _character,
-                        onChanged: (String? value) {
-                          setState(() {
-                            _character = value ?? '';
-                          });
-                        },
+              RadioGroup<String>(
+                groupValue: _character,
+                onChanged: (String? value) {
+                  setState(() {
+                    _character = value ?? '';
+                  });
+                },
+                child: Column(
+                  children: <Widget>[
+                    Container(
+                      height: 40,
+                      child: ListTile(
+                        title: Text(trans(VIETNAMESE)),
+                        leading: Radio(
+                          value: "vi",
+                          activeColor: PRIMARY_COLOR,
+                        ),
                       ),
                     ),
-                  ),
-                  Container(
-                    height: 40,
-                    child: ListTile(
-                      title: Text(trans(ENGLISH)),
-                      leading: Radio(
-                        value: "en",
-                        activeColor: PRIMARY_COLOR,
-                        groupValue: _character,
-                        onChanged: (String? value) {
-                          setState(() {
-                            _character = value ?? '';
-                          });
-                        },
+                    Container(
+                      height: 40,
+                      child: ListTile(
+                        title: Text(trans(ENGLISH)),
+                        leading: Radio(
+                          value: "en",
+                          activeColor: PRIMARY_COLOR,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               SizedBox(height: 15),
               Row(

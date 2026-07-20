@@ -1,5 +1,4 @@
 import 'package:citizen_app/features/authentication/signin/presentation/signin_page.dart';
-import 'package:citizen_app/features/common/widgets/buttons/outline_custom_button.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:flutter/material.dart';
 

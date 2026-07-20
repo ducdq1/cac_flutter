@@ -5,12 +5,11 @@ import 'package:citizen_app/features/chat/model/user.dart';
 import 'package:citizen_app/features/chat/widget/message_widget.dart';
 import 'package:flutter/material.dart';
 
-import '../data.dart';
 
 class MessagesWidget extends StatelessWidget {
   final String chatsId;
-  final User toUser;
-  final User fromUser;
+  final User? toUser;
+  final User? fromUser;
 
   const MessagesWidget({
     required this.chatsId,
@@ -30,11 +29,11 @@ class MessagesWidget extends StatelessWidget {
               if (snapshot.hasError) {
                 return buildText('Không thể kết nối. Vui lòng thử lại sau');
               } else {
-                final messages = snapshot.data;
+                final messages = snapshot.data ?? <Message>[];
                 if (isCustomerUser()) {
                   Message ms = messages.first;
-                  if (ms.idUser != fromUser.idUser && ms.hasRead != true) {
-                       FirebaseApi.updateCustomerMessageHasRead(chatsId, ms.idMsg);
+                  if (ms.idUser != fromUser?.idUser && ms.hasRead != true) {
+                       FirebaseApi.updateCustomerMessageHasRead(chatsId, ms.idMsg ?? '');
                   }
                 }
 
@@ -44,7 +43,7 @@ class MessagesWidget extends StatelessWidget {
                     },
                     child: messages.isEmpty
                         ? buildText('Bạn chưa có tin nhắn nào với ' +
-                            toUser.name +
+                            (toUser?.name ?? '') +
                             '\n Bắt đầu trò chuyện nào')
                         : ListView.builder(
                             physics: BouncingScrollPhysics(),
@@ -55,9 +54,9 @@ class MessagesWidget extends StatelessWidget {
                               final message = messages[index];
                               return MessageWidget(
                                 message: message,
-                                isMe: message.idUser == fromUser.idUser,
+                                isMe: message.idUser == fromUser?.idUser,
                                 toUser: toUser,
-                                isLastMessage: message.idUser == toUser.idUser
+                                isLastMessage: message.idUser == toUser?.idUser
                                     ? isLastMessage(messages, index)
                                     : false,
                               );
@@ -69,7 +68,7 @@ class MessagesWidget extends StatelessWidget {
       );
 
   bool isLastMessage(List<Message> messages, int index) {
-    if (messages == null || messages.isEmpty) {
+    if (messages.isEmpty) {
       return false;
     }
 
@@ -82,7 +81,7 @@ class MessagesWidget extends StatelessWidget {
     //   }
     // }
 
-    if (index == 0 || messages[index - 1].idUser != toUser.idUser) {
+    if (index == 0 || messages[index - 1].idUser != toUser?.idUser) {
       return true;
     }
 

@@ -1,26 +1,17 @@
-import 'dart:convert';
 
 import 'package:citizen_app/core/network/network_info.dart';
 import 'package:citizen_app/features/paht/data/data_sources/data_sources.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_detail_model.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_model.dart';
 import 'package:citizen_app/features/paht/data/models/models.dart';
-import 'package:citizen_app/features/paht/data/models/product_model.dart';
 import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dart';
 import 'package:citizen_app/features/paht/data/models/search_product_model.dart';
 import 'package:citizen_app/features/paht/domain/entities/ckbg_entity.dart';
-import 'package:citizen_app/features/paht/domain/entities/comment_entity.dart';
 import 'package:citizen_app/features/paht/domain/repositories/repositories.dart';
 import 'package:citizen_app/features/paht/domain/usecases/create_ckbg.dart';
 import 'package:citizen_app/features/paht/domain/usecases/usecases.dart';
 import 'package:citizen_app/features/paht/presentation/pages/paht_detail_page.dart';
-import 'package:meta/meta.dart';
-import 'package:bloc/bloc.dart';
-import 'package:citizen_app/features/paht/data/models/paht_model.dart';
-import 'package:citizen_app/features/paht/domain/usecases/usecases.dart';
 
-import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 
 typedef Future<List<PahtModel>> _PublicOrPersonalChooser();
 typedef Future<List<StatusModel>> _StatusPublicOrStatusPersonalChooser();

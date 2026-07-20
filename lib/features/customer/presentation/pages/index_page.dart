@@ -2,18 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/core/resources/strings.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/signin_page.dart';
 import 'package:citizen_app/features/chat/api/firebase_api.dart';
 import 'package:citizen_app/features/chat/model/message.dart' as ms;
 import 'package:citizen_app/features/chat/model/user.dart';
 import 'package:citizen_app/features/chat/page/my_chat_page.dart';
 import 'package:citizen_app/features/common/blocs/blocs.dart';
-import 'package:citizen_app/features/common/dialogs/confirm_dialog.dart';
 import 'package:citizen_app/features/common/widgets/widgets.dart';
 import 'package:citizen_app/features/customer/presentation/bloc/notification/notification_bloc.dart';
 import 'package:citizen_app/features/customer/presentation/pages/products_page.dart';
@@ -25,16 +20,13 @@ import 'package:citizen_app/features/paht/data/repositories/paht_repository_impl
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
 import 'package:citizen_app/features/profile/presentation/pages/view_info_page.dart';
 import 'package:citizen_app/injection_container.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:citizen_app/core/routes/route_transitions.dart';
 import 'package:url_launcher/url_launcher.dart' as UrlLauncher;
 
-import '../../../../main.dart';
 
 const SIZE_ICON_BOTTOM_BAR = 28.0;
 const SIZE_ICON_FLOATING_BUTTON = 24.0;
@@ -54,8 +46,8 @@ class _IndexpageState extends State<Indexpage> {
   var _firebaseMessaging;
   FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
-  AndroidInitializationSettings initializationSettingsAndroid;
-  User myUser;
+  late AndroidInitializationSettings initializationSettingsAndroid;
+  User? myUser;
 
   // var streamController = StreamController<int>()
   //   ..sink.add(0); //cho nay sai roi, no return ve void
@@ -71,14 +63,13 @@ class _IndexpageState extends State<Indexpage> {
     // BlocProvider.of<BottomNavigationBloc>(context)
     //     .add(NotificationEvent(numBadge: badgeCount ++ ));
 
-    _firebaseMessaging = FirebaseMessaging();
+    _firebaseMessaging = FirebaseMessaging.instance;
     initFlutterLocalNotificationsPlugin();
-    String userName = pref.get('userName');
-    bool isLoginRequired = pref.getBool("isLoginRequired");
+    String userName = pref.get('userName').toString();
+    bool isLoginRequired = pref.getBool("isLoginRequired") ?? false;
     print(userName);
 
-    if (userName == null &&
-        isLoginRequired != null &&
+    if ((userName.isEmpty || userName == 'null') &&
         isLoginRequired == true) {
       Future.delayed(Duration.zero, () {
         Navigator.pushAndRemoveUntil(
@@ -101,51 +92,34 @@ class _IndexpageState extends State<Indexpage> {
       _firebaseMessaging.subscribeToTopic('allCustomer');
     }
 
-    if (userName != null) {
-      _firebaseMessaging.subscribeToTopic(userName);
-    }
+    _firebaseMessaging.subscribeToTopic(userName);
 
-    _firebaseMessaging.configure(
-      onMessage: (Map<String, dynamic> msg) async {
-        print("customer onMessage1: $msg");
-        print('badgeCount ' + badgeCount.toString());
-        badgeCount++;
-        updateBadgeData(badgeCount);
-        var payload = {};
-        if (Platform.isIOS) {
-          payload = {}; //{"orderId": msg["orderId"], "type": msg["type"]};
-          print('ios message');
-          showNotification(
-            title: msg['aps']['alert']['title'],
-            body: msg['aps']['alert']['body'],
-            payload: jsonEncode(payload),
-          );
-        } else {
-          showNotification(
-            title: msg['notification']['title'],
-            body: msg['notification']['body'],
-            payload: jsonEncode(payload),
-          );
-        }
-      },
-      onBackgroundMessage: myBackgroundMessageHandler,
-      onLaunch: (Map<String, dynamic> message) async {
-        print("onLaunch: $message");
-        Navigator.pushNamed(context, ROUTER_CUS_HOME_PAGE);
-      },
-      onResume: (Map<String, dynamic> message) async {
-        print("onResume: $message");
-        Navigator.pushNamed(context, ROUTER_CUS_HOME_PAGE);
-      },
-    );
+    // firebase_messaging v15: configure() đã bị xóa → dùng stream API.
+    // onBackgroundMessage được đăng ký 1 lần trong main().
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print("customer onMessage1: ${message.data}");
+      print('badgeCount ' + badgeCount.toString());
+      badgeCount++;
+      updateBadgeData(badgeCount);
+      var payload = {}; //{"orderId": msg["orderId"], "type": msg["type"]};
+      showNotification(
+        title: message.notification?.title,
+        body: message.notification?.body,
+        payload: jsonEncode(payload),
+      );
+    });
+    // onLaunch/onResume cũ = user mở app từ notification
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print("onMessageOpenedApp: ${message.data}");
+      Navigator.pushNamed(context, ROUTER_CUS_HOME_PAGE);
+    });
   }
 
   Future<bool> _onBackPressed() async {
     if (myUser != null) {
-      FirebaseApi.updateUserStatus(myUser.idUser, "offline");
+      FirebaseApi.updateUserStatus(myUser?.idUser, "offline");
     }
     exit(0);
-    return false;
   }
 
   void updateBadgeData(int vaue) {}
@@ -157,7 +131,7 @@ class _IndexpageState extends State<Indexpage> {
     bool isRequiredLogin = await repo.updateLastLogin(userName);
     pref.setBool("isLoginRequired", isRequiredLogin);
 
-    if (userName == null && isRequiredLogin == true) {
+    if ((userName.isEmpty || userName == 'null') && isRequiredLogin == true) {
       Future.delayed(Duration.zero, () {
         Navigator.pushAndRemoveUntil(
           context,
@@ -199,13 +173,11 @@ class _IndexpageState extends State<Indexpage> {
     final token = await _firebaseMessaging.getToken();
     print('token: ' + token.toString());
     initializationSettingsAndroid = AndroidInitializationSettings('app_icon');
-    final IOSInitializationSettings initializationSettingsIOS =
-        IOSInitializationSettings(
+    final DarwinInitializationSettings initializationSettingsIOS =
+        DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
-      onDidReceiveLocalNotification:
-          (int id, String title, String body, String payload) async {},
     );
 
     final InitializationSettings initializationSettings =
@@ -217,8 +189,8 @@ class _IndexpageState extends State<Indexpage> {
 
     await flutterLocalNotificationsPlugin.initialize(
       initializationSettings,
-      onSelectNotification: (String payload) async {
-        //selectNotificationSubject.add(payload);
+      onDidReceiveNotificationResponse: (NotificationResponse response) async {
+        //selectNotificationSubject.add(response.payload);
       },
     );
 
@@ -233,7 +205,7 @@ class _IndexpageState extends State<Indexpage> {
   }
 
   Future<void> showNotification(
-      {String title, String body, String payload}) async {
+      {String? title, String? body, String? payload}) async {
     var isCustomer = isCustomerUser();
     if (!isCustomer) {
       return;
@@ -242,7 +214,7 @@ class _IndexpageState extends State<Indexpage> {
     print(title.toString());
     const AndroidNotificationDetails androidPlatformChannelSpecifics =
         AndroidNotificationDetails(
-            'cac_app_id', 'cac_app_channel', 'show notification',
+            'cac_app_id', 'cac_app_channel', channelDescription: 'show notification',
             importance: Importance.max,
             priority: Priority.high,
             ticker: 'ticker');
@@ -266,14 +238,14 @@ class _IndexpageState extends State<Indexpage> {
     myUser = await FirebaseApi.getMyUser();
     bool isCustomer = isCustomerUser();
     if (isCustomer && myUser != null) {
-      await FirebaseApi.checkHasMessage(myUser.idUser, myUser);
+      await FirebaseApi.checkHasMessage(myUser?.idUser ?? '', myUser!);
     }
 
     try {
-      FirebaseApi.getMessages(myUser.idUser).listen((event) {
+      FirebaseApi.getMessages(myUser?.idUser ?? '').listen((event) {
         ms.Message message = event.first;
         if (indexTab != 2 &&
-            message.idUser != myUser.idUser &&
+            message.idUser != myUser?.idUser &&
             message.hasRead != true) {
           singleton<NotificationBloc>().add(NotificationEvent(1));
         } else {
@@ -283,7 +255,7 @@ class _IndexpageState extends State<Indexpage> {
     } catch (e) {}
   }
 
-  void handleRefresh(context, {int indexTab}) {}
+  void handleRefresh(context, {int? indexTab}) {}
 
   @override
   Widget build(BuildContext context) {
@@ -307,8 +279,12 @@ class _IndexpageState extends State<Indexpage> {
       ],
       child: BlocBuilder<BottomNavigationBloc, BottomNavigationState>(
         builder: (BuildContext context, BottomNavigationState state) {
-          return WillPopScope(
-            onWillPop: _onBackPressed,
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (bool didPop, dynamic result) {
+              if (didPop) return;
+              _onBackPressed();
+            },
             child: Scaffold(
               backgroundColor: PRIMARY_COLOR,
               appBar: AppBarHomeWidget(),
@@ -474,7 +450,7 @@ class _IndexpageState extends State<Indexpage> {
                         ),
                         iconSize: 65,
                         onPressed: () {
-                          UrlLauncher.launch("https://zalo.me/0865181579");
+                          UrlLauncher.launchUrl(Uri.parse("https://zalo.me/0865181579"));
                         },
                       ),
                     )),
@@ -490,7 +466,7 @@ class _IndexpageState extends State<Indexpage> {
                       ),
                       iconSize: 70,
                       onPressed: () {
-                        UrlLauncher.launch("tel://02363812805");
+                        UrlLauncher.launchUrl(Uri.parse("tel://02363812805"));
                       },
                     ),
                   ),

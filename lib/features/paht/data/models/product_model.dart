@@ -2,6 +2,7 @@ import 'package:citizen_app/features/paht/data/models/image_model.dart';
 import 'package:citizen_app/features/paht/data/models/tonkho_model.dart';
 import 'package:citizen_app/features/paht/domain/entities/product_entity.dart';
 
+// ignore: must_be_immutable
 class ProductModel extends ProductEntity {
   ProductModel(
       {int? productId,

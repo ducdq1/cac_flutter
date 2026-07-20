@@ -2,7 +2,7 @@ part of 'home_page_bloc.dart';
 
 abstract class HomePageState extends Equatable {
   final AppModuleModel? appModules;
-  const HomePageState({required this.appModules});
+  const HomePageState({this.appModules});
 
   @override
   List<Object?> get props => [];
@@ -13,7 +13,7 @@ class HomePageInitial extends HomePageState {}
 class HomePageLoading extends HomePageState {}
 
 class HomePageFailure extends HomePageState {
-  final dynamic? error;
+  final dynamic error;
 
   HomePageFailure({required this.error});
   @override

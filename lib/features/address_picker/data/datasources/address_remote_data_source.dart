@@ -6,7 +6,6 @@ import 'package:citizen_app/features/address_picker/data/models/province_model.d
 import 'package:citizen_app/features/address_picker/data/models/ward_model.dart';
 import 'package:citizen_app/features/address_picker/domain/entities/address_entity.dart';
 import 'package:citizen_app/features/address_picker/domain/usecases/address_command_exp.dart';
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class AddressRemoteDataSource {
@@ -28,8 +27,6 @@ class AddressRemoteDataSource {
       case AddressType.province:
         url = url + '/provinces';
         break;
-      default:
-        throw Exception('Address type did not match...');
     }
 
     print(url);
@@ -43,22 +40,17 @@ class AddressRemoteDataSource {
               final ward = WardModel.fromJson(item);
               return ward;
             }).toList();
-            break;
           case AddressType.district:
             return jsonBody.map((item) {
               final district = DistrictModel.fromJson(item);
-              
+
               return district;
             }).toList();
-            break;
           case AddressType.province:
             return jsonBody.map((item) {
               final province = ProvinceModel.fromJson(item);
               return province;
             }).toList();
-            break;
-          default:
-            throw Exception('Address type did not match...');
         }
       } else {
         throw Exception(

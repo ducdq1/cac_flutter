@@ -53,7 +53,7 @@ class _ToggleNotificationWidgetState extends State<ToggleNotificationWidget> {
           Switch(
             materialTapTargetSize: MaterialTapTargetSize.padded,
             value: _isSwitched,
-            activeColor: Colors.white,
+            activeThumbColor: Colors.white,
             activeTrackColor: PRIMARY_COLOR,
             onChanged: (bool value) {
               setState(() {

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart' as UrlLauncher;
 class ProfileHeaderWidget extends StatelessWidget {
   final String name;
-  final User user;
+  final User? user;
 
   const ProfileHeaderWidget({
     required this.name,
@@ -36,8 +36,8 @@ class ProfileHeaderWidget extends StatelessWidget {
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
-                        user.phone !=null && user.phone.isNotEmpty ?  Text(
-                      user.phone,
+                        user?.phone != null && (user?.phone ?? "").isNotEmpty ?  Text(
+                      user?.phone ?? "",
                       style: TextStyle(
                         fontSize: 18,
                         color: Colors.white,
@@ -47,12 +47,12 @@ class ProfileHeaderWidget extends StatelessWidget {
                     ):SizedBox(width: 4),
                   ]),
                 ),
-                user.phone !=null && user.phone.isNotEmpty ? Row(
+                user?.phone != null && (user?.phone ?? "").isNotEmpty ? Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     InkWell(child: buildIcon(Icons.call),onTap: () async {
-                      if(await UrlLauncher.canLaunch("tel://"+user.phone)) {
-                        UrlLauncher.launch("tel://"+user.phone);
+                      if(await UrlLauncher.canLaunchUrl(Uri.parse("tel://"+(user?.phone ?? "")))) {
+                        UrlLauncher.launchUrl(Uri.parse("tel://"+(user?.phone ?? "")));
                       }
                     },),
                     //SizedBox(width: 12),

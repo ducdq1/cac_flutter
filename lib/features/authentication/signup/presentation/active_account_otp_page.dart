@@ -1,8 +1,6 @@
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_bloc.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_event.dart';
 import 'package:citizen_app/features/authentication/signup/presentation/bloc/active_account_state.dart';
@@ -199,9 +197,6 @@ class _ActiveAccountOtpPageState extends State<ActiveAccountOtpPage>
           .pushNamedAndRemoveUntil(ROUTER_SIGNIN, (route) => false);
     } else {
       if (_formKey.currentState?.validate() ?? false) {
-        final auth =
-            (BlocProvider.of<AuthBloc>(context).state as AuthenticatedState)
-                .auth;
         BlocProvider.of<ActiveAccountBloc>(context).add(
           ActiveAccountByOtpEvent(
             phone: '',

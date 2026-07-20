@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-import 'dart:ui';
 
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
@@ -22,13 +20,10 @@ import 'package:citizen_app/features/paht/domain/entities/business_hour_entity.d
 import 'package:citizen_app/features/paht/domain/usecases/create_issue_paht.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/create_issue_bloc/create_issue_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/pages/product_search.dart';
-import 'package:citizen_app/features/paht/presentation/pages/create_ckbg_page.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/ckbg_list_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/paht_list_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/quotation_detail_item_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -55,7 +50,10 @@ class PahtCreateIssue extends StatefulWidget {
 class _PahtCreateIssueState extends State<PahtCreateIssue>
     with SingleTickerProviderStateMixin
     implements OnButtonClickListener {
-  static const platform = const MethodChannel('citizens.app/media_picker_ios');
+  // ignore: unused_field
+  late FocusNode _contentFocusNode;
+  // ignore: unused_field
+  late TextEditingController _webController;
 
   List<int> listMediaDeleted = [];
   late int currentAlbumIndex;
@@ -65,22 +63,15 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
   late TextEditingController _poiNameController;
   late TextEditingController _phoneNumberController;
   late TextEditingController _addressController;
-  late TextEditingController _webController;
   late TextEditingController saledDateController;
-  late FocusNode _contentFocusNode;
-  late FocusNode _focusNodeError;
   late GlobalKey<FormState> _formKey;
-  late String _poiTypeValue;
-  bool _isSubmitted = false;
   late ScrollController scrollController;
   late FocusNode _poiNameFocusNode;
   late FocusNode _addressFocusNode;
   late FocusNode _phoneNumberFocusNode;
-  late FocusNode _webFocusNode;
   late ScrollController parentScrollController;
   late PahtModel pahtModel;
 
-  String _error = 'No Error Dectected';
   List<QuotationDetailModel> listQuotationDetailModel = [];
   final prefs = singleton<SharedPreferences>();
   late int imageIdSelected;
@@ -90,11 +81,6 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
 
   bool _isKhachHangLe = true;
   bool _isUpdateAble = true;
-  Map<String, dynamic> _chosenLocation = {
-    'address': '',
-    'latitude': null,
-    'longitude': null
-  };
 
   late UpdatePahtArgument args;
 
@@ -260,9 +246,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                   ],
                 ),
         ),
-        title: args == null
-            ? 'Tạo báo giá'
-            : _isUpdateAble
+        title: _isUpdateAble
                 ? 'Cập nhật báo giá'
                 : 'Chi tiết báo giá',
         centerTitle: true,
@@ -278,9 +262,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
               //Navigator.pop(context);
               Navigator.of(context, rootNavigator: true).pop('dialog');
               Fluttertoast.showToast(
-                  msg: args == null
-                      ? 'Tạo báo giá thành công'
-                      : 'Cập nhật báo giá thành công');
+                  msg: 'Cập nhật báo giá thành công');
 
               Navigator.pop(context, true);
             }
@@ -295,13 +277,9 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
               } else {
                 Navigator.of(context, rootNavigator: true).pop('dialog');
                 Fluttertoast.showToast(
-                    msg: state.error.message.toString() != null
-                        ? (state.error.message.toString() == "Connection failed"
+                    msg: (state.error.message.toString() == "Connection failed"
                             ? trans(ERROR_CONNECTION_FAILED)
-                            : state.error.message.toString())
-                        : args == null
-                            ? 'Tạo báo giá thất bại'
-                            : 'Cập nhật báo giá thất bại');
+                            : state.error.message.toString()));
               }
             }
           },
@@ -350,7 +328,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.grey.withOpacity(0.5),
+                            color: Colors.grey.withValues(alpha: 0.5),
                             spreadRadius: 10,
                             blurRadius: 7,
                             offset: Offset(0, 3), // changes position of shadow
@@ -425,9 +403,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                           EmptyValidate(),
                         ],
                         focusError: (FocusNode focusNode) {
-                          if (_focusNodeError == null) {
-                            _focusNodeError = focusNode;
-                          }
+                          
                         },
                       )),
                 )
@@ -667,9 +643,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
           Container(
             width: 142,
             child: PrimaryButton(
-                label: args == null
-                    ? trans(TEXT_CREATE_ISSUE_BUTTON)
-                    : trans(TEXT_UPDATE_ISSUE_BUTTON),
+                label: trans(TEXT_UPDATE_ISSUE_BUTTON),
                 ctx: this,
                 id: 'primary_btn'),
           )
@@ -904,7 +878,7 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
                 quotationParams: QuotationParams(
                     quotation: PahtModel(
                         quotationID:
-                            pahtModel == null ? null : pahtModel.quotationID,
+                            pahtModel.quotationID,
                         type: _isKhachHangLe ? 0 : 1,
                         cusName: _poiNameController.text.trim(),
                         cusAddress: _addressController.text.trim(),
@@ -1037,8 +1011,3 @@ class _PahtCreateIssueState extends State<PahtCreateIssue>
   }
 }
 
-Future<bool> _checkPermission() async {
-  final permission = Platform.isIOS ? Permission.photos : Permission.storage;
-  final status = await permission.request();
-  return status.isGranted;
-}

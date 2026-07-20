@@ -1,9 +1,7 @@
-import 'package:citizen_app/core/resources/colors.dart';
 import 'package:citizen_app/features/chat/api/firebase_api.dart';
 import 'package:citizen_app/features/chat/model/user.dart';
 import 'package:citizen_app/features/chat/widget/messages_widget.dart';
 import 'package:citizen_app/features/chat/widget/new_message_widget.dart';
-import 'package:citizen_app/features/chat/widget/profile_header_widget.dart';
 import 'package:flutter/material.dart';
 
 class MyChatPage extends StatefulWidget {
@@ -16,16 +14,16 @@ class MyChatPage extends StatefulWidget {
 }
 
 class _MyChatPageState extends State<MyChatPage> {
-  String myId;
-  User myUser;
-  User toUser;
+  late String myId;
+  User? myUser;
+  late User toUser;
 
   @override
   void initState() {
     super.initState();
   }
 
-  Future<User> initFirebaseData() async {
+  Future<User?> initFirebaseData() async {
     if(myUser !=null){
       return myUser;
     }
@@ -44,7 +42,7 @@ class _MyChatPageState extends State<MyChatPage> {
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.of(context).size.height - 260,
-      child: FutureBuilder<User>(
+      child: FutureBuilder<User?>(
         future: initFirebaseData(),
         builder: (_, snap) {
           if (snap.hasData) {
@@ -61,12 +59,12 @@ class _MyChatPageState extends State<MyChatPage> {
                       ),
                     ),
                     child: MessagesWidget(
-                        chatsId: myUser.idUser,
+                        chatsId: myUser?.idUser ?? '',
                         toUser: toUser,
                         fromUser: myUser),
                   ),
                 ),
-                NewMessageWidget(idUser: myUser.idUser, myUser: myUser,toUser: toUser),
+                NewMessageWidget(idUser: myUser?.idUser ?? '', myUser: myUser,toUser: toUser),
               ],
             );
           } else {

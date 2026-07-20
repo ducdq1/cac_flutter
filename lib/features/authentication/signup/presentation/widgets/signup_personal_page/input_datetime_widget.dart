@@ -1,6 +1,5 @@
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/validate.dart';
-import 'package:citizen_app/features/common/widgets/inputs/c_input_decoration.dart';
 import 'package:citizen_app/features/common/widgets/inputs/text_form_field_custom.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';

@@ -1,43 +1,30 @@
-import 'package:citizen_app/core/resources/colors.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/painting.dart';
-import 'package:citizen_app/core/resources/strings.dart';
-import 'package:citizen_app/core/resources/strings.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 
 Color getColor(int statusId) {
   switch (statusId) {
     case 0:
       return WAITING_STATUS_COLOR;
-      break;
     case 1:
       return VERIFIED_STATUS_COLOR;
-      break;
     case 2:
       return DENIED_STATUS_COLOR;
-      break;
     case 3:
       return PROCESSING_STATUS_COLOR;
-      break;
     case 4:
       return PROCESSING_STATUS_COLOR;
-      break;
     case 5:
       return PROCESSING_STATUS_COLOR;
-      break;
     case 6:
       return RESOLVED_STATUS_COLOR;
-      break;
     case 7:
       return DENIED_STATUS_COLOR;
-      break;
     case 8:
       return CANCELED_STATUS_COLOR;
-      break;
 
     default:
       return Color(0xff353739);
-      break;
   }
 }
 
@@ -65,22 +52,17 @@ String getIconNewsVerificationFromStatusId(int statusId) {
   switch (statusId) {
     case 0:
       return SVG_ASSETS_PATH + 'icon_waiting_news.svg';
-      break;
 
     case 1:
       return SVG_ASSETS_PATH + 'icon_received.svg';
-      break;
     case 2:
       return SVG_ASSETS_PATH + 'icon_verified_news.svg';
-      break;
 
     case 3:
       return SVG_ASSETS_PATH + 'icon_canceled.svg';
-      break;
 
     default:
       return SVG_ASSETS_PATH + 'icon_processing.svg';
-      break;
   }
 }
 
@@ -88,23 +70,18 @@ Color getColorNewsVerificationFromStatusId(int statusId) {
   switch (statusId) {
     case 0:
       return WAITING_STATUS_COLOR;
-      break;
 
     case 1:
       return RECEIVED_STATUS_COLOR;
-      break;
 
     case 2:
       return VERIFIED_STATUS_COLOR;
-      break;
 
     case 3:
       return CANCELED_STATUS_COLOR;
-      break;
 
     default:
       return PROCESSING_STATUS_COLOR;
-      break;
   }
 }
 

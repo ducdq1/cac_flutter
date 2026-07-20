@@ -33,6 +33,7 @@ Future<void> dependencyInjectionsPaht(GetIt singleton) async {
   singleton.registerLazySingleton(() => GetDetailedPaht(singleton()));
   singleton.registerLazySingleton(() => CreateIssuePaht(singleton()));
   singleton.registerLazySingleton(() => CreateCKBG(singleton()));
+  singleton.registerLazySingleton(() => GetCKBGDetail(singleton()));
   singleton.registerLazySingleton(() => GetQuotationDetail(singleton()));
   singleton.registerLazySingleton(() => DeletePaht(singleton()));
   singleton.registerLazySingleton(() => UpdatePaht(singleton()));

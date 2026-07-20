@@ -1,14 +1,12 @@
-import 'dart:math';
 
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
-import 'dart:math';
 
 class CitizensMenuItemWidget extends StatefulWidget {
-  final String label;
-  final String icon;
-  final String needRedirect;
-  final Function onPress;
+  final String? label;
+  final String? icon;
+  final String? needRedirect;
+  final Function? onPress;
 
   CitizensMenuItemWidget(
       {this.label, this.icon, this.onPress, this.needRedirect});
@@ -21,7 +19,7 @@ class _CitizensMenuItemWidgetState extends State<CitizensMenuItemWidget> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        widget.onPress();
+        widget.onPress?.call();
       },
       child: Column(
         //mainAxisSize: MainAxisSize.min,
@@ -31,7 +29,7 @@ class _CitizensMenuItemWidgetState extends State<CitizensMenuItemWidget> {
             height: 140,
             width: 140,
             decoration: BoxDecoration(
-              color: Color(0xffE6EFF3).withOpacity(0.6),
+              color: Color(0xffE6EFF3).withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(30),
             ),
             child: Center(
@@ -49,7 +47,7 @@ class _CitizensMenuItemWidgetState extends State<CitizensMenuItemWidget> {
                   SizedBox(
                     width: (MediaQuery.of(context).size.width - 120) / 3,
                     child: Text(
-                      widget.label.replaceAll("\n", "\n").replaceAll("/n", "\n"),
+                      (widget.label ?? '').replaceAll("\n", "\n").replaceAll("/n", "\n"),
                       style: TextStyle(
                         fontSize: 13 ,
                         color: PRIMARY_TEXT_COLOR,

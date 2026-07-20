@@ -31,7 +31,7 @@ class AppServiceModel extends AppServiceEntity {
 
   factory AppServiceModel.fromJson(Map<String, dynamic> json) {
     return AppServiceModel(
-      id: json['id'] as num,
+      id: json['id'] as int?,
       name: json['name'].toString(),
       icon: json['icon'].toString(),
       serviceType: json['serviceType'].toString(),

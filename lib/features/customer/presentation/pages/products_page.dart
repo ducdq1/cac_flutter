@@ -1,23 +1,10 @@
 import 'dart:async';
 
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/routers.dart';
-import 'package:citizen_app/core/resources/strings.dart';
-import 'package:citizen_app/features/common/widgets/failure_widget/no_network_failure_widget.dart';
-import 'package:citizen_app/features/customer/presentation/bloc/productCategory/product_category_bloc.dart';
 import 'package:citizen_app/features/customer/presentation/pages/product_category_page.dart';
-import 'package:citizen_app/features/customer/presentation/widgets/product_category_list_widget.dart';
-import 'package:citizen_app/features/home/presentation/pages/widgets/citizens_menu_item_widget.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'cus_product_search.dart';
 import 'package:citizen_app/features/customer/presentation/pages/cus_product_search.dart' as productSearch;
 class ProductsPage extends StatefulWidget {
   @override
@@ -25,7 +12,8 @@ class ProductsPage extends StatefulWidget {
 }
 
 class _ProductsPageState extends State<ProductsPage> {
-  Completer<void> _refreshCompleter;
+  // ignore: unused_field
+  late Completer<void> _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
   final scrollThreshold = 200.0;
@@ -142,16 +130,16 @@ class _ProductsPageState extends State<ProductsPage> {
     );
   }
 
-  Widget getItem({String label, Function onPress, String icon}) {
+  Widget getItem({String? label, Function? onPress, String? icon}) {
     return Card(
       shape:  RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(17.0),
       ),
-      shadowColor: Colors.indigoAccent.withOpacity(0.3),
+      shadowColor: Colors.indigoAccent.withValues(alpha: 0.3),
       elevation: 20,
       child: InkWell(
         onTap: () {
-          onPress();
+          onPress?.call();
         },
         child: Column(
           //mainAxisSize: MainAxisSize.min,
@@ -161,7 +149,7 @@ class _ProductsPageState extends State<ProductsPage> {
               height: 180,
               width: 140,
               decoration: BoxDecoration(
-                color: Color(0xffE6EFF3).withOpacity(0.6),
+                color: Color(0xffE6EFF3).withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(17),
               ),
               child: Column(
@@ -181,7 +169,7 @@ class _ProductsPageState extends State<ProductsPage> {
                   SizedBox(height: 15),
                   SizedBox(
                     child: Text(
-                      label.replaceAll("\n", "\n").replaceAll("/n", "\n"),
+                      (label ?? "").replaceAll("\n", "\n").replaceAll("/n", "\n"),
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.indigo,

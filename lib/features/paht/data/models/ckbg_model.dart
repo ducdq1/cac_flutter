@@ -1,9 +1,6 @@
-import 'package:citizen_app/features/paht/data/models/business_hour_model.dart';
-import 'package:citizen_app/features/paht/data/models/place_images_model.dart';
 import 'package:citizen_app/features/paht/domain/entities/ckbg_entity.dart';
-import 'package:citizen_app/features/paht/domain/entities/paht_entity.dart';
-import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
 
+// ignore: must_be_immutable
 class CKBGModel extends CKBGEntity {
   CKBGModel({int? ckbgId,
     String? ckbgNumber,

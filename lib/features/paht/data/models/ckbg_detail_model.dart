@@ -1,11 +1,7 @@
 import 'package:citizen_app/features/paht/data/models/image_model.dart';
-import 'package:citizen_app/features/paht/data/models/tonkho_model.dart';
 import 'package:citizen_app/features/paht/domain/entities/ckbg_detail_entity.dart';
-import 'package:citizen_app/features/paht/domain/entities/image_entity.dart';
-import 'package:citizen_app/features/paht/domain/entities/product_entity.dart';
-import 'package:citizen_app/features/paht/domain/entities/quatation_detail_entity.dart';
-import 'package:intl/intl.dart';
 
+// ignore: must_be_immutable
 class CKBGDetailModel extends CKBGDetailEntity {
   CKBGDetailModel({int? ckbgId,
     int? ckbgDetailId,

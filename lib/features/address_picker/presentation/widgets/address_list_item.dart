@@ -30,7 +30,7 @@ class AddressListItem extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(
                 bottom: BorderSide(
-                    color: BORDER_COLOR.withOpacity(0.2), width: 0.8)),
+                    color: BORDER_COLOR.withValues(alpha: 0.2), width: 0.8)),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

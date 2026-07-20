@@ -35,7 +35,6 @@ class AccountRepositoryImpl implements AccountRepository {
         otpCode: otpCode, phone: phone, password: password);
   }
 
-  @override
   String? otpCode;
 
   @override

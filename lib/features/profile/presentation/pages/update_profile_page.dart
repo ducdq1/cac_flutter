@@ -1,11 +1,8 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/address_picker/data/models/district_model.dart';
 import 'package:citizen_app/features/address_picker/data/models/province_model.dart';
 import 'package:citizen_app/features/address_picker/data/models/ward_model.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
 import 'package:citizen_app/features/common/dialogs/loading_dialog.dart';
 import 'package:citizen_app/features/profile/data/models/update_profile_model.dart';
 import 'package:citizen_app/features/profile/presentation/bloc/update_profile_bloc.dart';
@@ -76,9 +73,7 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
   /// It helps parrent can call some method from child
   /// [Child] should be a statefull widget and [state]
   void _onConnect(State state) {
-    if (_formAddressState == null) {
-      _formAddressState = state;
-    }
+    
   }
 
   @override

@@ -1,6 +1,3 @@
-import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
 

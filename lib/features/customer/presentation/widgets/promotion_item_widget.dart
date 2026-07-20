@@ -1,14 +1,6 @@
-import 'package:citizen_app/app_localizations.dart';
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/common/utils.dart';
-import 'package:citizen_app/core/functions/handle_time.dart';
 import 'package:citizen_app/features/customer/data/models/promotion_model.dart';
-import 'package:citizen_app/features/paht/data/models/paht_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 const DESCRIPTION_COLOR = Color(0xff353739);
@@ -66,17 +58,17 @@ class PromotionItemWidget extends StatelessWidget {
                                 //height: 130,
                                 fit: BoxFit.cover,
                                 errorBuilder: (BuildContext context, Object exception,
-                                    StackTrace stackTrace) {
+                                    StackTrace? stackTrace) {
                                   return Image.asset(IMAGE_ASSETS_PATH + 'banner_new4.png',
                                     fit: BoxFit.cover,
                                    // height: 120,
                                   );
                                 },
                                 loadingBuilder: (BuildContext context, Widget child,
-                                    ImageChunkEvent loadingProgress) {
+                                    ImageChunkEvent? loadingProgress) {
                                   if (loadingProgress == null) return child;
                                   return Container(
-                                    color: Color(0xffE6EFF3).withOpacity(0.6),
+                                    color: Color(0xffE6EFF3).withValues(alpha: 0.6),
                                     width: (MediaQuery.of(context).size.width - 70) / 3,
                                     //height: 150,
                                     child: Padding(
@@ -93,7 +85,7 @@ class PromotionItemWidget extends StatelessWidget {
                                                 value: loadingProgress.expectedTotalBytes !=
                                                     null
                                                     ? loadingProgress.cumulativeBytesLoaded /
-                                                    loadingProgress.expectedTotalBytes
+                                                    loadingProgress.expectedTotalBytes!
                                                     : null,
                                               )),
                                         )),
@@ -127,7 +119,7 @@ class PromotionItemWidget extends StatelessWidget {
                                         ),
                                         Expanded(
                                           child: Text(
-                                            model.name == null ? '' : model.name,
+                                            model.name ?? '',
                                             style: GoogleFonts.inter(
                                               fontSize: FONT_EX_MIDDLE,
                                               color: DESCRIPTION_COLOR,
@@ -147,9 +139,7 @@ class PromotionItemWidget extends StatelessWidget {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              model.description == null
-                                                  ? ''
-                                                  : model.description,
+                                              model.description ?? '',
                                               style: GoogleFonts.inter(
                                                   color: DESCRIPTION_COLOR,
                                                   fontSize: FONT_MIDDLE,

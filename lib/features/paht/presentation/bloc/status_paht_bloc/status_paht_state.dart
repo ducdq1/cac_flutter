@@ -12,7 +12,7 @@ class StatusPahtInitial extends StatusPahtState {}
 class StatusPahtLoading extends StatusPahtState {}
 
 class StatusPahtFailure extends StatusPahtState {
-  final dynamic? error;
+  final dynamic error;
 
   StatusPahtFailure({required this.error});
   @override

@@ -1,6 +1,5 @@
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/core/resources/values.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
 import 'package:citizen_app/features/common/utils.dart';
 import 'package:citizen_app/features/common/widgets/buttons/outline_custom_button.dart';
@@ -8,7 +7,6 @@ import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart'
 import 'package:citizen_app/features/paht/domain/entities/business_hour_entity.dart';
 import 'package:citizen_app/features/paht/presentation/pages/business_hour_page.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/input_open_time_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -42,42 +40,40 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
   }
 
   initValue(BusinessHourArgument args) async {
-    if (args != null) {
-      BUSINESS_HOUR = args.businessHour ?? [];
-      listDayChoosed.add(args.dayEdit ?? 0);
-      for (int i = 0; i < BUSINESS_HOUR.length; i++) {
-        if (args.dayEdit == BUSINESS_HOUR[i].day) {
-          switch (BUSINESS_HOUR[i].status) {
-            case CLOSE_STATUS:
-              setState(() {
-                _isCloseHourChecked = true;
-                _isOpenHourChecked = false;
-                _isVisible.value = false;
-              });
-              break;
-            case OPEN_ALL_DAY_STATUS:
-              setState(() {
-                _isOpenHourChecked = true;
-                _isCloseHourChecked = false;
-                _isVisible.value = false;
-              });
-              break;
-            case OPEN_TIME_STATUS:
-              setState(() {
-                _isVisible.value = true;
-                openTimeSelected =
-                    getTimeOfDayFroData(BUSINESS_HOUR[i].openTime ?? '');
-                closeTimeSelected =
-                    getTimeOfDayFroData(BUSINESS_HOUR[i].closeTime ?? '');
-                if (!_isCloseHourChecked && !_isOpenHourChecked) {
-                  _openTimeController.text =
-                      openTimeSelected?.format(context).toString() ?? '';
-                  _closeTimeController.text =
-                      closeTimeSelected?.format(context).toString() ?? '';
-                }
-              });
-              break;
-          }
+    BUSINESS_HOUR = args.businessHour ?? [];
+    listDayChoosed.add(args.dayEdit ?? 0);
+    for (int i = 0; i < BUSINESS_HOUR.length; i++) {
+      if (args.dayEdit == BUSINESS_HOUR[i].day) {
+        switch (BUSINESS_HOUR[i].status) {
+          case CLOSE_STATUS:
+            setState(() {
+              _isCloseHourChecked = true;
+              _isOpenHourChecked = false;
+              _isVisible.value = false;
+            });
+            break;
+          case OPEN_ALL_DAY_STATUS:
+            setState(() {
+              _isOpenHourChecked = true;
+              _isCloseHourChecked = false;
+              _isVisible.value = false;
+            });
+            break;
+          case OPEN_TIME_STATUS:
+            setState(() {
+              _isVisible.value = true;
+              openTimeSelected =
+                  getTimeOfDayFroData(BUSINESS_HOUR[i].openTime ?? '');
+              closeTimeSelected =
+                  getTimeOfDayFroData(BUSINESS_HOUR[i].closeTime ?? '');
+              if (!_isCloseHourChecked && !_isOpenHourChecked) {
+                _openTimeController.text =
+                    openTimeSelected?.format(context).toString() ?? '';
+                _closeTimeController.text =
+                    closeTimeSelected?.format(context).toString() ?? '';
+              }
+            });
+            break;
         }
       }
     }
@@ -193,10 +189,10 @@ class _BusinessHourEditPageState extends State<BusinessHourEditPage>
                           border: Border.all(
                               width: 0.3,
                               color: listDayChoosed.contains(i)
-                                  ? PRIMARY_COLOR.withOpacity(0.5)
-                                  : PRIMARY_TEXT_COLOR.withOpacity(0.5)),
+                                  ? PRIMARY_COLOR.withValues(alpha: 0.5)
+                                  : PRIMARY_TEXT_COLOR.withValues(alpha: 0.5)),
                           color: listDayChoosed.contains(i)
-                              ? PRIMARY_COLOR.withOpacity(0.04)
+                              ? PRIMARY_COLOR.withValues(alpha: 0.04)
                               : Colors.white),
                       child: Center(
                           child: Text(getDayShortName(i),

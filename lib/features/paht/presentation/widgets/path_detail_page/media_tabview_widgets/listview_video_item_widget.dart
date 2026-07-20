@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/paht/presentation/pages/video_player_page.dart';
@@ -21,9 +20,9 @@ class _ListViewVideoItemWidgetState extends State<ListViewVideoItemWidget> {
 
   @override
   void initState() {
-    _controller = VideoPlayerController.network(
+    _controller = VideoPlayerController.networkUrl(
       // widget.url ??
-      'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
+      Uri.parse('https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'),
     );
     _initializeVideoPlayerFuture = _controller.initialize();
     _controller.setLooping(true);

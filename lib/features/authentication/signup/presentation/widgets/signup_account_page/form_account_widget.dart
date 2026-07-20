@@ -1,11 +1,8 @@
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
 import 'package:citizen_app/core/utils/validate/password_validate.dart';
 import 'package:citizen_app/core/utils/validate/phone_validate.dart';
-import 'package:citizen_app/features/common/widgets/inputs/input_validate_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:citizen_app/features/common/widgets/inputs/input_validate_custom_widget.dart';

@@ -4,7 +4,6 @@ import 'package:citizen_app/core/network/network_request.dart';
 import 'package:citizen_app/core/resources/api.dart';
 import 'package:citizen_app/features/authentication/signin/data/models/auth_model.dart';
 import 'package:citizen_app/features/authentication/signin/domain/entities/auth_entity.dart';
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 abstract class OtpDataSource {

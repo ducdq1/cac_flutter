@@ -1,4 +1,3 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
@@ -159,7 +158,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
 
   @override
   void scroll() {
-    if (_keyError != null && context != null) {
+    if (_keyError != null) {
       RenderBox box = _keyError!.currentContext!.findRenderObject() as RenderBox;
       Offset position = box.localToGlobal(Offset.zero);
       final _currentPosition = position.dy;
@@ -214,17 +213,16 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
           await _addressControll.addressCommands[addressType]!.execute(parentId ?? 0);
       print('result:');
       print(addrs);
-      if (addrs != null) {
-        for (var addr in addrs) {
-          if (addr.id == int.tryParse(address)) {
-            return addr;
-          }
+      for (var addr in addrs) {
+        if (addr.id == int.tryParse(address)) {
+          return addr;
         }
       }
     } catch (e) {
       print(e);
       throw e;
     }
+    return null;
   }
 
   /// Load name init for address input fields
@@ -232,7 +230,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
   /// [province], [district], [ward]
   Future<void> _initAddress() async {
     try {
-      if (widget.permanentProvinceValueDefault?.isNotEmpty ?? false) {
+      if (widget.permanentProvinceValueDefault.isNotEmpty) {
         _permanentProvince = await _compareAddress(
           -1,
           AddressType.province,
@@ -240,7 +238,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
         );
         widget.permanentProvinceController.text = _permanentProvince?.name ?? "";
         if (_permanentProvince != null &&
-            (widget.permanentDistrictValueDefault?.isNotEmpty ?? false)) {
+            (widget.permanentDistrictValueDefault.isNotEmpty)) {
           _permanentDistrict = await _compareAddress(
             _permanentProvince!.id,
             AddressType.district,
@@ -249,7 +247,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
           widget.permanentDistrictController.text = _permanentDistrict?.name ?? "";
 
           if (_permanentDistrict != null &&
-              (widget.permanentWardValueDefault?.isNotEmpty ?? false)) {
+              (widget.permanentWardValueDefault.isNotEmpty)) {
             _permanentWard = await _compareAddress(
               _permanentDistrict!.id,
               AddressType.ward,
@@ -260,7 +258,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
         }
       }
 
-      if (widget.currentProvinceValueDefault?.isNotEmpty ?? false) {
+      if (widget.currentProvinceValueDefault.isNotEmpty) {
         _currentProvince = await _compareAddress(
           -1,
           AddressType.province,
@@ -268,7 +266,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
         );
         widget.currentProvinceController.text = _currentProvince?.name ?? "";
         if (_currentProvince != null &&
-            (widget.currentDistrictValueDefault?.isNotEmpty ?? false)) {
+            (widget.currentDistrictValueDefault.isNotEmpty)) {
           _currentDistrict = await _compareAddress(
             _currentProvince!.id,
             AddressType.district,
@@ -277,7 +275,7 @@ class _FormAddressWidgetState extends State<FormAddressWidget>
           widget.currentDistrictController.text = _currentDistrict?.name ?? "";
 
           if (_currentDistrict != null &&
-              (widget.currentWardValueDefault?.isNotEmpty ?? false)) {
+              (widget.currentWardValueDefault.isNotEmpty)) {
             _currentWard = await _compareAddress(
               _currentDistrict!.id,
               AddressType.ward,

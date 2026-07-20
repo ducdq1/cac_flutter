@@ -1,14 +1,14 @@
 import 'package:citizen_app/features/customer/domain/entities/category_entity.dart';
-import 'package:citizen_app/features/customer/domain/entities/promotion_entity.dart';
 
+// ignore: must_be_immutable
 class ProductCategoryModel extends ProductCategoryEntity {
-  ProductCategoryModel({int id,
-    String name,
-    String imageUrl,
-    String description,
-    int type,
-    String code,
-    int selectType
+  ProductCategoryModel({int? id,
+    String? name,
+    String? imageUrl,
+    String? description,
+    int? type,
+    String? code,
+    int? selectType
     }) : super(
       id :id,
       name: name,

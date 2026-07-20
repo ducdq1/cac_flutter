@@ -2,16 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:citizen_app/core/error/exceptions.dart';
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/network/network_request.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/authentication/signin/data/models/auth_model.dart';
-import 'package:citizen_app/features/common/models/models.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_detail_model.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_model.dart';
-import 'package:citizen_app/features/paht/data/models/comment_model.dart';
 import 'package:citizen_app/features/paht/data/models/models.dart';
-import 'package:citizen_app/features/paht/data/models/product_model.dart';
 import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dart';
 import 'package:citizen_app/features/paht/data/models/search_product_model.dart';
 import 'package:citizen_app/features/paht/domain/usecases/create_ckbg.dart';
@@ -20,7 +15,6 @@ import 'package:citizen_app/features/paht/presentation/pages/paht_detail_page.da
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
-import 'package:meta/meta.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class PahtRemoteDataSource {
@@ -71,13 +65,12 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
   @override
   Future<String> createIssuePaht(QuotationParams issueParams) async {
     try {
-      final token = sharedPreferences.getString('token');
       final body = jsonEncode(issueParams.toJson());
       print('create or update QUOTATION ');
 
       String url = '$baseUrl_api/quotation';
       if ((issueParams.isInvalid ?? false) ||
-          (issueParams.updateNote ?? false) ||
+          issueParams.updateNote ||
           (issueParams.quotationDate != null &&
               issueParams.quotationDate!.isNotEmpty &&
               issueParams.lstQuotationDetail == null)) {
@@ -280,7 +273,6 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
   @override
   Future<List<QuotationDetailModel>> getListQuotationDetail(int id) async {
     try {
-      String url = '$baseUrl_api/quotation/$id';
       final response =
           await networkRequest.postRequest(url: '$baseUrl_api/quotation/$id');
       print('--> success');
@@ -359,7 +351,6 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
               onTimeout: () => throw Exception(
                   "Hết thời gian yêu cầu. Kiểm tra lại kết nối"));
 
-      var data = jsonDecode(utf8.decode(response.bodyBytes));
 
       if (response.statusCode == 200) {
         return true;
@@ -374,10 +365,10 @@ class PahtRemoteDataSourceImpl implements PahtRemoteDataSource {
   Future<bool> updateWorkerLastLogin(String workerId) async {
     try {
       print('$base_cus_url_api/workers/updateLastLogin?workerId=' +
-          (workerId ?? 'null'));
+          workerId);
       final response = await client.get(
         Uri.parse('$base_cus_url_api/workers/updateLastLogin?workerId=' +
-            (workerId ?? 'null')),
+            workerId),
         headers: {'Accept-Language': 'vi', 'Content-Type': 'application/json'},
       ).timeout(Duration(seconds: 30),
           onTimeout: () =>

@@ -1,10 +1,5 @@
-import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
-import 'package:citizen_app/core/functions/handle_time.dart';
-import 'package:citizen_app/features/paht/data/models/paht_model.dart';
 
 import 'package:citizen_app/features/paht/data/models/product_model.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -23,9 +18,10 @@ class ViewFeatureProductDialog extends StatefulWidget {
 
 class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
     with SingleTickerProviderStateMixin {
+  // ignore: unused_field
+  late TabController _controller;
   late AnimationController controller;
   late Animation<double> scaleAnimation;
-  late TabController _controller;
 
   @override
   void initState() {
@@ -42,7 +38,6 @@ class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
 
   @override
   Widget build(BuildContext context) {
-    int userType = pref.getInt('userType') ?? 0;
     return Center(
       child: Material(
         color: Colors.transparent,
@@ -170,7 +165,7 @@ class _ViewFeatureProductDialogState extends State<ViewFeatureProductDialog>
   Widget customTitle(String value){
     return  Padding(
       padding: EdgeInsets.only(top: 18),
-      child: Text(value ?? "",
+      child: Text(value,
           style: GoogleFonts.inter(
             fontSize: FONT_MIDDLE,
             color: PRIMARY_TEXT_COLOR,

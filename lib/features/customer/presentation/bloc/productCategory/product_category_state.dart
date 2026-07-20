@@ -4,7 +4,7 @@ abstract class ProductCategoryState extends Equatable {
   const ProductCategoryState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class ProductCategoryInitial extends ProductCategoryState {}
@@ -20,9 +20,9 @@ class ProductCategoryFailure extends ProductCategoryState {
 }
 
 class ProductCategorySuccess extends ProductCategoryState {
-  final List<ProductCategoryModel> listCategories;
+  final List<ProductCategoryModel>? listCategories;
 
   ProductCategorySuccess({required this.listCategories});
   @override
-  String toString() => 'ProductCategory ${listCategories.length}';
+  String toString() => 'ProductCategory ${listCategories?.length}';
 }

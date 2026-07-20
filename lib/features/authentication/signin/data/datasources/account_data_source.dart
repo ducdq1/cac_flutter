@@ -6,12 +6,10 @@ import 'package:citizen_app/features/authentication/signin/data/models/auth_mode
 import 'package:citizen_app/features/authentication/signin/data/models/user_model.dart';
 import 'package:citizen_app/features/authentication/signin/domain/entities/auth_entity.dart';
 import 'package:citizen_app/features/authentication/signin/domain/entities/user_entity.dart';
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:io';
 import 'package:citizen_app/injection_container.dart';
 import 'package:citizen_app/core/resources/strings.dart';
-import 'package:citizen_app/core/resources/api.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 

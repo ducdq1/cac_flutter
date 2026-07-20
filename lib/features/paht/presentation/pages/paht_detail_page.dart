@@ -1,23 +1,18 @@
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/common/widgets/failure_widget/failure_widget.dart';
 import 'package:citizen_app/features/common/widgets/layouts/base_layout_widget.dart';
 import 'package:citizen_app/features/paht/data/models/product_model.dart';
 import 'package:citizen_app/features/paht/data/models/tonkho_model.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/detailed_paht_bloc/detailed_paht_bloc.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/paht_list_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/path_detail_page/appbar_heading_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/path_detail_page/paht_info_tabview_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:equatable/equatable.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../../injection_container.dart';
 
 const PADDING_CONTENT_HORIZONTAL = 16.0;
 const SIZE_ARROW_BACK_ICON = 24.0;
@@ -68,9 +63,10 @@ class SearchProductParam extends Equatable {
 
 class _PahtDetailPageState extends State<PahtDetailPage>
     with TickerProviderStateMixin {
+  // ignore: unused_field
+  late int _index;
   late TabController _controller;
   final tabs = [trans(TITLE_INFORMATION_SCREEN), trans(LABEL_MEDIA_PAHT)];
-  late int _index;
   late PahtDetailArgument arg;
   late String productCode;
   late int productId;
@@ -80,7 +76,6 @@ class _PahtDetailPageState extends State<PahtDetailPage>
 
   @override
   void initState() {
-    bool firstLoad = true;
     _controller = TabController(vsync: this, length: 2);
     _index = _controller.index;
     _controller.addListener(() {
@@ -116,7 +111,6 @@ class _PahtDetailPageState extends State<PahtDetailPage>
                   ROUTER_SIGNIN, (Route<dynamic> route) => false);
             }
           }, builder: (context, state) {
-            child:
             if (state is DetailedPahtSuccess) {
               if (state.searchProductModel!.lstProduct != null &&
                   state.searchProductModel!.lstProduct!.isNotEmpty) {

@@ -1,13 +1,6 @@
-import 'package:citizen_app/app_localizations.dart';
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/common/widgets/layouts/base_layout_widget.dart';
-import 'package:citizen_app/features/home/presentation/pages/widgets/sos_button_widget.dart';
-import 'package:citizen_app/injection_container.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ViewInfoPage extends StatefulWidget {
@@ -145,10 +138,10 @@ class _ViewInfoPageState extends State<ViewInfoPage> {
                         highlightColor: Color(0xffF1FBEF),
                         onTap: () async {
                           print('ok ok ok ');
-                          await canLaunch(
-                              'https://www.facebook.com/Gạch-và-Thiết-Bị-Nội-Thất-CAC-Đà-Nẵng-104247451488013')
-                              ? await launch(
-                              'https://www.facebook.com/Gạch-và-Thiết-Bị-Nội-Thất-CAC-Đà-Nẵng-104247451488013')
+                          await canLaunchUrl(Uri.parse(
+                              'https://www.facebook.com/Gạch-và-Thiết-Bị-Nội-Thất-CAC-Đà-Nẵng-104247451488013'))
+                              ? await launchUrl(Uri.parse(
+                              'https://www.facebook.com/Gạch-và-Thiết-Bị-Nội-Thất-CAC-Đà-Nẵng-104247451488013'))
                               : throw 'Could not launch';
                         },
                         child: Row(

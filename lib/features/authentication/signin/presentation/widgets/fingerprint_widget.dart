@@ -1,10 +1,7 @@
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_event.dart';
 import 'package:citizen_app/injection_container.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,8 +16,9 @@ class FingerPrintWidget extends StatefulWidget {
 }
 
 class _FingerPrintWidgetState extends State<FingerPrintWidget> {
-  final pref = singleton<SharedPreferences>();
+  // ignore: unused_field
   bool? _canCheckBiometric;
+  final pref = singleton<SharedPreferences>();
   String autherized = "Not autherized";
 
   @override

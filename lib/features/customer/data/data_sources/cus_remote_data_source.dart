@@ -2,23 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:citizen_app/core/error/exceptions.dart';
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/network/network_request.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/common/models/models.dart';
 import 'package:citizen_app/features/customer/data/models/product_category_model.dart';
-import 'package:citizen_app/features/paht/data/data_sources/paht_remote_data_source.dart';
-import 'package:citizen_app/features/paht/data/models/comment_model.dart';
-import 'package:citizen_app/features/paht/data/models/models.dart';
-import 'package:citizen_app/features/paht/data/models/product_model.dart';
-import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dart';
-import 'package:citizen_app/features/paht/data/models/search_product_model.dart';
-import 'package:citizen_app/features/paht/domain/usecases/usecases.dart';
-import 'package:citizen_app/features/paht/presentation/pages/paht_detail_page.dart';
-import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
-import 'package:meta/meta.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:citizen_app/features/customer/data/models/promotion_model.dart';
 abstract class CusRemoteDataSource {
@@ -30,7 +17,7 @@ abstract class CusRemoteDataSource {
 class CusRemoteDataSourceImpl implements CusRemoteDataSource {
   final http.Client client;
   final NetworkRequest networkRequest;
-  final SharedPreferences sharedPreferences;
+  final SharedPreferences? sharedPreferences;
 
   CusRemoteDataSourceImpl(
       {required this.client,

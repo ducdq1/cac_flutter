@@ -1,9 +1,7 @@
-import 'dart:ui';
 
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/chat/api/firebase_api.dart';
 import 'package:citizen_app/features/chat/model/user.dart';
-import 'package:citizen_app/features/common/dialogs/input_dialog.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/animation/curve_wave.dart';
 
@@ -13,20 +11,16 @@ import 'package:citizen_app/features/home/presentation/bloc/bloc/home_page_bloc.
 import 'package:citizen_app/features/home/presentation/pages/home_page.dart';
 import 'package:citizen_app/features/home/presentation/pages/widgets/banner_widget.dart';
 import 'package:citizen_app/features/home/presentation/pages/widgets/citizens_menu_item_widget.dart';
-import 'package:citizen_app/features/paht/presentation/pages/product_search.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/paht_page/paht_list_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../injection_container.dart';
 
 class HomePageBuilder extends StatefulWidget {
-  final ScrollController scrollController;
-  final StopScrollController stopScrollController;
+  final ScrollController? scrollController;
+  final StopScrollController? stopScrollController;
 
   HomePageBuilder({Key? key, this.scrollController, this.stopScrollController})
       : super(key: key);
@@ -38,19 +32,21 @@ class HomePageBuilder extends StatefulWidget {
 class _HomePageBuilderState extends State<HomePageBuilder>
     with TickerProviderStateMixin, WidgetsBindingObserver
     implements OnButtonClickListener {
-  late AnimationController _controller;
+  // ignore: unused_field
   late Animation<double> _animation;
+  late AnimationController _controller;
   late int userType;
   late String userRole;
   final pref = singleton<SharedPreferences>();
   int badgeCount = 50;
   late AnimationController _RippleController;
   final double rippleHeight = 20;
-  final Color rippleColor = Colors.redAccent.withOpacity(0.7);
+  final Color rippleColor = Colors.redAccent.withValues(alpha: 0.7);
   late Stream<List<User>> streamUser;
 
   @override
   void initState() {
+    super.initState();
     _RippleController = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
@@ -62,7 +58,7 @@ class _HomePageBuilderState extends State<HomePageBuilder>
       duration: const Duration(milliseconds: 700),
       vsync: this,
     );
-    final Animation curve = CurvedAnimation(
+    final Animation<double> curve = CurvedAnimation(
       parent: _controller,
       curve: Curves.fastOutSlowIn,
     );
@@ -93,8 +89,8 @@ class _HomePageBuilderState extends State<HomePageBuilder>
 
   @override
   Widget build(BuildContext context) {
-    userType = pref.getInt('userType');
-    userRole = pref.getString('userRole');
+    userType = pref.getInt('userType') ?? 0;
+    userRole = pref.getString('userRole') ?? '';
 
     return SingleChildScrollView(
       controller: widget.scrollController,
@@ -187,8 +183,7 @@ class _HomePageBuilderState extends State<HomePageBuilder>
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            userType != null &&
-                                    userType ==
+                            userType ==
                                         3 //quan ly ban hang  co them module duyet bao gia
                                 ? CitizensMenuItemWidget(
                                     label: 'Duyệt báo giá',
@@ -203,8 +198,7 @@ class _HomePageBuilderState extends State<HomePageBuilder>
                                     height: 140,
                                     width: 140,
                                   ),
-                            userRole != null &&
-                                    userRole.contains(UserField.ROLE_MESSAGE)
+                            userRole.contains(UserField.ROLE_MESSAGE)
                                 ? Stack(children: [
                                     CitizensMenuItemWidget(
                                       label: 'Nhắn tin',
@@ -248,7 +242,7 @@ class _HomePageBuilderState extends State<HomePageBuilder>
                 final users = snapshot.data;
                 badgeCount = 0;
                 print('on Stream get User.......');
-                for (User user in users) {
+                for (User user in users ?? []) {
                   badgeCount += (user.messageHasRead == null ||
                           user.messageHasRead == true)
                       ? 0
@@ -292,7 +286,7 @@ class _HomePageBuilderState extends State<HomePageBuilder>
             gradient: RadialGradient(
               colors: <Color>[
                 rippleColor,
-                Color.lerp(rippleColor, Colors.black, .05)
+                Color.lerp(rippleColor, Colors.black, .05)!
               ],
             ),
           ),

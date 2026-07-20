@@ -42,9 +42,7 @@ class _BusinessHourPageState extends State<BusinessHourPage>
   }
 
   initValue(BusinessHourArgument args) async {
-    if (args != null) {
-      BUSINESS_HOUR = args.businessHour ?? [];
-    }
+    BUSINESS_HOUR = args.businessHour ?? [];
   }
 
   @override
@@ -120,9 +118,7 @@ class _BusinessHourPageState extends State<BusinessHourPage>
           Container(
             width: 142,
             child: PrimaryButton(
-                label: args == null
-                    ? trans(TEXT_CREATE_ISSUE_BUTTON)
-                    : trans(TEXT_UPDATE_ISSUE_BUTTON),
+                label: trans(TEXT_UPDATE_ISSUE_BUTTON),
                 ctx: this,
                 id: 'primary_btn'),
           )

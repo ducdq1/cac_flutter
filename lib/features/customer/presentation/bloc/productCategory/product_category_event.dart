@@ -4,10 +4,10 @@ abstract class ProductCategoryEvent extends Equatable {
   const ProductCategoryEvent();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class ListProductCategoriesFetching extends ProductCategoryEvent {
-  final int type;
+  final int? type;
   ListProductCategoriesFetching({ required this.type});
 }

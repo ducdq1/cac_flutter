@@ -61,7 +61,7 @@ class WaterRipplePainter extends CustomPainter {
 
     for (int i = count; i >= 0; i--) {
       final double opacity = (1.0 - ((i + progress) / (count + 1)));
-      final Color _color = color.withOpacity(opacity);
+      final Color _color = color.withValues(alpha: opacity);
       _paint..color = _color;
 
       double _radius = radius * ((i + progress) / (count + 1));

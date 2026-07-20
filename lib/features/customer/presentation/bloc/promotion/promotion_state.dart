@@ -4,7 +4,7 @@ abstract class PromotionState extends Equatable {
   const PromotionState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class PromotionInitial extends PromotionState {}
@@ -24,9 +24,9 @@ class PromotionLoading extends PromotionState {
 }
 
 class PromotionSuccess extends PromotionState {
-  final List<PromotionModel> listPromotion;
+  final List<PromotionModel>? listPromotion;
 
   PromotionSuccess({required this.listPromotion});
   @override
-  String toString() => 'PromotionSuccess ${listPromotion.length}';
+  String toString() => 'PromotionSuccess ${listPromotion?.length}';
 }

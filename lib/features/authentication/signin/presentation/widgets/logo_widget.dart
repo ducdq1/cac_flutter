@@ -1,6 +1,5 @@
 import 'package:citizen_app/core/resources/strings.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class LogoWidget extends StatelessWidget {
   @override

@@ -1,4 +1,3 @@
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:flutter/material.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:google_fonts/google_fonts.dart';

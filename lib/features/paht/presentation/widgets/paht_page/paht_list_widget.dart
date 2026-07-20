@@ -8,7 +8,6 @@ import 'package:citizen_app/features/paht/presentation/bloc/personal_paht_bloc/p
 import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/bottom_loader_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/widgets.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';

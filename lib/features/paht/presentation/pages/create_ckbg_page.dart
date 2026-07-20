@@ -1,37 +1,27 @@
-import 'dart:io' show Platform;
-import 'dart:ui';
 
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/form_tools/form_tools.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
-import 'package:citizen_app/features/authentication/signup/presentation/widgets/signup_personal_page/input_datetime_widget.dart';
 import 'package:citizen_app/features/common/dialogs/delete_confirm_dialog.dart';
 import 'package:citizen_app/features/common/widgets/buttons/outline_custom_button.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/widgets/inputs/input_validate_custom_widget.dart';
-import 'package:citizen_app/features/common/widgets/inputs/input_validate_widget.dart';
 import 'package:citizen_app/features/common/widgets/widgets.dart';
 import 'package:citizen_app/features/home/presentation/pages/web_view_ckbg_page.dart';
 import 'package:citizen_app/features/number_trivia/presentation/widgets/widgets.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_detail_model.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_model.dart';
-import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dart';
 import 'package:citizen_app/features/paht/domain/usecases/create_ckbg.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/create_ckbg_bloc/create_ckbg_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/create_issue_bloc/create_issue_bloc.dart';
-import 'package:citizen_app/features/paht/presentation/pages/product_search.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/ckbg_detail_item_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/ckbg_list_widget.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/paht_page/paht_list_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sleek_circular_slider/sleek_circular_slider.dart';
 
@@ -52,6 +42,10 @@ class CreateCKBGPage extends StatefulWidget {
 class _CreateCKBGPageState extends State<CreateCKBGPage>
     with SingleTickerProviderStateMixin
     implements OnButtonClickListener {
+  // ignore: unused_field
+  late Animation<double> _animation;
+  // ignore: unused_field
+  late FocusNode _notFocusNode;
   late int currentAlbumIndex;
   dynamic listMediaFromIOS;
   bool isAddedBusinessHour = false;
@@ -59,13 +53,11 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
   late TextEditingController _phoneNumberController;
   late TextEditingController _addressController;
   late TextEditingController noteController;
-  late FocusNode _focusNodeError;
   late GlobalKey<FormState> _formKey;
   late ScrollController scrollController;
   late FocusNode _poiNameFocusNode;
   late FocusNode _addressFocusNode;
   late FocusNode _phoneNumberFocusNode;
-  late FocusNode _notFocusNode;
   late ScrollController parentScrollController;
   late CKBGModel pahtModel;
   String NOTE_CONTENT =
@@ -75,19 +67,15 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
   late int imageIdSelected;
 
   late AnimationController _controller;
-  late Animation<double> _animation;
 
   bool _isSPGach = true;
 
   late UpdateCKBGArgument args;
 
   initValue(UpdateCKBGArgument args) async {
-    if (args != null && args.pahtModel != null) {
+    if (args.pahtModel != null) {
       pahtModel = args.pahtModel!;
       listQuotationDetailModel = args.listCKGBDetailModel ?? [];
-      if (listQuotationDetailModel == null) {
-        listQuotationDetailModel = [];
-      }
 
       if (pahtModel.cusName != null) {
         _poiNameController.text = pahtModel.cusName ?? '';
@@ -159,7 +147,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
   @override
   Widget build(BuildContext context) {
     return BaseLayoutWidget(
-        title: args == null ? 'Tạo cam kết' : 'Cập nhật cam kết',
+        title: 'Cập nhật cam kết',
         centerTitle: true,
         body: BlocConsumer<CreateCKBGBloc, CreateCKBGState>(
           listener: (_, state) {
@@ -191,13 +179,9 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
             if (state is CreateCKBGFailure) {
               Navigator.of(context, rootNavigator: true).pop('dialog');
               Fluttertoast.showToast(
-                  msg: state.error.message.toString() != null
-                      ? (state.error.message.toString() == "Connection failed"
+                  msg: (state.error.message.toString() == "Connection failed"
                           ? trans(ERROR_CONNECTION_FAILED)
-                          : state.error.message.toString())
-                      : args == null
-                          ? 'Tạo Cam kết thất bại'
-                          : 'Cập nhật cam kết thất bại');
+                          : state.error.message.toString()));
             }
           },
           builder: (context, state) {
@@ -245,7 +229,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.grey.withOpacity(0.5),
+                            color: Colors.grey.withValues(alpha: 0.5),
                             spreadRadius: 10,
                             blurRadius: 7,
                             offset: Offset(0, 3), // changes position of shadow
@@ -334,9 +318,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
                           EmptyValidate(),
                         ],
                         focusError: (FocusNode focusNode) {
-                          if (_focusNodeError == null) {
-                            _focusNodeError = focusNode;
-                          }
+                          
                         },
                       )),
                 )
@@ -576,9 +558,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
             Container(
               width: 142,
               child: PrimaryButton(
-                  label: args == null
-                      ? trans(TEXT_CREATE_ISSUE_BUTTON)
-                      : trans(TEXT_UPDATE_ISSUE_BUTTON),
+                  label: trans(TEXT_UPDATE_ISSUE_BUTTON),
                   ctx: this,
                   id: 'primary_btn'),
             )
@@ -739,7 +719,7 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
             CreateCKBGButtonPresseEvent(
                 createCKBGParams: CreateCKBGParams(
                     ckbg: CKBGModel(
-                        ckbgId: pahtModel == null ? null : pahtModel.ckbgId,
+                        ckbgId: pahtModel.ckbgId,
                         type: _isSPGach ? 0 : 1,
                         cusName: _poiNameController.text.trim(),
                         cusAddress: _addressController.text.trim(),
@@ -813,8 +793,3 @@ class _CreateCKBGPageState extends State<CreateCKBGPage>
   }
 }
 
-Future<bool> _checkPermission() async {
-  final permission = Platform.isIOS ? Permission.photos : Permission.storage;
-  final status = await permission.request();
-  return status.isGranted;
-}

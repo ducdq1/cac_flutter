@@ -1,8 +1,6 @@
 import 'dart:math';
 
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/api.dart';
-import 'package:citizen_app/core/resources/colors.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
 import 'package:citizen_app/features/common/widgets/inputs/input_validate_custom_widget.dart';

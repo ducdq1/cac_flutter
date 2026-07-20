@@ -40,7 +40,7 @@ class _QRSCanerState extends State<QRSCaner> {
 
       isScanned = true;
       await controller.stop();
-      final hasVibrator = await Vibration.hasVibrator() ?? false;
+      final hasVibrator = await Vibration.hasVibrator();
       if (hasVibrator) {
         Vibration.vibrate(duration: 100, amplitude: 1);
       }

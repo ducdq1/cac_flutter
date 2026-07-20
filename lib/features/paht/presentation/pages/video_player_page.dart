@@ -21,9 +21,9 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   late ChewieController _chewieController;
 
   Future<void> _initPlayer() async {
-    _controller = VideoPlayerController.network(
-      widget.url ??
-          'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
+    _controller = VideoPlayerController.networkUrl(
+      Uri.parse(widget.url ??
+          'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'),
     );
 
     await _controller.initialize();
@@ -95,8 +95,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
           //   ),
           // ],
         ),
-        body: _chewieController != null &&
-                _chewieController.videoPlayerController.value.isInitialized
+        body: _chewieController.videoPlayerController.value.isInitialized
             ? Chewie(
                 controller: _chewieController,
               )

@@ -48,6 +48,7 @@ class QuotationParams extends Equatable {
   }
 }
 
+// ignore: must_be_immutable
 class IssueParams extends Equatable {
   final int? id;
   final String? userId;

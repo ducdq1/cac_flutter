@@ -1,5 +1,4 @@
 import 'dart:io' as io;
-import 'dart:math' as math;
 
 import 'package:citizen_app/core/resources/api.dart';
 import 'package:citizen_app/core/resources/font_sizes.dart';
@@ -18,8 +17,8 @@ import '../../../injection_container.dart';
 
 class NewMessageWidget extends StatefulWidget {
   final String idUser;
-  final User myUser;
-  final User toUser;
+  final User? myUser;
+  final User? toUser;
 
   const NewMessageWidget({
     required this.idUser,
@@ -38,10 +37,10 @@ class _NewMessageWidgetState extends State<NewMessageWidget>
   String message = '';
   var controller;
   var pref = singleton<SharedPreferences>();
-  io.File imageFile;
+  late io.File imageFile;
   bool isLoading = false;
   bool isSending = false;
-  String sendingText;
+  late String sendingText;
 
   void sendMessage() async {
     print('sendMessage');
@@ -53,15 +52,15 @@ class _NewMessageWidgetState extends State<NewMessageWidget>
         isSending = true;
       });
       try {
-        if (widget.toUser.role == 'all-user') {
-          await FirebaseApi.sendMessageToAllUser(message, '0', widget.myUser,(value){
+        if (widget.toUser?.role == 'all-user') {
+          await FirebaseApi.sendMessageToAllUser(message, '0', widget.myUser!,(value){
             setState(() {
               sendingText = value.toString();
             });
           });
         } else {
           await FirebaseApi.uploadMessage(
-              widget.idUser, message, widget.myUser, '0');
+              widget.idUser, message, widget.myUser!, '0');
 
           sendNotification(message);
         }
@@ -76,27 +75,24 @@ class _NewMessageWidgetState extends State<NewMessageWidget>
   }
 
   Future sendNotification(String message) async {
-    String topic;
+    String? topic;
     var isCustomer = isCustomerUser();
     if (isCustomer) {
-      if(widget.myUser.processor !=null && widget.myUser.processor != 'null'){
-        topic =  widget.myUser.processor;
+      if(widget.myUser?.processor !=null && widget.myUser?.processor != 'null'){
+        topic =  widget.myUser?.processor;
       }else {
         topic = 'customer';
       }
 
-      await FirebaseApi.updateUserMessageHasRead(widget.myUser.idUser,false);
+      await FirebaseApi.updateUserMessageHasRead(widget.myUser?.idUser ?? '',false);
     } else {
-      topic = widget.toUser.phone;
+      topic = widget.toUser?.phone;
     }
 
-    await FirebaseApi.sendNotification(topic, widget.myUser.name, message);
+    await FirebaseApi.sendNotification(topic, widget.myUser?.name ?? '', message);
   }
 
   Future uploadFile() async {
-    if (imageFile == null) {
-      return null;
-    }
     String fileName = DateTime.now().millisecondsSinceEpoch.toString();
     Reference reference = FirebaseStorage.instance.ref().child(fileName);
     UploadTask uploadTask = reference.putFile(imageFile);
@@ -104,14 +100,14 @@ class _NewMessageWidgetState extends State<NewMessageWidget>
     try {
       TaskSnapshot snapshot = await uploadTask;
       var imageUrl = await snapshot.ref.getDownloadURL();
-      if (widget.toUser.role  == 'all-user') {
-        await FirebaseApi.sendMessageToAllUser(imageUrl, '1', widget.myUser,(value){
+      if (widget.toUser?.role  == 'all-user') {
+        await FirebaseApi.sendMessageToAllUser(imageUrl, '1', widget.myUser!,(value){
           setState(() {
             sendingText = value.toString();
           });
         });
       } else {
-        FirebaseApi.uploadMessage(widget.idUser, imageUrl, widget.myUser, '1');
+        FirebaseApi.uploadMessage(widget.idUser, imageUrl, widget.myUser!, '1');
         sendNotification('Hình ảnh');
       }
     } on FirebaseException catch (e) {
@@ -123,17 +119,15 @@ class _NewMessageWidgetState extends State<NewMessageWidget>
   }
 
   Future getImage() async {
-    io.File pickedFile =
-        await ImagePicker.pickImage(source: ImageSource.gallery);
+    final pickedFile =
+        await ImagePicker().pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
-      imageFile = pickedFile;
-      if (imageFile != null) {
-        setState(() {
-          sendingText = "";
-          isLoading = true;
-        });
-        uploadFile();
-      }
+      imageFile = io.File(pickedFile.path);
+      setState(() {
+        sendingText = "";
+        isLoading = true;
+      });
+      uploadFile();
     }
   }
 
@@ -157,7 +151,7 @@ class _NewMessageWidgetState extends State<NewMessageWidget>
             mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                (widget.toUser.role  == 'all-user') && (isLoading || isSending) ? Padding(
+                (widget.toUser?.role  == 'all-user') && (isLoading || isSending) ? Padding(
               padding: const EdgeInsets.symmetric(vertical: 10),
               child: Text(
                 'Đang gửi tin nhắn đến mọi người... ' +sendingText,
@@ -171,7 +165,7 @@ class _NewMessageWidgetState extends State<NewMessageWidget>
                   onTap: getImage,
                   child: SvgPicture.asset(
                     SVG_ASSETS_PATH + 'icon_image_pick.svg',
-                    color: Colors.blue,
+                    colorFilter: ColorFilter.mode(Colors.blue, BlendMode.srcIn),
                     height: 25,
                     width: 25,
                   ),

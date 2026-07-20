@@ -1,13 +1,10 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/common/utils.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/personal_paht_bloc/personal_paht_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
 
 import 'package:citizen_app/features/paht/presentation/bloc/status_paht_bloc/status_paht_bloc.dart';
 
-import 'package:citizen_app/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -172,8 +169,6 @@ class _FilterFieldState extends State<FilterField> {
       }
     }
 
-    List listIndexChosenStatus = [];
-    List listIndexChosenCategories = [];
     List<String> listChosenCategories = [];
     List<String> listChosenStatus = [];
     return Column(
@@ -318,7 +313,8 @@ class _FilterFieldState extends State<FilterField> {
                                 : getIcon(listData[i].id),
                             width: 16,
                             height: 16,
-                            color: widget.filterType == 0
+                            colorFilter: ColorFilter.mode(
+                              widget.filterType == 0
                                 ? (checkCategoriesSelected(listData[i].type)
                                 ? TEXT_CHOSEN_CATEGORY_COLOR
                                 : TEXT_CATEGORY_COLOR
@@ -326,6 +322,8 @@ class _FilterFieldState extends State<FilterField> {
                                 : (checkStatusSelected(listData[i].id)
                                 ? TEXT_CHOSEN_CATEGORY_COLOR
                                 : TEXT_CATEGORY_COLOR
+                            ),
+                              BlendMode.srcIn,
                             ),
                           ),
                           SizedBox(

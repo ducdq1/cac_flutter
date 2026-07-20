@@ -41,7 +41,6 @@ class _SOSButtonWidgetState extends State<SOSButtonWidget>
           child: Center(
             child: AnimatedSize(
               curve: Curves.easeIn,
-              vsync: this,
               duration: Duration(seconds: 1),
               child: Container(
                 height: _sizeSos,

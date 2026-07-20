@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 import '../utils.dart';
 
@@ -7,14 +6,14 @@ class MessageField {
 }
 
 class Message {
-  final String idMsg;
-  final String idUser;
-  final String urlAvatar;
-  final String username;
-  final String message;
-  final DateTime createdAt;
-  final String type;
-  final bool hasRead;
+  final String? idMsg;
+  final String? idUser;
+  final String? urlAvatar;
+  final String? username;
+  final String? message;
+  final DateTime? createdAt;
+  final String? type;
+  final bool? hasRead;
   const Message({
     this.idMsg,
     required this.idUser,

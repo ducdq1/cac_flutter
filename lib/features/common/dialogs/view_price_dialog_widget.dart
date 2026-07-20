@@ -1,10 +1,6 @@
-import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
 import 'package:citizen_app/core/functions/handle_time.dart';
-import 'package:citizen_app/features/paht/data/models/paht_model.dart';
 
 import 'package:citizen_app/features/paht/data/models/product_model.dart';
 

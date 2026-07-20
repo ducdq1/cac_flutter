@@ -45,7 +45,6 @@ class PageRouteTransition<T> extends PageRouteBuilder<T> {
                 );
               case AnimationType.shake:
               case AnimationType.slide_right:
-              default:
                 return SlideTransition(
                   position: Tween<Offset>(
                     begin: const Offset(1, 0),

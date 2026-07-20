@@ -1,42 +1,22 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 //import 'package:chewie/chewie.dart';
-import 'package:citizen_app/app_localizations.dart';
-import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/paht/data/models/image_model.dart';
 import 'package:citizen_app/features/paht/data/models/product_model.dart';
 import 'package:citizen_app/features/paht/data/models/tonkho_model.dart';
 import 'package:citizen_app/features/paht/domain/entities/image_entity.dart';
 import 'package:citizen_app/features/paht/presentation/pages/video_player_page.dart';
 //import 'package:citizen_app/features/paht/presentation/pages/video_player_page.dart';
-import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/common/utils.dart';
-import 'package:citizen_app/features/paht/data/models/models.dart';
-import 'package:citizen_app/features/paht/domain/entities/business_hour_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:citizen_app/core/resources/resources.dart';
-import 'dart:math';
 import 'package:citizen_app/features/common/dialogs/view_feature_product_dialog.dart';
 import 'package:citizen_app/features/common/dialogs/view_price_dialog.dart';
-import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/paht/data/models/place_images_model.dart';
-import 'package:citizen_app/features/paht/domain/entities/place_images_entity.dart';
 import 'package:citizen_app/features/paht/presentation/pages/media_presenter_page.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:skeleton_text/skeleton_text.dart';
-import 'package:transparent_image/transparent_image.dart';
 import 'package:flutter/services.dart';
-import 'package:video_player/video_player.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 import 'dart:io' as io;
 
@@ -279,7 +259,7 @@ class ReportWidget extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ))),
               ),
-              userType != null && (userType == 3 || userType == 4)
+              (userType == 3 || userType == 4)
                   ? //cho xem gia
                   Center(
                       child: Container(
@@ -494,7 +474,6 @@ class ReportWidget extends StatelessWidget {
     return false;
   }
 
-  @override
   onClick(String id) {
     // TODO: implement onClick
     throw UnimplementedError();

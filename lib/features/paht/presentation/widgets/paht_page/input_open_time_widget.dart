@@ -1,7 +1,6 @@
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/validate.dart';
-import 'package:citizen_app/features/common/widgets/inputs/c_input_decoration.dart';
 import 'package:citizen_app/features/common/widgets/inputs/text_form_field_custom.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -10,6 +9,7 @@ abstract class OnInputAddressClickListener {
   onClick(String id);
 }
 
+// ignore: must_be_immutable
 class InputOpenTimeWidget extends StatefulWidget {
   final FocusNode? focusNode;
   final Function? focusError;

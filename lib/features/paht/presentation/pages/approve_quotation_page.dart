@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-import 'dart:ui';
 
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
@@ -18,14 +16,12 @@ import 'package:citizen_app/features/paht/presentation/bloc/create_issue_bloc/cr
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/approve_confirm_dialog.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/paht_list_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/quotation_detail_item_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 //import 'package:multi_image_picker/multi_image_picker.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sleek_circular_slider/sleek_circular_slider.dart';
 
@@ -45,6 +41,16 @@ class ApproveQuotationPage extends StatefulWidget {
 class _ApproveQuotationPageState extends State<ApproveQuotationPage>
     with SingleTickerProviderStateMixin
     implements OnButtonClickListener {
+  // ignore: unused_field
+  late Animation<double> _animation;
+  // ignore: unused_field
+  late FocusNode _addressFocusNode;
+  // ignore: unused_field
+  late FocusNode _contentFocusNode;
+  // ignore: unused_field
+  late FocusNode _phoneNumberFocusNode;
+  // ignore: unused_field
+  late FocusNode _poiNameFocusNode;
   late int currentAlbumIndex;
   dynamic listMediaFromIOS;
   List<BusinessHourEntity> BUSINESS_HOUR = [];
@@ -54,37 +60,24 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
   late TextEditingController _addressController;
   late TextEditingController expireDateController;
   late TextEditingController saledDateController;
-  late FocusNode _contentFocusNode;
-  late FocusNode _focusNodeError;
   late GlobalKey<FormState> _formKey;
   late ScrollController scrollController;
-  late FocusNode _poiNameFocusNode;
-  late FocusNode _addressFocusNode;
-  late FocusNode _phoneNumberFocusNode;
-  late FocusNode _webFocusNode;
   late ScrollController parentScrollController;
   late PahtModel pahtModel;
   bool isSubmited = false;
 
   //List<Asset> images = List<Asset>();
-  String _error = 'No Error Dectected';
   List<QuotationDetailModel> listQuotationDetailModel = [];
   final prefs = singleton<SharedPreferences>();
   late int imageIdSelected;
   bool isPreview = false;
   late AnimationController _controller;
-  late Animation<double> _animation;
 
   bool _isKhachHangLe = true;
   bool _isUpdateAble = true;
 
   bool isSaled = false;
 
-  Map<String, dynamic> _chosenLocation = {
-    'address': '',
-    'latitude': null,
-    'longitude': null
-  };
 
   late UpdatePahtArgument args;
 
@@ -166,9 +159,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
         onPop: () {
           Navigator.pop(context, isSubmited == true ? true : null);
         },
-        title: args == null
-            ? 'Báo giá'
-            : _isUpdateAble
+        title: _isUpdateAble
                 ? 'Báo giá'
                 : 'Chi tiết báo giá ' + (pahtModel.quotationNumber ?? ''),
         centerTitle: true,
@@ -195,9 +186,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
                   });
 
                   Fluttertoast.showToast(
-                      msg: args == null
-                          ? 'Báo giá thành công'
-                          : 'Báo giá thành công');
+                      msg: 'Báo giá thành công');
                 }
                 Navigator.push(
                   context,
@@ -219,13 +208,9 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
               } else {
                 Navigator.of(context, rootNavigator: true).pop('dialog');
                 Fluttertoast.showToast(
-                    msg: state.error.message.toString() != null
-                        ? (state.error.message.toString() == "Connection failed"
+                    msg: (state.error.message.toString() == "Connection failed"
                             ? trans(ERROR_CONNECTION_FAILED)
-                            : state.error.message.toString())
-                        : args == null
-                            ? 'Báo giá thất bại'
-                            : 'Bbáo giá thất bại');
+                            : state.error.message.toString()));
               }
             }
           },
@@ -278,7 +263,7 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.grey.withOpacity(0.5),
+                            color: Colors.grey.withValues(alpha: 0.5),
                             spreadRadius: 10,
                             blurRadius: 7,
                             offset: Offset(0, 3), // changes position of shadow
@@ -297,10 +282,10 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
                         SizedBox(
                           height: 10,
                         ),
-                        pahtModel != null ? (pahtModel.status == 0
+                        (pahtModel.status == 0
                             ? createIssueAction()
                             : viewBaoGiaFileAction()
-                        ) : SizedBox()
+                        )
                       ]),
                     ),
                   ],
@@ -764,8 +749,3 @@ class _ApproveQuotationPageState extends State<ApproveQuotationPage>
   }
 }
 
-Future<bool> _checkPermission() async {
-  final permission = Platform.isIOS ? Permission.photos : Permission.storage;
-  final status = await permission.request();
-  return status.isGranted;
-}

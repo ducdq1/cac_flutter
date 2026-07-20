@@ -53,7 +53,7 @@ class _ToggleFingerPrintWidgetState extends State<ToggleFingerPrintWidget> {
           Switch(
             materialTapTargetSize: MaterialTapTargetSize.padded,
             value: _isSwitched,
-            activeColor: Colors.white,
+            activeThumbColor: Colors.white,
             activeTrackColor: PRIMARY_COLOR,
             onChanged: (bool value) async {
               bool valueTemp = await widget.callback?.call();

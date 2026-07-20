@@ -1,6 +1,5 @@
 // color constants
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
 
 const Color COLOR_MAIN_TEXT = Color(0xFF042D66);
 const Color COLOR_ERROR_MESSAGE = Color(0xff042D66);

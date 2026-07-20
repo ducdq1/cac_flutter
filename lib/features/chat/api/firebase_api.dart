@@ -11,24 +11,24 @@ import '../utils.dart';
 
 class FirebaseApi {
   static Future sendMessageToAllUser(
-      String message, String type, User senderUser, Function callback) async {
+      String? message, String type, User senderUser, Function callback) async {
     List<User> users = await getAllUsers().first;
     for (int i = 0; i < users.length; i++) {
       try {
-        print('send massage to ' + users[i].name);
+        print('send massage to ' + (users[i].name ?? ''));
         callback((i + 1).toString() + '/' + users.length.toString());
         await uploadMessage(users[i].idUser, message, senderUser, type);
       } catch (e) {
-        print('Loi send massage to ' + users[i].name);
+        print('Loi send massage to ' + (users[i].name ?? ''));
       }
-      print('send massage thanh cong to ' + users[i].name);
+      print('send massage thanh cong to ' + (users[i].name ?? ''));
     }
     await sendNotification(
-        'allCustomer', 'Tin nhắn từ ' + senderUser.name, message);
+        'allCustomer', 'Tin nhắn từ ' + (senderUser.name ?? ''), message);
   }
 
-  static Future<void> sendNotification(
-      String to, String title, String message) async {
+  static Future<bool> sendNotification(
+      String? to, String title, String? message) async {
     http.Client client = singleton();
     try {
       var url = 'https://fcm.googleapis.com/fcm/send';
@@ -46,38 +46,36 @@ class FirebaseApi {
           //"color": "#990000",
         },
         "priority": "high",
-        "to": "/topics/" + to,
+        "to": "/topics/" + (to ?? ""),
       };
 
       //  var client = new Client();
       print('----> send noitify to: ' + request.toString());
       var response =
-          await client.post(url, headers: header, body: json.encode(request));
+          await client.post(Uri.parse(url), headers: header, body: json.encode(request));
       print('----> response ' + response.body.toString());
       return true;
-    } catch (e, s) {
+    } catch (e) {
       print(e);
       return false;
     }
   }
 
   static Future<User> getAdminUser() async {
-    String firebaseAdminUserId = pref.getString('firebaseAdminUserId');
-    String firebaseAdminUserName = pref.getString('firebaseAdminUserName');
-    String firebaseAdminUserAvatar = pref.getString('firebaseAdminUserAvatar');
+    String? firebaseAdminUserId = pref.getString('firebaseAdminUserId');
+    String? firebaseAdminUserName = pref.getString('firebaseAdminUserName');
+    String? firebaseAdminUserAvatar = pref.getString('firebaseAdminUserAvatar');
     if (firebaseAdminUserId == null) {
       QuerySnapshot documentSnapshot = await FirebaseFirestore.instance
           .collection('users')
           .where("role", isEqualTo: 'admin')
           .get();
-      if (documentSnapshot != null &&
-          documentSnapshot.docs != null &&
-          documentSnapshot.docs.isNotEmpty) {
-        User user = User.fromJson(documentSnapshot.docs.first.data());
-        await pref.setString('firebaseAdminUserId', user.idUser);
-        await pref.setString('firebaseAdminUserName', user.name);
-        await pref.setString('firebaseAdminUserAvatar', user.urlAvatar);
-        //await pref.setString('firebaseAdminUserAvatar', user.urlAvatar);
+      if (documentSnapshot.docs.isNotEmpty) {
+        User user = User.fromJson(documentSnapshot.docs.first.data() as Map<String, dynamic>);
+        await pref.setString('firebaseAdminUserId', user.idUser ?? '');
+        await pref.setString('firebaseAdminUserName', user.name ?? '');
+        await pref.setString('firebaseAdminUserAvatar', user.urlAvatar ?? '');
+        //await pref.setString('firebaseAdminUserAvatar', user.urlAvatar ?? '');
         return user;
       }
     }
@@ -87,7 +85,7 @@ class FirebaseApi {
         urlAvatar: firebaseAdminUserAvatar);
   }
 
-  static Future<User> getUserByPhone(String phone) async {
+  static Future<User?> getUserByPhone(String? phone) async {
     try {
       if (phone == null || phone.isEmpty) {
         return null;
@@ -96,37 +94,31 @@ class FirebaseApi {
           .collection('users')
           .where("phone", isEqualTo: phone)
           .get();
-      if (documentSnapshot != null &&
-          documentSnapshot.docs != null &&
-          documentSnapshot.docs.length > 0) {
-        User user = User.fromJson(documentSnapshot.docs.first.data());
+      if (documentSnapshot.docs.length > 0) {
+        User user = User.fromJson(documentSnapshot.docs.first.data() as Map<String, dynamic>);
         return user;
       }
     } catch (e) {}
     return null;
   }
 
-  static Future<User> getMyUser() async {
+  static Future<User?> getMyUser() async {
     bool isCustomer = isCustomerUser();
     if (!isCustomer) {
       return getAdminUser();
     }
 
-    if(getUserName() == null){ // chua dang nhap
-      return null;
-    }
-
-    String idUser = pref.getString('myFirebaseUserId');
-    String name = pref.getString('myFirebaseUserFullName');
-    String avartar = pref.getString('myFirebaseUserAvatar');
-    String role = pref.getString('myFirebaseUserRole');
-    String phone = pref.getString('myFirebaseUserPhone');
+    String? idUser = pref.getString('myFirebaseUserId');
+    String? name = pref.getString('myFirebaseUserFullName');
+    String? avartar = pref.getString('myFirebaseUserAvatar');
+    String? role = pref.getString('myFirebaseUserRole');
+    String? phone = pref.getString('myFirebaseUserPhone');
     if (idUser == null) {
-      String phone = getUserName();
-      User myUser = await FirebaseApi.getUserByPhone(phone);
+      String? phone = getUserName();
+      User? myUser = await FirebaseApi.getUserByPhone(phone);
       if (myUser == null) {
-        String fullName = pref.getString('fullName');
-        String avartarPath = pref.getString('avartarPath');
+        String? fullName = pref.getString('fullName');
+        String? avartarPath = pref.getString('avartarPath');
         await FirebaseApi.createUser(User(
             role: 'user',
             phone: phone,
@@ -139,11 +131,11 @@ class FirebaseApi {
         updateUserStatus(myUser.idUser, "online");
       }
 
-      await pref.setString('myFirebaseUserId', myUser.idUser);
-      await pref.setString('myFirebaseUserFullName', myUser.name);
-      await pref.setString('myFirebaseUserAvatar', myUser.urlAvatar);
-      await pref.setString('myFirebaseUserRole', myUser.role);
-      await pref.setString('myFirebaseUserPhone', myUser.phone);
+      await pref.setString('myFirebaseUserId', myUser?.idUser ?? '');
+      await pref.setString('myFirebaseUserFullName', myUser?.name ?? '');
+      await pref.setString('myFirebaseUserAvatar', myUser?.urlAvatar ?? '');
+      await pref.setString('myFirebaseUserRole', myUser?.role ?? '');
+      await pref.setString('myFirebaseUserPhone', myUser?.phone ?? '');
 
       return myUser;
     }
@@ -158,7 +150,7 @@ class FirebaseApi {
         phone: phone);
   }
 
-  static updateUserStatus(String userId, String status) async {
+  static updateUserStatus(String? userId, String status) async {
     try {
       final refUsers = FirebaseFirestore.instance.collection('users');
       refUsers
@@ -182,24 +174,24 @@ class FirebaseApi {
     } catch (e) {}
   }
 
-  static Future<String> getMyUserId() async {
-    String myId = pref.getString('myFirebaseUserId');
+  static Future<String?> getMyUserId() async {
+    String? myId = pref.getString('myFirebaseUserId');
     if (myId == null) {
-      String phone = getUserName();
-      String fullName = pref.getString('fullName');
-      User myUser = await getUserByPhone(phone);
-      String avartarPath = pref.getString('avartarPath');
+      String? phone = getUserName();
+      String? fullName = pref.getString('fullName');
+      User? myUser = await getUserByPhone(phone);
+      String? avartarPath = pref.getString('avartarPath');
       if (myUser == null) {
         await FirebaseApi.createUser(User(
             role: 'user',
             phone: phone,
             name: fullName,
-            urlAvatar: '$baseUrl' + avartarPath,
+            urlAvatar: '$baseUrl' + (avartarPath ?? ''),
             processor: 'null'));
         myUser = await FirebaseApi.getUserByPhone(phone);
-        await pref.setString('myFirebaseUserId', myUser.idUser);
-        await pref.setString('myFirebaseUserFullName', myUser.name);
-        myId = myUser.idUser;
+        await pref.setString('myFirebaseUserId', myUser?.idUser ?? '');
+        await pref.setString('myFirebaseUserFullName', myUser?.name ?? '');
+        myId = myUser?.idUser;
       }
     }
     return myId;
@@ -207,20 +199,17 @@ class FirebaseApi {
 
   static Stream<List<User>> getUsers()  {
     String userName = getUserName();
-    if (userName != null) {
-      return FirebaseFirestore.instance
-          .collection('users')
-          //.where("idUser", whereNotIn: [myId])
-          //    .where("role", whereNotIn: ['admin']).
-          .where("processor", whereIn: [
-            'null', userName
-          ])
-          //.orderBy("role",descending:  false)
-          //.orderBy(UserField.lastMessageTime, descending: true)
-          .snapshots()
-          .transform(Utils.transformer(User.fromJson));
-    }
-    return Stream.empty();
+    return FirebaseFirestore.instance
+        .collection('users')
+        //.where("idUser", whereNotIn: [myId])
+        //    .where("role", whereNotIn: ['admin']).
+        .where("processor", whereIn: [
+          'null', userName
+        ])
+        //.orderBy("role",descending:  false)
+        //.orderBy(UserField.lastMessageTime, descending: true)
+        .snapshots()
+        .transform(Utils.transformer(User.fromJson));
   }
 
   static Stream<List<User>> getAllUsers() => FirebaseFirestore.instance
@@ -234,7 +223,7 @@ class FirebaseApi {
       .transform(Utils.transformer(User.fromJson));
 
   static Future uploadMessage(
-      String idUser, String message, User myUser, String type) async {
+      String? idUser, String? message, User myUser, String type) async {
     final refMessages =
         FirebaseFirestore.instance.collection('chats/$idUser/messages');
     final msgDoc = refMessages.doc();

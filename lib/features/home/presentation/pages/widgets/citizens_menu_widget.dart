@@ -1,12 +1,10 @@
-import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/home/data/models/models.dart';
-import 'package:citizen_app/features/home/presentation/pages/web_view_page.dart';
 import 'package:flutter/material.dart';
 
 import 'citizens_menu_item_widget.dart';
 
 class CitizensMenuWidget extends StatefulWidget {
-  final List<AppServiceModel> menu;
+  final List<AppServiceModel>? menu;
 
   CitizensMenuWidget({this.menu});
   @override
@@ -34,18 +32,18 @@ class _CitizensMenuWidgetState extends State<CitizensMenuWidget> {
               // crossAxisSpacing: 32,
               // crossAxisCount: 3,
               // childAspectRatio: 3 / 6,
-              children: widget.menu
+              children: widget.menu!
                   .asMap()
                   .map((i, element) => MapEntry(
                         i,
                         CitizensMenuItemWidget(
-                          label: widget.menu[i].name,
-                          icon: widget.menu[i].icon,
-                          needRedirect: widget.menu[i].needRedirect,
+                          label: widget.menu![i].name,
+                          icon: widget.menu![i].icon,
+                          needRedirect: widget.menu![i].needRedirect,
                           onPress: () {
-                            print(widget.menu[i].serviceType);
+                            print(widget.menu![i].serviceType);
                               Navigator.pushNamed(
-                                  context, '/${widget.menu[i].serviceType}');
+                                  context, '/${widget.menu![i].serviceType}');
 
                           },
                         ),

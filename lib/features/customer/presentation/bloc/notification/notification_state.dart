@@ -4,12 +4,12 @@ abstract class NotificationState extends Equatable {
   const NotificationState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 class NotificationInitial extends NotificationState {}
 
 class NotificationChange extends NotificationState {
-  final int value;
+  final int? value;
   NotificationChange(this.value);
 }

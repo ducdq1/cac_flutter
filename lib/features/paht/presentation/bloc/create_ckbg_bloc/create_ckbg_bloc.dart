@@ -3,14 +3,10 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_detail_model.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_model.dart';
-import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dart';
 import 'package:citizen_app/features/paht/data/repositories/paht_repository_impl.dart';
 import 'package:citizen_app/features/paht/domain/usecases/create_ckbg.dart';
-import 'package:citizen_app/features/paht/domain/usecases/get_list_ckbg_detail.dart';
-import 'package:citizen_app/features/paht/domain/usecases/get_list_quotation_detail.dart';
 import 'package:citizen_app/features/paht/domain/usecases/usecases.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 
 import '../../../../../injection_container.dart';
 // import 'package:rxdart/rxdart.dart';

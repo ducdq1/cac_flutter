@@ -1,4 +1,3 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
@@ -16,7 +15,6 @@ import 'package:citizen_app/features/profile/presentation/bloc/change_password_s
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:citizen_app/features/common/widgets/failure_widget/no_permission_failure_widget.dart';
 
 class ChangePasswordPage extends StatefulWidget {
   @override
@@ -50,8 +48,6 @@ class _ChangePasswordPageState extends State<ChangePasswordPage>
 
   @override
   Widget build(BuildContext context) {
-    final auth =
-        (BlocProvider.of<AuthBloc>(context).state as AuthenticatedState).auth;
     return BaseLayoutWidget(
       title: trans(TITLE_CHANGE_PASSWORD),
       centerTitle: true,

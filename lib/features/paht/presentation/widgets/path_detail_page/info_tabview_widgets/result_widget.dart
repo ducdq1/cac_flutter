@@ -1,4 +1,3 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +42,7 @@ class _ResultWidgetState extends State<ResultWidget> {
             children: [
               SvgPicture.asset(
                 SVG_ASSETS_PATH + 'icon_check.svg',
-                color: widget.color ?? PRIMARY_COLOR,
+                colorFilter: ColorFilter.mode(widget.color ?? PRIMARY_COLOR, BlendMode.srcIn),
               ),
               SizedBox(width: 9),
               Text(

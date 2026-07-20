@@ -11,14 +11,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import 'bloc/signin_event.dart';
 import 'widgets/footer_widget.dart';
 import 'widgets/form_signin_widget.dart';
 import 'widgets/logo_widget.dart';
 import 'package:flutter/services.dart';
-import 'dart:io';
 
 const SIGIN_ACCOUNT_BTN = 'signin_account_btn';
 const SIGNIN_VIETTEL_BTN = 'signin_viettel_btn';
@@ -52,28 +49,6 @@ class _SignInPageState extends State<SignInPage> {
     super.initState();
   }
 
-  Future<bool> _onWillPop() async {
-    return (await showDialog(
-          context: context,
-          builder: (context) => new AlertDialog(
-            title: new Text('Thông báo'),
-            content: new Text('Bạn muốn thoát ứng dụng?'),
-            actions: <Widget>[
-              new TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: new Text('No'),
-              ),
-              new TextButton(
-                onPressed: () {
-                  exit(0);
-                },
-                child: new Text('Yes'),
-              ),
-            ],
-          ),
-        )) ??
-        false;
-  }
 
   @override
   Widget build(BuildContext context) {

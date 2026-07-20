@@ -1,11 +1,6 @@
-import 'package:citizen_app/features/paht/data/models/business_hour_model.dart';
-import 'package:citizen_app/features/paht/data/models/place_images_model.dart';
-import 'package:citizen_app/features/paht/domain/entities/image_entity.dart';
-import 'package:citizen_app/features/paht/domain/entities/paht_entity.dart';
-import 'package:citizen_app/features/paht/data/models/from_category_model.dart';
-import 'package:citizen_app/features/paht/domain/entities/product_entity.dart';
 import 'package:citizen_app/features/paht/domain/entities/tonkho_entity.dart';
 
+// ignore: must_be_immutable
 class TonKhoModel extends TonKhoEntity {
   TonKhoModel({
     String? sError,

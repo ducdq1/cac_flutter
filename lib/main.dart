@@ -1,6 +1,4 @@
-import 'dart:io';
 
-import 'package:bloc/bloc.dart';
 import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
@@ -11,12 +9,10 @@ import 'package:citizen_app/features/authentication/signin/presentation/bloc/sig
 import 'package:citizen_app/features/authentication/signin/presentation/signin_page.dart';
 import 'package:citizen_app/features/authentication/signup/presentation/bloc/active_account_bloc.dart';
 import 'package:citizen_app/features/authentication/signup/presentation/bloc/signup_bloc.dart';
-import 'package:citizen_app/features/common/http_proxy.dart';
 import 'package:citizen_app/features/customer/presentation/pages/product_category_page.dart';
 import 'package:citizen_app/features/customer/presentation/pages/products_page.dart';
 import 'package:citizen_app/features/home/presentation/bloc/bloc/home_page_bloc.dart';
 import 'package:citizen_app/features/home/presentation/pages/home_page.dart';
-import 'package:citizen_app/features/paht/domain/usecases/get_detailed_paht.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/create_issue_bloc/create_issue_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/detailed_paht_bloc/detailed_paht_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/pages/approve_quotation_page.dart';
@@ -37,7 +33,7 @@ import 'package:citizen_app/features/profile/presentation/pages/view_info_page.d
 import 'package:citizen_app/injection_container.dart';
 import 'package:citizen_app/simple_bloc_observer.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,16 +52,15 @@ import 'features/paht/presentation/bloc/create_ckbg_bloc/create_ckbg_bloc.dart';
 import 'features/profile/presentation/bloc/change_password_bloc.dart';
 import 'injection_container.dart' as di;
 import 'package:citizen_app/features/paht/presentation/pages/create_ckbg_page.dart';
-Future<dynamic> myBackgroundMessageHandler(Map<String, dynamic> message) async {
+@pragma('vm:entry-point')
+Future<void> myBackgroundMessageHandler(RemoteMessage message) async {
   print('myBackgroundMessageHandler');
-  if (message.containsKey('data')) {
+  if (message.data.isNotEmpty) {
     // Handle data message
-    final dynamic data = message['data'];
   }
 
-  if (message.containsKey('notification')) {
+  if (message.notification != null) {
     // Handle notification message
-    final dynamic notification = message['notification'];
   }
 
   // Or do other work.
@@ -74,16 +69,12 @@ Future<dynamic> myBackgroundMessageHandler(Map<String, dynamic> message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
   Bloc.observer = SimpleBlocObserver();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
     statusBarColor: PRIMARY_COLOR,
   ));
   await di.init();
-  final pref = singleton<SharedPreferences>();
-  final isCus = isCustomerUser();
-  if(isCus == null){
-    await pref.setBool('isCustomer', true);
-  }
 
   WidgetsFlutterBinding.ensureInitialized();
   //if(pref.get('token') == null || pref.get('token').toString().isEmpty || pref.get("useProxy") == true) {
@@ -176,7 +167,7 @@ class _MyAppState extends State<MyApp> {
           create: (BuildContext context) =>  ChatBloc(),
         ),
         BlocProvider<CreateCKBGBloc>(
-          create: (BuildContext context) => CreateCKBGBloc(),
+          create: (BuildContext context) => CreateCKBGBloc(createCKBG: singleton(), getCKBGDetail: singleton()),
         )
       ],
       child: MaterialApp(

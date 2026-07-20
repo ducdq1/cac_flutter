@@ -3,7 +3,7 @@ import 'package:citizen_app/features/home/presentation/pages/widgets/citizens_me
 import 'package:flutter/material.dart';
 
 class CitizensMenuFooterWidget extends StatefulWidget {
-  final List<AppFooterModel> menu;
+  final List<AppFooterModel>? menu;
 
   CitizensMenuFooterWidget({Key? key, this.menu}) : super(key: key);
 
@@ -28,12 +28,12 @@ class _CitizensMenuFooterWidgetState extends State<CitizensMenuFooterWidget> {
             direction: Axis.horizontal,
             spacing: 18.0,
             runSpacing: 20.0,
-            children: widget.menu
+            children: widget.menu!
                 .asMap()
                 .map((i, element) => MapEntry(
                       i,
                       CitizensMenuFooterItemWidget(
-                        menuItem: widget.menu[i],
+                        menuItem: widget.menu![i],
                       ),
                     ))
                 .values

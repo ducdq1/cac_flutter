@@ -6,7 +6,6 @@ import 'package:citizen_app/core/usecases/usecase.dart';
 import 'package:citizen_app/core/utils/utils.dart';
 import 'package:citizen_app/features/number_trivia/domain/entities/number_trivia.dart';
 import 'package:dartz/dartz.dart';
-import 'package:meta/meta.dart';
 
 import './bloc.dart';
 import '../../domain/usecases/get_concrete_number_trivia.dart';

@@ -1,13 +1,8 @@
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/core/utils/form_tools/form_tools.dart';
 import 'package:citizen_app/core/utils/validate/empty_validate.dart';
-import 'package:citizen_app/core/utils/validate/password_validate.dart';
-import 'package:citizen_app/core/utils/validate/email_validate.dart';
 import 'package:citizen_app/core/utils/validate/phone_validate.dart';
-import 'package:citizen_app/features/authentication/forgot_password/presentation/forgot_password_page.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_bloc.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_event.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_state.dart';
@@ -17,10 +12,8 @@ import 'package:citizen_app/features/common/widgets/inputs/input_validate_widget
 import 'package:citizen_app/features/profile/presentation/pages/settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:citizen_app/core/routes/route_transitions.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/widgets/cus_group_widget.dart';
 
 import 'group_button_widget.dart';
@@ -219,14 +212,6 @@ class _FormSignInWidgetState extends State<FormSignInWidget>
     );
   }
 
-  _launchForgetPssURL() async {
-    const url = 'https://sso.viettelmaps.com.vn:8080/auth/realms/vts-mientrung/login-actions/reset-credentials?client_id=vtmaps';
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      throw 'Could not launch $url';
-    }
-  }
 
 
 

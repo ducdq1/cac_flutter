@@ -1,16 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:citizen_app/app_localizations.dart';
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/common/utils.dart';
-import 'package:citizen_app/core/functions/handle_time.dart';
 import 'package:citizen_app/features/paht/data/models/ckbg_detail_model.dart';
-import 'package:citizen_app/features/paht/data/models/paht_model.dart';
-import 'package:citizen_app/features/paht/data/models/product_model.dart';
-import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -45,7 +36,7 @@ class CKBGDetailItemWidget extends StatelessWidget {
                   onPressed: (_) => onEdit?.call(),
                   child: SvgPicture.asset(
                     SVG_ASSETS_PATH + 'icon_edit.svg',
-                    color: Color.fromRGBO(53, 55, 57, 0.8),
+                    colorFilter: ColorFilter.mode(Color.fromRGBO(53, 55, 57, 0.8), BlendMode.srcIn),
                     height: 24,
                     width: 24,
                   ),
@@ -80,7 +71,7 @@ class CKBGDetailItemWidget extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(15)),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(0.2),
+                    color: Colors.grey.withValues(alpha: 0.2),
                     spreadRadius: 1,
                     blurRadius: 0,
                     offset: Offset(3, 3), // changes position of shadow

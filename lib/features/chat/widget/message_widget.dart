@@ -10,8 +10,8 @@ import 'package:flutter/material.dart';
 class MessageWidget extends StatelessWidget {
   final Message message;
   final bool isMe;
-  final User toUser;
-  final bool isLastMessage;
+  final User? toUser;
+  final bool? isLastMessage;
 
   const MessageWidget(
       {required this.message,
@@ -42,7 +42,7 @@ class MessageWidget extends StatelessWidget {
                             new BorderRadius.all(new Radius.circular(80)),
                         border: new Border.all(
                           color: Color(0xff7c94b6),
-                          width: toUser.urlAvatar == null ? 1.0 : 0,
+                          width: toUser?.urlAvatar == null ? 1.0 : 0,
                         ),
                       ),
                       child: ClipOval(
@@ -51,7 +51,7 @@ class MessageWidget extends StatelessWidget {
                           height: 28.0,
                           child: CachedNetworkImage(
                             fit: BoxFit.cover,
-                            imageUrl: toUser.urlAvatar ?? '',
+                            imageUrl: toUser?.urlAvatar ?? '',
                             placeholder: (context, url) =>
                                 new CircularProgressIndicator(strokeWidth: 2.0),
                             height: 24,
@@ -79,9 +79,9 @@ class MessageWidget extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.all(Radius.circular(8)),
                           child: Image.network(
-                            message.message,
+                            message.message ?? '',
                             loadingBuilder: (BuildContext context, Widget child,
-                                ImageChunkEvent loadingProgress) {
+                                ImageChunkEvent? loadingProgress) {
                               if (loadingProgress == null) return child;
                               return Container(
                                 decoration: BoxDecoration(
@@ -101,7 +101,7 @@ class MessageWidget extends StatelessWidget {
                                                 null
                                         ? loadingProgress
                                                 .cumulativeBytesLoaded /
-                                            loadingProgress.expectedTotalBytes
+                                            loadingProgress.expectedTotalBytes!
                                         : null,
                                   ),
                                 ),
@@ -128,7 +128,7 @@ class MessageWidget extends StatelessWidget {
                             context,
                             MaterialPageRoute(
                               builder: (context) => FullPhoto(
-                                url: message.message,
+                                url: message.message ?? '',
                               ),
                             ),
                           );
@@ -148,7 +148,7 @@ class MessageWidget extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: isMe
                           ? Colors.grey[100]
-                          : Theme.of(context).accentColor,
+                          : Theme.of(context).colorScheme.secondary,
                       borderRadius: isMe
                           ? borderRadius
                               .subtract(BorderRadius.only(bottomRight: radius))
@@ -163,7 +163,7 @@ class MessageWidget extends StatelessWidget {
                       children: <Widget>[
                         Container(
                           child: Text(
-                            message.message,
+                            message.message ?? '',
                             style: TextStyle(
                                 color: isMe ? Colors.black : Colors.white,
                                 fontSize: 16),
@@ -176,7 +176,7 @@ class MessageWidget extends StatelessWidget {
                   ),
           ],
         ),
-        (!isMe && isLastMessage)
+        (!isMe && (isLastMessage ?? false))
             ? Padding(
                 padding: const EdgeInsets.only(left: 40),
                 child: Text(
@@ -201,7 +201,7 @@ class MessageWidget extends StatelessWidget {
             width: 500,
             child: Container(
               child: Text(
-                message.message,
+                message.message ?? '',
                 style: TextStyle(
                     color: isMe ? Colors.black : Colors.white, fontSize: 16),
                 textAlign: isMe ? TextAlign.end : TextAlign.start,

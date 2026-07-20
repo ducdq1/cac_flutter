@@ -39,7 +39,7 @@ class SearchProductSuccess extends PublicPahtState {
       {required this.lstProduct, this.hasReachedMax, this.offset, this.error});
 }
 class SearchProducttFailure extends PublicPahtState {
-  final dynamic? error;
+  final dynamic error;
 
   SearchProducttFailure({required this.error});
   @override
@@ -111,7 +111,7 @@ class PublicPahtSuccess extends PublicPahtState {
 }
 
 class PublicPahtFailure extends PublicPahtState {
-  final dynamic? error;
+  final dynamic error;
 
   PublicPahtFailure({required this.error});
   @override
@@ -150,7 +150,7 @@ class SearchPublicPahtSuccess extends PublicPahtState {}
 class DeletePersonalPahtSuccess extends PublicPahtState {}
 
 class DeletePersonalPahtFailure extends PublicPahtState {
-  final dynamic? error;
+  final dynamic error;
 
   DeletePersonalPahtFailure({this.error});
   @override

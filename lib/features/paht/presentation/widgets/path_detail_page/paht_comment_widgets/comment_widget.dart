@@ -1,7 +1,4 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/paht/domain/entities/comment_entity.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/path_detail_page/paht_comment_widgets/subcomment_widget.dart';
@@ -101,17 +98,15 @@ class _CommentWidgetState extends State<CommentWidget> {
                     )
                   ],
                 ),
-                widget.comment?.children != null
-                    ? Container(
+                Container(
                         // margin: EdgeInsets.only(top: 21),
                         child: Column(
-                          children: (widget.comment.children ?? [])
+                          children: widget.comment.children
                               .map(
                                   (subcmt) => SubCommentWidget(comment: subcmt))
                               .toList(),
                         ),
                       )
-                    : SizedBox()
               ],
             ),
           ),

@@ -1,6 +1,5 @@
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/customer/data/models/product_category_model.dart';
-import 'package:citizen_app/features/customer/data/models/promotion_model.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -64,11 +63,11 @@ class ProductCategoryItemWidget extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  color: model.type== 0 ? Colors.indigoAccent.withOpacity(0.3): Color(0xffFFC59B).withOpacity(0.4),
+                  color: model.type== 0 ? Colors.indigoAccent.withValues(alpha: 0.3): Color(0xffFFC59B).withValues(alpha: 0.4),
                   borderRadius: BorderRadius.all(Radius.circular(6)),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
+                      color: Colors.grey.withValues(alpha: 0.2),
                       spreadRadius: 3,
                       blurRadius: 3,
                       offset: Offset(2, 2), // changes position of shadow
@@ -94,7 +93,7 @@ class ProductCategoryItemWidget extends StatelessWidget {
                                 fit: BoxFit.cover,
                                 width: 25,
                                 errorBuilder: (BuildContext context,
-                                    Object exception, StackTrace stackTrace) {
+                                    Object exception, StackTrace? stackTrace) {
                                   return Image.asset(
                                     IMAGE_ASSETS_PATH + 'supper_sale.png',
                                     fit: BoxFit.cover,
@@ -102,10 +101,10 @@ class ProductCategoryItemWidget extends StatelessWidget {
                                 },
                                 loadingBuilder: (BuildContext context,
                                     Widget child,
-                                    ImageChunkEvent loadingProgress) {
+                                    ImageChunkEvent? loadingProgress) {
                                   if (loadingProgress == null) return child;
                                   return Container(
-                                    color: Color(0xffE6EFF3).withOpacity(0.6),
+                                    color: Color(0xffE6EFF3).withValues(alpha: 0.6),
                                     width: 30,
                                     //height: 150,
                                     child: Padding(
@@ -121,13 +120,9 @@ class ProductCategoryItemWidget extends StatelessWidget {
                                                   new AlwaysStoppedAnimation<
                                                       Color>(PRIMARY_COLOR),
                                               value: loadingProgress
-                                                          .expectedTotalBytes !=
-                                                      null
-                                                  ? loadingProgress
                                                           .cumulativeBytesLoaded /
                                                       loadingProgress
-                                                          .expectedTotalBytes
-                                                  : null,
+                                                          .expectedTotalBytes!,
                                             ),
                                           ),
                                         )),
@@ -141,7 +136,7 @@ class ProductCategoryItemWidget extends StatelessWidget {
                           ),
                           Expanded(
                             child: Text(
-                              model.name == null ? '' : model.name,
+                              model.name ?? '',
                               style: GoogleFonts.inter(
                                 fontSize: FONT_HUGE,
                                 color: DESCRIPTION_COLOR,
@@ -159,9 +154,7 @@ class ProductCategoryItemWidget extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              model.description == null
-                                  ? ''
-                                  : model.description,
+                              model.description ?? '',
                               style: GoogleFonts.inter(
                                   color: DESCRIPTION_COLOR,
                                   fontSize: FONT_MIDDLE,

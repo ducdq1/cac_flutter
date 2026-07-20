@@ -14,7 +14,7 @@ class CreateIssueLoading extends CreateIssueState {
 }
 
 class CreateIssueFailure extends CreateIssueState {
-  final dynamic? error;
+  final dynamic error;
 
   CreateIssueFailure({required this.error});
 }

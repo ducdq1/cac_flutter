@@ -31,7 +31,7 @@ class ListProductFetchingEvent extends PublicPahtEvent {
   final int? offset;
   final int? limit;
   final String? search;
-  final int type ;
+  final int? type ;
   final bool? isAgent;
   final String? code;
   final int? selectType;

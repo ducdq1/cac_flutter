@@ -1,15 +1,6 @@
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
-import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_event.dart';
-import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_bloc.dart';
-import 'package:citizen_app/features/authentication/signin/presentation/bloc/signin_event.dart';
-import 'package:citizen_app/features/profile/presentation/widgets/loader_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ApproveConfirmDialog extends StatefulWidget {

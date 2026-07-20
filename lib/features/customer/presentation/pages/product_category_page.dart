@@ -4,17 +4,14 @@ import 'package:citizen_app/features/common/widgets/failure_widget/no_network_fa
 import 'package:citizen_app/features/common/widgets/layouts/base_layout_widget.dart';
 import 'package:citizen_app/features/customer/presentation/bloc/productCategory/product_category_bloc.dart';
 import 'package:citizen_app/features/customer/presentation/widgets/product_category_list_widget.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../injection_container.dart';
 
 class ProductCategoryArgument {
-  final int type;
+  final int? type;
 
   ProductCategoryArgument(
       {this.type});
@@ -26,18 +23,18 @@ class ProductCategoryPage extends StatefulWidget {
 }
 
 class _ProductCategoryPageState extends State<ProductCategoryPage> {
-  Completer<void> _refreshCompleter;
+  late Completer<void> _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
   final scrollThreshold = 200.0;
-  int type;
+  late int type;
   @override
   void initState() {
     _refreshCompleter = Completer<void>();
     super.initState();
     // ProductCategoryArgument args =
-    // ModalRoute.of(context).settings.arguments as ProductCategoryArgument;
-    // type = args.type;
+    // ModalRoute.of(context)!.settings.arguments as ProductCategoryArgument;
+    // type = args.type ?? 0;
 
   }
 
@@ -53,8 +50,8 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
   @override
   Widget build(BuildContext context) {
     ProductCategoryArgument args =
-    ModalRoute.of(context).settings.arguments as ProductCategoryArgument;
-    type = args.type;
+    ModalRoute.of(context)!.settings.arguments as ProductCategoryArgument;
+    type = args.type ?? 0;
     return Container(
       child: RefreshIndicator(
         onRefresh: () async => handleRefresh(context),
@@ -65,7 +62,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
               ),
             child: BlocConsumer<ProductCategoryBloc, ProductCategoryState>(
               listener: (context, state) {
-                _refreshCompleter?.complete();
+                _refreshCompleter.complete();
                 _refreshCompleter = Completer();
               },
               builder: (context, state) {
@@ -82,7 +79,7 @@ class _ProductCategoryPageState extends State<ProductCategoryPage> {
                         : state is ProductCategorySuccess
                             ? ListViewProductCategoryWidget(
                                  type: type,
-                                categories: state.listCategories,
+                                categories: state.listCategories ?? [],
                                 scrollController: scrollController,
                               )
                             : SkeletonPahtWidget());

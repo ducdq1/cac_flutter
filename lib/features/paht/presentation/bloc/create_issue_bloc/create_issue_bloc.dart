@@ -5,7 +5,6 @@ import 'package:citizen_app/features/paht/data/models/quotation_detail_model.dar
 import 'package:citizen_app/features/paht/domain/usecases/get_list_quotation_detail.dart';
 import 'package:citizen_app/features/paht/domain/usecases/usecases.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 // import 'package:rxdart/rxdart.dart';
 
 part 'create_issue_event.dart';

@@ -2,10 +2,8 @@ import 'package:citizen_app/core/resources/strings.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/signin_page.dart';
 import 'package:citizen_app/features/chat/model/user.dart';
 import 'package:citizen_app/features/chat/page/chat_page.dart';
-import 'package:citizen_app/features/common/dialogs/input_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:citizen_app/features/chat/api/firebase_api.dart';
 
 class ChatHeaderWidget extends StatelessWidget {
   final List<User> users;
@@ -72,7 +70,7 @@ class ChatHeaderWidget extends StatelessWidget {
                               },
                               child: CircleAvatar(
                                 radius: 24,
-                                backgroundImage: NetworkImage(user.urlAvatar),
+                                backgroundImage: NetworkImage(user.urlAvatar ?? ''),
                               ),
                             ),
                           );

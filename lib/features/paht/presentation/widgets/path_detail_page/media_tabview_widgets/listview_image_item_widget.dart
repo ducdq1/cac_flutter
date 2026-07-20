@@ -1,15 +1,12 @@
-import 'dart:math';
 
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/paht/data/models/place_images_model.dart';
-import 'package:citizen_app/features/paht/domain/entities/place_images_entity.dart';
 import 'package:citizen_app/features/paht/presentation/pages/media_presenter_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:skeleton_text/skeleton_text.dart';
 import 'package:transparent_image/transparent_image.dart';
 import 'package:flutter/services.dart';
-import 'package:citizen_app/features/paht/data/models/media_model.dart';
 
 class ListViewImageItemWidget extends StatefulWidget {
   final PlaceImagesModel url;
@@ -69,7 +66,7 @@ class _ListViewImageItemWidgetState extends State<ListViewImageItemWidget> {
                       )
                     : SizedBox(),
                 Hero(
-                  tag: widget.url ?? '${Random().nextInt(10000)}',
+                  tag: widget.url,
                   child: FadeInImage.memoryNetwork(
                     placeholder: kTransparentImage,
                     image: widget.url.imageUrl ?? '',

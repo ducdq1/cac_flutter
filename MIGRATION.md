@@ -1,9 +1,19 @@
 # cac_flutter — Null-safety / Flutter 3.44 Migration
 
 Tài liệu này ghi lại tiến độ và cách làm migration null-safety + Flutter 3.44 / Dart 3.12
-cho project `citizen_app` (thư mục `cac_flutter`), để tiếp tục mà không phải tìm hiểu lại từ đầu.
+cho project `citizen_app` (thư mục `cac_flutter`).
 
-> Cập nhật lần cuối: 2026-07-19
+> ✅ **HOÀN TẤT 2026-07-20: `flutter analyze` = "No issues found!"** (0 errors, 0 warnings, 0 infos — từ 2407 lỗi ban đầu). Toàn bộ project sạch hoàn toàn.
+>
+> **Đợt dọn warning (sau khi hết errors):**
+> - `dart fix --apply` xử lý toàn bộ unused/duplicate/unnecessary import, dead null-aware, v.v.
+> - Deprecation đã migrate: `SvgPicture color:`→`colorFilter: ColorFilter.mode(...,BlendMode.srcIn)`; `launch/canLaunch`→`launchUrl/canLaunchUrl(Uri.parse())`; `VideoPlayerController.network`→`.networkUrl(Uri.parse())`; `WillPopScope`→`PopScope(canPop:, onPopInvokedWithResult:)`; `Radio groupValue/onChanged`→`RadioGroup<T>`; `ui.window`→`PlatformDispatcher.instance`; `textScaleFactor`→`textScaler: TextScaler.linear()`; `Matrix4..scale()`→`..scaleByDouble()`.
+> - **Bug ẩn được sửa luôn**: 3 bloc chưa migrate (`bottom_navigation_bloc`, `chat_bloc`, `notification_bloc`) vẫn dùng `mapEventToState` (chết ở bloc 9 — event không được xử lý) → chuyển sang `on<Event>`+`emit`. Các login-guard bị vô hiệu (`userName == null` luôn false) → sửa thành `userName.isEmpty`/`isEmpty || == 'null'`.
+> - Model/entity extends Equatable có field mutable → `// ignore: must_be_immutable`. Field write-only (gán trong initState, không đọc) → `// ignore: unused_field`. Method private không dùng → xóa.
+>
+> ⚠️ `flutter analyze` sạch KHÔNG đảm bảo 100% runtime — cần chạy thử app trên thiết bị (nhất là các API đổi hành vi: PopScope, RadioGroup, notifications, permission, mobile_scanner) và verify lại các login-guard vừa kích hoạt.
+>
+> Cập nhật lần cuối: 2026-07-20
 
 ## 0. Cách đo tiến độ
 

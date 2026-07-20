@@ -47,7 +47,7 @@ class PersonalPahtLoadmore extends PersonalPahtState {
 }
 
 class PersonalPahtFailure extends PersonalPahtState {
-  final dynamic? error;
+  final dynamic error;
 
   PersonalPahtFailure({required this.error});
 }
@@ -81,7 +81,7 @@ class PersonalPahtRefreshSuccess extends PersonalPahtState {
 class DeletePersonalPahtSuccess extends PersonalPahtState {}
 
 class DeletePersonalPahtFailure extends PersonalPahtState {
-  final dynamic? error;
+  final dynamic error;
 
   DeletePersonalPahtFailure({this.error});
   @override

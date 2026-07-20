@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'c_input_decoration.dart';
 
 class InputValidateCustomWidget extends StatefulWidget {
   final String? label;

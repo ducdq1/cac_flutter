@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';

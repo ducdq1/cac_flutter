@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:citizen_app/core/error/exceptions.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/home/data/models/models.dart';
-import 'package:meta/meta.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class AppModuleLocalDataSource {
@@ -13,7 +12,7 @@ abstract class AppModuleLocalDataSource {
 }
 
 class AppModuleLocalDataSourceImpl implements AppModuleLocalDataSource {
-  final SharedPreferences? sharedPreferences;
+  final SharedPreferences sharedPreferences;
 
   AppModuleLocalDataSourceImpl({required this.sharedPreferences});
 
@@ -21,7 +20,7 @@ class AppModuleLocalDataSourceImpl implements AppModuleLocalDataSource {
   Future<AppModuleModel> getLastAppModules() {
     final jsonString = sharedPreferences.getString(CACHED_APP_MODULE);
     if (jsonString != null) {
-      Map cachedAppModule = jsonDecode(jsonString);
+      Map<String, dynamic> cachedAppModule = jsonDecode(jsonString);
       return Future.value(AppModuleModel.fromJson(cachedAppModule));
     } else {
       throw CacheException('ERROR CACHED DATA');

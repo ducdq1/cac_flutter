@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 class FailureWidget extends StatelessWidget {
   final String? message;

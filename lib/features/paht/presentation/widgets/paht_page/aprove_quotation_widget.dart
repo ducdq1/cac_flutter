@@ -2,8 +2,6 @@ import 'dart:async';
 
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/core/resources/routers.dart';
-import 'package:citizen_app/features/common/blocs/bottom_navigation/bottom_navigation_bloc.dart';
 import 'package:citizen_app/features/common/widgets/failure_widget/no_network_failure_widget.dart';
 import 'package:citizen_app/features/common/widgets/layouts/base_layout_widget.dart';
 import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
@@ -13,7 +11,6 @@ import 'package:citizen_app/features/paht/presentation/pages/paht_search.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/paht_list_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/widgets.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -72,7 +69,7 @@ class _ApproveQuotationState extends State<ApproveQuotation> {
                 InkWell(
                   child: SvgPicture.asset(
                     SVG_ASSETS_PATH + 'icon_search.svg',
-                    color: Colors.white,
+                    colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
                     width: SIZE_ICON_ACTIONS,
                     height: SIZE_ICON_ACTIONS,
                   ),

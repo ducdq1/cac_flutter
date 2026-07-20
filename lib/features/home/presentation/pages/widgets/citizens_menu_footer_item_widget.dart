@@ -3,10 +3,9 @@ import 'package:citizen_app/features/home/data/models/models.dart';
 import 'package:citizen_app/features/home/presentation/pages/web_view_page.dart';
 import 'package:flutter/material.dart';
 import 'package:recase/recase.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class CitizensMenuFooterItemWidget extends StatefulWidget {
-  final AppFooterModel menuItem;
+  final AppFooterModel? menuItem;
 
   CitizensMenuFooterItemWidget({this.menuItem});
   @override
@@ -24,14 +23,14 @@ class _CitizensMenuFooterItemWidgetState
           context,
           MaterialPageRoute(
               builder: (context) => WebViewPage(
-                  title: widget.menuItem.name, link: widget.menuItem.link)),
+                  title: widget.menuItem?.name ?? "", link: widget.menuItem?.link ?? "")),
         );
       },
       child: Container(
         width: (MediaQuery.of(context).size.width - 70) / 3,
         height: 150,
         decoration: BoxDecoration(
-          color: Color(0xffE6EFF3).withOpacity(0.6),
+          color: Color(0xffE6EFF3).withValues(alpha: 0.6),
           borderRadius: BorderRadius.only(
               topLeft: Radius.circular(8), bottomRight: Radius.circular(8)),
         ),
@@ -41,14 +40,14 @@ class _CitizensMenuFooterItemWidgetState
               borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(8), bottomRight: Radius.circular(8)),
               child: Image.network(
-                widget.menuItem.image,
+                widget.menuItem?.image ?? '',
                 width: (MediaQuery.of(context).size.width - 70) / 3,
                 height: 150,
                 fit: BoxFit.fill,
                 errorBuilder: (BuildContext context, Object exception,
-                    StackTrace stackTrace) {
+                    StackTrace? stackTrace) {
                   return Container(
-                      color: Color(0xffE6EFF3).withOpacity(0.6),
+                      color: Color(0xffE6EFF3).withValues(alpha: 0.6),
                       width: (MediaQuery.of(context).size.width - 70) / 3,
                       height: 150,
                       child: Center(
@@ -58,10 +57,10 @@ class _CitizensMenuFooterItemWidgetState
                       )));
                 },
                 loadingBuilder: (BuildContext context, Widget child,
-                    ImageChunkEvent loadingProgress) {
+                    ImageChunkEvent? loadingProgress) {
                   if (loadingProgress == null) return child;
                   return Container(
-                    color: Color(0xffE6EFF3).withOpacity(0.6),
+                    color: Color(0xffE6EFF3).withValues(alpha: 0.6),
                     width: (MediaQuery.of(context).size.width - 70) / 3,
                     height: 150,
                     child: Padding(
@@ -78,7 +77,7 @@ class _CitizensMenuFooterItemWidgetState
                                 value: loadingProgress.expectedTotalBytes !=
                                         null
                                     ? loadingProgress.cumulativeBytesLoaded /
-                                        loadingProgress.expectedTotalBytes
+                                        loadingProgress.expectedTotalBytes!
                                     : null,
                               )),
                         )),
@@ -91,7 +90,7 @@ class _CitizensMenuFooterItemWidgetState
               child: Padding(
                 padding: const EdgeInsets.only(top: 17.0, left: 10, right: 10),
                 child: Text(
-                  widget.menuItem.name.titleCase,
+                  (widget.menuItem?.name ?? '').titleCase,
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: FONT_SMALL *

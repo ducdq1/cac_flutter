@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+// ignore: must_be_immutable
 class FromCategoryModel extends FromCategoryEntity {
   FromCategoryModel({String? name, String? nameEn})
       : super(name: name,nameEn: nameEn);
@@ -15,6 +16,7 @@ class FromCategoryModel extends FromCategoryEntity {
   String toString() => 'FromCategoryModel { name: $name, nameEn: $nameEn}';
 }
 
+// ignore: must_be_immutable
 class FromCategoryEntity extends Equatable {
   String? name;
   String? nameEn;

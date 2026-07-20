@@ -1,17 +1,9 @@
-import 'dart:ui';
 
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
-import 'package:citizen_app/features/common/widgets/widgets.dart';
-import 'package:citizen_app/features/home/presentation/bloc/bloc/home_page_bloc.dart';
-import 'package:citizen_app/features/home/presentation/pages/home_page.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:citizen_app/core/resources/values.dart';
 import 'package:citizen_app/features/paht/domain/entities/business_hour_entity.dart';
 
 const SIZE_ICON = 24.0;
@@ -79,18 +71,15 @@ class BusinessHourItemWidget extends StatelessWidget {
   }
 
   String getOperationTime() {
-    if (entity != null) {
-      String? result;
-      switch (entity.status) {
-        case CLOSE_STATUS:
-          return trans(LABEL_CLOSED);
-        case OPEN_ALL_DAY_STATUS:
-          return trans(LABEL_OPEN_24H);
-        case OPEN_TIME_STATUS:
-          return entity.openTime != null && entity.closeTime != null
-              ? entity.openTime! + ' - ' + entity.closeTime!
-              : '';
-      }
+    switch (entity.status) {
+      case CLOSE_STATUS:
+        return trans(LABEL_CLOSED);
+      case OPEN_ALL_DAY_STATUS:
+        return trans(LABEL_OPEN_24H);
+      case OPEN_TIME_STATUS:
+        return entity.openTime != null && entity.closeTime != null
+            ? entity.openTime! + ' - ' + entity.closeTime!
+            : '';
     }
     return '';
   }

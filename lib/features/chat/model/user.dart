@@ -1,4 +1,3 @@
-import 'package:meta/meta.dart';
 
 import '../utils.dart';
 
@@ -8,16 +7,16 @@ class UserField {
 }
 
 class User {
-  final String idUser;
-  final String name;
-  final String phone;
-  final String role;
-  final String urlAvatar;
-  final DateTime lastMessageTime;
-  final String status;
-  final DateTime lastOnlineTime;
-  final String processor;
-  final bool messageHasRead;
+  final String? idUser;
+  final String? name;
+  final String? phone;
+  final String? role;
+  final String? urlAvatar;
+  final DateTime? lastMessageTime;
+  final String? status;
+  final DateTime? lastOnlineTime;
+  final String? processor;
+  final bool? messageHasRead;
   const User({
     this.idUser,
     required this.name,
@@ -32,16 +31,16 @@ class User {
   });
 
   User copyWith({
-    String idUser,
-    String name,
-    String urlAvatar,
-    String phone,
-    String role,
-    DateTime lastMessageTime,
-    String status,
-    DateTime lastOnlineTime,
-    String processor,
-    bool messageHasRead
+    String? idUser,
+    String? name,
+    String? urlAvatar,
+    String? phone,
+    String? role,
+    DateTime? lastMessageTime,
+    String? status,
+    DateTime? lastOnlineTime,
+    String? processor,
+    bool? messageHasRead
   }) =>
       User(
         idUser: idUser ?? this.idUser,

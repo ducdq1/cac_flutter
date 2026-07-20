@@ -3,23 +3,11 @@ import 'dart:ui' as ui;
 
 import 'package:citizen_app/core/functions/functions.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
 import 'package:citizen_app/features/common/dialogs/confirm_dialog.dart';
-import 'package:citizen_app/features/common/http_proxy.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/widgets/layouts/base_layout_widget.dart';
-import 'package:citizen_app/features/home/presentation/bloc/bloc/home_page_bloc.dart';
-import 'package:citizen_app/features/profile/presentation/widgets/settings_page/language_dialog.dart';
-import 'package:citizen_app/features/profile/presentation/widgets/settings_page/text_setting_widget.dart';
-import 'package:citizen_app/features/profile/presentation/widgets/settings_page/toggle_fingerprint_widget.dart';
 import 'package:citizen_app/injection_container.dart';
-import 'package:citizen_app/main.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,7 +21,7 @@ class SettingsPage extends StatefulWidget  {
 class _SettingsPageState extends State<SettingsPage>   implements OnButtonClickListener{
   final pref = singleton<SharedPreferences>();
   String language = "vi";
-  String locale = ui.window.locale.languageCode;
+  String locale = ui.PlatformDispatcher.instance.locale.languageCode;
   bool valueFP = false;
   bool useProxy = false;
   late bool _canCheckBiometric;
@@ -66,10 +54,10 @@ class _SettingsPageState extends State<SettingsPage>   implements OnButtonClickL
       useProxy = pref.getBool('useProxy') ?? false;
 
       String appName = pref.getString('APPLICATION_NAME') ?? '';
-      applicationController.text =appName == null || appName.isEmpty ? "ketoan" : appName;
+      applicationController.text =appName.isEmpty ? "ketoan" : appName;
 
       String IP_SERVER = pref.getString('IP_SERVER') ?? '';
-      controller.text = IP_SERVER == null || IP_SERVER.isEmpty
+      controller.text = IP_SERVER.isEmpty
           ? "http://117.2.164.156/"
           : IP_SERVER;
     });

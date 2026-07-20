@@ -1,8 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/core/resources/routers.dart';
-import 'package:citizen_app/core/resources/strings.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/widgets/failure_widget/failure_widget.dart';
 import 'package:citizen_app/features/common/widgets/widgets.dart';
@@ -14,9 +12,7 @@ import 'package:citizen_app/features/paht/presentation/widgets/paht_page/paht_li
 import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/widgets.dart';
 import 'package:citizen_app/injection_container.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -25,11 +21,11 @@ import 'package:lazy_load_scrollview/lazy_load_scrollview.dart';
 
 class SearchArgument {
   final bool isSaled;
-  final bool isApproveAble;
+  final bool? isApproveAble;
   final bool fromCategoryPage;
-  final int type;
-  final String code;
-  final int selectType;
+  final int? type;
+  final String? code;
+  final int? selectType;
   final bool isGetPromotionProduct;
 
   SearchArgument(
@@ -58,10 +54,10 @@ class _CusProductSearchState extends State<CusProductSearch>
   bool isSaled = false;
   bool isApproveAble = false;
   bool fromCategory = false;
-  int type = null;
+  int? type = null;
   bool isAgent = false;
-  String code;
-  int selectType;
+  late String code;
+  late int selectType;
   bool isRefresh = false;
   bool hasReachedMax = false;
   bool isLoadingVertical = false;
@@ -125,17 +121,15 @@ class _CusProductSearchState extends State<CusProductSearch>
     final double itemWidth = size.width / 2;
 
     SearchArgument args =
-        ModalRoute.of(context).settings.arguments as SearchArgument;
-    if (args != null) {
-      isSaled = args.isSaled;
-      isApproveAble = args.isApproveAble;
-      fromCategory = args.fromCategoryPage;
-      type = args.type;
-      code = args.code;
-      selectType = args.selectType;
-      isGetPromotionProduct = args.isGetPromotionProduct;
-    }
-    int userType = pref.getInt('userType');
+        ModalRoute.of(context)!.settings.arguments as SearchArgument;
+    isSaled = args.isSaled;
+    isApproveAble = args.isApproveAble ?? false;
+    fromCategory = args.fromCategoryPage;
+    type = args.type;
+    code = args.code ?? '';
+    selectType = args.selectType ?? 0;
+    isGetPromotionProduct = args.isGetPromotionProduct;
+    int userType = pref.getInt('userType') ?? 0;
     isAgent = userType == 4 ? true : false;
     return GestureDetector(
         onTap: () {
@@ -157,14 +151,14 @@ class _CusProductSearchState extends State<CusProductSearch>
               if (state is PublicPahtFailure) {
                 Fluttertoast.showToast(msg: state.error.toString());
               } else if (state is SearchProductSuccess &&
-                  !state.hasReachedMax) {
-                if (state.lstProduct.length > 0) {
+                  !(state.hasReachedMax ?? false)) {
+                if ((state.lstProduct ?? []).length > 0) {
                   //Fluttertoast.showToast( msg: "Kéo xuống để xem thêm sản phẩm");
                 }
               }
             }, builder: (context, state) {
               if (state is SearchProductSuccess) {
-                hasReachedMax = state.hasReachedMax;
+                hasReachedMax = state.hasReachedMax ?? false;
               } else {
                 hasReachedMax = false;
               }
@@ -227,16 +221,16 @@ class _CusProductSearchState extends State<CusProductSearch>
                       ? Container(
                           color: Color(0xffF0F2F5),
                           child: listViewWidget(itemWidth, itemHeight,
-                              state.lstProduct, context, true),
+                              state.lstProduct ?? [], context, true),
                         )
                       : state is SearchProductSuccess
                           ? state.lstProduct == null ||
-                                  state.lstProduct.length == 0
+                                  (state.lstProduct ?? []).length == 0
                               ? NoDataFailureWidget()
                               : Container(
                                   color: Color(0xffF0F2F5),
                                   child: listViewWidget(itemWidth, itemHeight,
-                                      state.lstProduct, context, false))
+                                      state.lstProduct ?? [], context, false))
                           : state is SearchProducttFailure
                               ? NoNetworkFailureWidget(
                                   message:
@@ -325,7 +319,7 @@ class _CusProductSearchState extends State<CusProductSearch>
                       borderRadius: BorderRadius.all(Radius.circular(6)),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.grey.withOpacity(0.4),
+                          color: Colors.grey.withValues(alpha: 0.4),
                           spreadRadius: 3,
                           blurRadius: 3,
                           offset: Offset(3, 3), // changes position of shadow
@@ -346,7 +340,7 @@ class _CusProductSearchState extends State<CusProductSearch>
                                 model.image != null
                                     ? CachedNetworkImage(
                                         fit: BoxFit.cover,
-                                        imageUrl: baseUrl + model.image,
+                                        imageUrl: baseUrl + (model.image ?? ''),
                                         placeholder: (context, url) => Center(
                                             child: Container(
                                                 height: 40,
@@ -379,7 +373,7 @@ class _CusProductSearchState extends State<CusProductSearch>
                         constraints: BoxConstraints(minHeight: 70),
                         width: itemWidth - 20,
                         decoration: BoxDecoration(
-                          color: Color(0xffC2E591).withOpacity(0.9),
+                          color: Color(0xffC2E591).withValues(alpha: 0.9),
                           borderRadius: BorderRadius.only(
                               bottomLeft: Radius.circular(6),
                               bottomRight: Radius.circular(6)),
@@ -423,12 +417,12 @@ class _CusProductSearchState extends State<CusProductSearch>
                                   height: 10,
                                 ),
                                 Row(
-                                    mainAxisAlignment: model.productType > 1
+                                    mainAxisAlignment: (model.productType ?? 0) > 1
                                         ? MainAxisAlignment.spaceBetween
                                         : MainAxisAlignment.end,
                                     children: [
                                       Text(
-                                        model.productType <= 1
+                                        (model.productType ?? 0) <= 1
                                             ? ''
                                             : model.size ?? '',
                                         style: GoogleFonts.inter(

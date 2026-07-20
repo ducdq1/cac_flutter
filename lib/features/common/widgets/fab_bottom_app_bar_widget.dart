@@ -1,9 +1,5 @@
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/api.dart';
 import 'package:citizen_app/core/resources/colors.dart';
-import 'package:citizen_app/core/resources/strings.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/signin_page.dart';
 import 'package:citizen_app/features/common/dialogs/confirm_dialog.dart';
 import 'package:citizen_app/features/customer/presentation/bloc/notification/notification_bloc.dart';
@@ -65,7 +61,7 @@ class FABBottomAppBarWidgetState extends State<FABBottomAppBarWidget> {
     }
 
 
-    if (index == 2 && getUserName() == null)  { // chua dang nhap
+    if (index == 2 && getUserName().isEmpty)  { // chua dang nhap
         showConfirmDialog(
           context: context,
           icon: Icon(
@@ -102,7 +98,7 @@ class FABBottomAppBarWidgetState extends State<FABBottomAppBarWidget> {
           builder: (BuildContext context, NotificationState state) {
         int badgeCount = 0;
         if (state is NotificationChange ) {
-          badgeCount = state.value;
+          badgeCount = state.value ?? 0;
         }
 
         print('Update badge data: ' + badgeCount.toString());
@@ -131,7 +127,7 @@ class FABBottomAppBarWidgetState extends State<FABBottomAppBarWidget> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.2),
+              color: Colors.grey.withValues(alpha: 0.2),
               spreadRadius: 1,
               blurRadius: 3,
               offset: Offset(-2, -2), // changes position of shadow

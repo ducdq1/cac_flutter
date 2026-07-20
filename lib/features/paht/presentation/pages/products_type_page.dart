@@ -1,23 +1,11 @@
 import 'dart:async';
 
-import 'package:citizen_app/core/resources/colors.dart';
 import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/routers.dart';
-import 'package:citizen_app/core/resources/strings.dart';
 import 'package:citizen_app/features/authentication/signin/presentation/signin_page.dart';
-import 'package:citizen_app/features/common/widgets/failure_widget/no_network_failure_widget.dart';
 import 'package:citizen_app/features/common/widgets/layouts/base_layout_widget.dart';
-import 'package:citizen_app/features/customer/presentation/bloc/productCategory/product_category_bloc.dart';
-import 'package:citizen_app/features/customer/presentation/pages/product_category_page.dart';
-import 'package:citizen_app/features/customer/presentation/widgets/product_category_list_widget.dart';
-import 'package:citizen_app/features/home/presentation/pages/widgets/citizens_menu_item_widget.dart';
 import 'package:citizen_app/features/paht/data/repositories/paht_repository_impl.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:citizen_app/features/paht/presentation/pages/product_search.dart';
 import 'package:citizen_app/core/routes/route_transitions.dart';
@@ -31,6 +19,7 @@ class ProductsTypePage extends StatefulWidget {
 }
 
 class _ProductsTypePageState extends State<ProductsTypePage> {
+  // ignore: unused_field
   late Completer<void> _refreshCompleter;
   bool isRefresh = false;
   final scrollController = ScrollController();
@@ -53,7 +42,7 @@ class _ProductsTypePageState extends State<ProductsTypePage> {
     print('Checking user........');
 
     bool isValidUser = await repo.checkUser(userName,pw);
-    if (userName == null || isValidUser == false) {
+    if (isValidUser == false) {
       Future.delayed(Duration.zero, () {
         Navigator.pushAndRemoveUntil(
           context,
@@ -185,7 +174,7 @@ class _ProductsTypePageState extends State<ProductsTypePage> {
               height: 200,
               width: 150,
               decoration: BoxDecoration(
-                color: Color(0xffE6EFF3).withOpacity(0.6),
+                color: Color(0xffE6EFF3).withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(17),
               ),
               child: Column(

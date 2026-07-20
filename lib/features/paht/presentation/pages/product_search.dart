@@ -1,7 +1,5 @@
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/core/resources/routers.dart';
-import 'package:citizen_app/core/resources/strings.dart';
 import 'package:citizen_app/features/common/widgets/buttons/primary_button.dart';
 import 'package:citizen_app/features/common/widgets/failure_widget/failure_widget.dart';
 import 'package:citizen_app/features/common/widgets/widgets.dart';
@@ -57,12 +55,10 @@ class _ProductSearchState extends State<ProductSearch>
   Widget build(BuildContext context) {
     SearchArgument args =
         ModalRoute.of(context)?.settings.arguments as SearchArgument;
-    if (args != null) {
-      isSaled = args.isSaled;
-      isApproveAble = args.isApproveAble;
-      fromCategory = args.fromCategoryPage;
-      type = args.type;
-    }
+    isSaled = args.isSaled;
+    isApproveAble = args.isApproveAble;
+    fromCategory = args.fromCategoryPage;
+    type = args.type;
     int userType = pref.getInt('userType') ?? 0;
     isAgent = userType == 4 ? true : false ;
     return GestureDetector(
@@ -121,7 +117,7 @@ class _ProductSearchState extends State<ProductSearch>
                           paddingBottom: 00,
                           textSearch: searchController.text.trim(),
                           onTap: (value) {
-                            if (args!=null && args.fromCreateQuotationPage) {
+                            if (args.fromCreateQuotationPage) {
                               Navigator.pop(context, value);
                             } else {
                               Navigator.pushNamed(context, ROUTER_DETAILED_PAHT,

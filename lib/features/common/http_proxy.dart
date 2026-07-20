@@ -24,13 +24,8 @@ class HttpProxy extends HttpOverrides {
   String findProxyFromEnvironment(Uri url, Map<String, String>? environment) {
     environment ??= {};
 
-    if (port != null) {
-      environment['http_proxy'] = '$host:$port';
-      environment['https_proxy'] = '$host:$port';
-    } else {
-      environment['http_proxy'] = '$host:8888';
-      environment['https_proxy'] = '$host:8888';
-    }
+    environment['http_proxy'] = '$host:$port';
+    environment['https_proxy'] = '$host:$port';
 
     return super.findProxyFromEnvironment(url, environment);
   }

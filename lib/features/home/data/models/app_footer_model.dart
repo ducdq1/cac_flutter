@@ -20,7 +20,7 @@ class AppFooterModel extends AppFooterEntity {
 
   factory AppFooterModel.fromJson(Map<String, dynamic> json) {
     return AppFooterModel(
-      id: json['id'] as num,
+      id: json['id'] as int?,
       name: json['name'].toString(),
       link: json['link'].toString(),
       image: json['image'].toString(),

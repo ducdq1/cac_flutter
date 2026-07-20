@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
 import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
@@ -40,11 +39,9 @@ class _AppBarHomeWidgetState extends State<AppBarHomeWidget> {
     // _authBloc = BlocProvider.of<AuthBloc>(context);
     SharedPreferences prefs = singleton<SharedPreferences>();
     setState(() {
-      if (prefs != null) {
-        avartarPath = prefs.getString("avartarPath");
-        if (avartarPath != null && avartarPath.isNotEmpty) {
-          avartarPath = '$baseUrl' + avartarPath;
-        }
+      avartarPath = prefs.getString("avartarPath") ?? "";
+      if (avartarPath.isNotEmpty) {
+        avartarPath = '$baseUrl' + avartarPath;
       }
     });
   }
@@ -58,7 +55,7 @@ class _AppBarHomeWidgetState extends State<AppBarHomeWidget> {
         alignment: Alignment.center,
         // padding: EdgeInsets.only(left: 16),
         icon: Center(
-            child: (avartarPath == null || avartarPath.isEmpty)
+            child: (avartarPath.isEmpty)
                 ? SvgPicture.asset(SVG_ASSETS_PATH + 'icon_user.svg')
                 : ClipOval(
                     child: Container(
@@ -82,7 +79,7 @@ class _AppBarHomeWidgetState extends State<AppBarHomeWidget> {
                         )),
                   )),
         onPressed: () {
-          if (getUserName() == null || BlocProvider.of<AuthBloc>(context).state is UnAuthenticateState) {
+          if (BlocProvider.of<AuthBloc>(context).state is UnAuthenticateState) {
             showConfirmDialog(
               context: context,
               icon: Icon(

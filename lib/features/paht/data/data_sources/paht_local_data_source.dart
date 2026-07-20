@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:citizen_app/core/error/exceptions.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/paht/data/models/models.dart';
-import 'package:meta/meta.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 abstract class PahtLocalDataSource {

@@ -9,9 +9,7 @@ import 'package:citizen_app/features/chat/widget/profile_header_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:citizen_app/core/resources/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../injection_container.dart';
 
 class ChatPage extends StatefulWidget {
   final User user;
@@ -26,24 +24,23 @@ class ChatPage extends StatefulWidget {
 }
 
 class _ChatPageState extends State<ChatPage> {
-  String myId;
-  User myUser;
+  late String myId;
+  User? myUser;
 
   @override
   void initState() {
     super.initState();
-    final pref = singleton<SharedPreferences>();
     String userName = getUserName();
     if(widget.user.processor == null || widget.user.processor == "null") {
-      FirebaseApi.updateUserProcessor(widget.user.idUser, userName);
+      FirebaseApi.updateUserProcessor(widget.user.idUser ?? '', userName);
     }
 
-    FirebaseApi.updateUserMessageHasRead(widget.user.idUser,true);
+    FirebaseApi.updateUserMessageHasRead(widget.user.idUser ?? '',true);
 
     BlocProvider.of<ChatBloc>(context).add(ChatSentEvent(processor: userName , workerId: widget.user.phone));
   }
 
-  Future<User> initFirebaseData() async {
+  Future<User?> initFirebaseData() async {
     if (myUser != null) {
       return myUser;
     }
@@ -63,11 +60,11 @@ class _ChatPageState extends State<ChatPage> {
         padding: EdgeInsets.only(top: 20),
         child: Column(children: [
           ProfileHeaderWidget(
-            name: widget.user.name,
+            name: widget.user.name ?? '',
             user: widget.user,
           ),
           Expanded(
-            child: FutureBuilder<User>(
+            child: FutureBuilder<User?>(
                 future: initFirebaseData(),
                 builder: (context, snap) {
                   if (snap.hasData) {
@@ -81,7 +78,7 @@ class _ChatPageState extends State<ChatPage> {
                         ),
                       ),
                       child: MessagesWidget(
-                          chatsId: widget.user.idUser,
+                          chatsId: widget.user.idUser ?? '',
                           toUser: widget.user,
                           fromUser: myUser),
                     );
@@ -100,7 +97,7 @@ class _ChatPageState extends State<ChatPage> {
                 }),
           ),
           NewMessageWidget(
-              idUser: widget.user.idUser, myUser: myUser, toUser: widget.user),
+              idUser: widget.user.idUser ?? '', myUser: myUser, toUser: widget.user),
         ]),
       ));
 }

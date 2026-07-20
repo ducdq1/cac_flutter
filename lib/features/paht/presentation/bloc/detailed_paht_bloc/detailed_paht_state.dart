@@ -11,6 +11,7 @@ class DetailedPahtInitial extends DetailedPahtState {}
 
 class DetailedPahtLoading extends DetailedPahtState {}
 
+// ignore: must_be_immutable
 class DetailedPahtSuccess extends DetailedPahtState {
   final PahtModel? paht;
   SearchProductModel? searchProductModel;
@@ -18,7 +19,7 @@ class DetailedPahtSuccess extends DetailedPahtState {
 }
 
 class DetailedPahtFailure extends DetailedPahtState {
-  final dynamic? error;
+  final dynamic error;
 
   DetailedPahtFailure({required this.error});
 }

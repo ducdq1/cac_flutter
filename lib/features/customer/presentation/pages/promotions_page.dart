@@ -1,15 +1,7 @@
-import 'dart:async';
 
 import 'package:citizen_app/core/resources/font_sizes.dart';
 import 'package:citizen_app/core/resources/routers.dart';
-import 'package:citizen_app/features/common/widgets/failure_widget/no_network_failure_widget.dart';
-import 'package:citizen_app/features/customer/presentation/bloc/promotion/promotion_bloc.dart';
-import 'package:citizen_app/features/customer/presentation/widgets/promotion_list_widget.dart';
-import 'package:citizen_app/features/paht/presentation/bloc/public_paht_bloc/public_paht_bloc.dart';
-import 'package:citizen_app/features/paht/presentation/widgets/paht_page/skeleton_paht_list_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'cus_product_search.dart';
@@ -22,7 +14,6 @@ class PromotionPage extends StatefulWidget {
 }
 
 class _PromotionPageState extends State<PromotionPage> {
-  Completer<void> _refreshCompleter;
   bool isRefresh = false;
   final scrollThreshold = 200.0;
 
@@ -109,16 +100,16 @@ class _PromotionPageState extends State<PromotionPage> {
     );
   }
 
-  Widget getItem({String label, Function onPress, String icon}) {
+  Widget getItem({String? label, Function? onPress, String? icon}) {
     return Card(
       shape:  RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(17.0),
       ),
       elevation: 20,
-      shadowColor: Colors.redAccent.withOpacity(0.3),
+      shadowColor: Colors.redAccent.withValues(alpha: 0.3),
       child: InkWell(
         onTap: () {
-          onPress();
+          onPress?.call();
         },
         child: Column(
           //mainAxisSize: MainAxisSize.min,
@@ -128,7 +119,7 @@ class _PromotionPageState extends State<PromotionPage> {
               height: 200,
               width: 150,
               decoration: BoxDecoration(
-                color: Color(0xffE6EFF3).withOpacity(0.6),
+                color: Color(0xffE6EFF3).withValues(alpha: 0.6),
                 borderRadius: BorderRadius.circular(17),
               ),
               child: Column(
@@ -148,7 +139,7 @@ class _PromotionPageState extends State<PromotionPage> {
                   SizedBox(height: 15),
                   SizedBox(
                     child: Text(
-                      label.replaceAll("\n", "\n").replaceAll("/n", "\n"),
+                      (label ?? "").replaceAll("\n", "\n").replaceAll("/n", "\n"),
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.red,

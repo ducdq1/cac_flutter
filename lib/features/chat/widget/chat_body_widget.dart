@@ -43,8 +43,8 @@ class ChatBodyWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SizedBox(height: 5,),
-                pref.getString('userRole').contains("ADMIN") ?
-                Text( user.processor !=null ? (user.processor == 'null' ? '' : user.processor.toUpperCase()) : '' ,
+                (pref.getString('userRole') ?? '').contains("ADMIN") ?
+                Text( user.processor != null ? (user.processor == 'null' ? '' : (user.processor ?? '').toUpperCase()) : '' ,
                   style: new TextStyle(
                       fontStyle: FontStyle.normal,
                       color: Colors.blue,
@@ -78,10 +78,10 @@ class ChatBodyWidget extends StatelessWidget {
                   child: Container(
                     width: 45.0,
                     height: 45.0,
-                    child: (user.urlAvatar != null && user.urlAvatar.isNotEmpty)
+                    child: (user.urlAvatar != null && (user.urlAvatar ?? '').isNotEmpty)
                         ? CachedNetworkImage(
                             fit: BoxFit.cover,
-                            imageUrl: user.urlAvatar,
+                            imageUrl: user.urlAvatar ?? '',
                             placeholder: (context, url) =>
                                 new CircularProgressIndicator(strokeWidth: 2.0),
                             height: 15,

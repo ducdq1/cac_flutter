@@ -1,11 +1,12 @@
 import 'package:citizen_app/features/customer/domain/entities/promotion_entity.dart';
 
+// ignore: must_be_immutable
 class PromotionModel extends PromotionEntity {
-  PromotionModel({int id,
-    String name,
-    String imageUrl,
-    String description,
-    String numberSaleOff,
+  PromotionModel({int? id,
+    String? name,
+    String? imageUrl,
+    String? description,
+    String? numberSaleOff,
     }) : super(
       id :id,
       name: name,

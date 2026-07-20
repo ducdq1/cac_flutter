@@ -1,10 +1,7 @@
-import 'dart:typed_data';
 
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
 import 'package:citizen_app/features/paht/data/models/image_model.dart';
-import 'package:citizen_app/features/paht/data/models/place_images_model.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/media_presenter_page/image_viewer_widget.dart';
 import 'package:citizen_app/features/paht/presentation/widgets/media_presenter_page/preview_image_widget.dart';
 import 'package:dio/dio.dart';
@@ -14,7 +11,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
 import 'package:gal/gal.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:citizen_app/features/paht/data/models/media_model.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:permission_handler/permission_handler.dart';

@@ -6,7 +6,7 @@ String handleTime(String time) {
 
   String result = '';
   try {
-    if (time == null || time == '') return '';
+    if (time == '') return '';
     if (DateTime
         .now()
         .difference(DateTime.parse(time))
@@ -64,7 +64,7 @@ String handleTime(String time) {
 String formatTime(String time) {
   String result = '';
   try {
-    if (time == null || time == '') return '';
+    if (time == '') return '';
       result = DateFormat("dd-MM-yyyy").format(DateTime.parse(time));
   }catch(error){
   }

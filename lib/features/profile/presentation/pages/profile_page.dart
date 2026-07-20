@@ -1,19 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:citizen_app/app_localizations.dart';
 import 'package:citizen_app/core/functions/trans.dart';
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_bloc.dart';
-import 'package:citizen_app/features/authentication/auth/bloc/auth_state.dart';
-import 'package:citizen_app/features/chat/page/chats_page.dart';
 import 'package:citizen_app/features/common/widgets/layouts/base_layout_widget.dart';
-import 'package:citizen_app/features/profile/presentation/pages/change_password_page.dart';
 import 'package:citizen_app/features/profile/presentation/pages/settings_page.dart';
-import 'package:citizen_app/features/profile/presentation/pages/update_profile_page.dart';
-import 'package:citizen_app/features/profile/presentation/pages/view_info_page.dart';
 import 'package:citizen_app/features/profile/presentation/widgets/profile_page/option_item_widget.dart';
 import 'package:citizen_app/features/profile/presentation/widgets/signout_confirm_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -26,6 +18,7 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  // ignore: unused_field
   bool _isAuthViettel = false;
   late String avartarPath;
   String fullName = "";
@@ -35,14 +28,12 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     SharedPreferences prefs = singleton<SharedPreferences>();
-    if (prefs != null) {
-      avartarPath = prefs.getString("avartarPath") ?? "";
-      avartarPath = '$baseUrl' + (avartarPath == null ? '' : avartarPath);
-      fullName = prefs.getString("fullName") ?? "";
-      userName = prefs.getString("userName") ?? "";
-      userType = prefs.getInt("userType")??0;
-      isCustomer = isCustomerUser();
-    }
+    avartarPath = prefs.getString("avartarPath") ?? "";
+    avartarPath = '$baseUrl' + (avartarPath);
+    fullName = prefs.getString("fullName") ?? "";
+    userName = prefs.getString("userName") ?? "";
+    userType = prefs.getInt("userType")??0;
+    isCustomer = isCustomerUser();
     isAuthViettel().then((isAuthViettel) {
       setState(() {
         _isAuthViettel = isAuthViettel;
@@ -53,16 +44,13 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<bool> isAuthViettel() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    if (prefs != null) {
-      int isAuthViettel = prefs.getInt("isAuthViettel") ?? 0;
+    int isAuthViettel = prefs.getInt("isAuthViettel") ?? 0;
 
-      if (isAuthViettel == 1) {
-        return true;
-      } else {
-        return false;
-      }
+    if (isAuthViettel == 1) {
+      return true;
+    } else {
+      return false;
     }
-    return false;
   }
 
   @override
@@ -116,7 +104,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   SizedBox(height: 20),
                   Text(
                     fullName,
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: GoogleFonts.inter(
                         color: SECONDARY_TEXT_COLOR,
                         fontSize: FONT_SMALL,
@@ -155,8 +143,8 @@ class _ProfilePageState extends State<ProfilePage> {
                     url = 'https://apps.apple.com/us/app/id1582099464';
                   }
 
-                  if (await canLaunch(url)) {
-                    await launch(url);
+                  if (await canLaunchUrl(Uri.parse(url))) {
+                    await launchUrl(Uri.parse(url));
                   } else {
                     throw 'Could not launch $url';
                   }

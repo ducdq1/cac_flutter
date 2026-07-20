@@ -37,8 +37,9 @@ Future showLoadingDialog(BuildContext context, String title, [State? state]) {
     barrierDismissible: false,
     context: context,
     builder: (BuildContext context) {
-      return WillPopScope(
-        onWillPop: () async {
+      return PopScope(
+        canPop: true,
+        onPopInvokedWithResult: (bool didPop, dynamic popResult) {
           if (state != null) {
             try {
               (state as OnLoadingDialogPopListener).onPop();
@@ -47,7 +48,6 @@ Future showLoadingDialog(BuildContext context, String title, [State? state]) {
               throw e;
             }
           }
-          return true;
         },
         child: alert,
       );

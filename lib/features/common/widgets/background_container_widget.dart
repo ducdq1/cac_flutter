@@ -1,5 +1,4 @@
 import 'package:citizen_app/core/resources/resources.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class BackgroundContainerWidget extends StatelessWidget {
